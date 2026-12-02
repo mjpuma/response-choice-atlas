@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/response-choice-atlas-logo.webp" alt="Response Choice Atlas logo: a map emblem where a route forks into three response choices (cash, therapeutic food, livelihoods)" width="720"></p>
+
 # response-choice-atlas
 
 A catalog and map of how humanitarian organizations choose food security and nutrition responses in a crisis: which program they picked, under what conditions, and what the documents say drove the choice.
@@ -37,6 +39,7 @@ scripts/build_catalog.py   source of truth for the catalog rows; writes data/cat
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
 site/index.html            map and timeline page (d3), reads site/mapdata.json
+assets/                    logo (wordmark and square icon) as SVG, PNG and WebP
 ```
 
 ## Rebuild
