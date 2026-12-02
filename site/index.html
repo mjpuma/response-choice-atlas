@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NGO decision catalog pilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a survey sheet for program staff and donors; plain, exact, calm.
+   IDEA: a surveyor's map sheet, with the legend panel in the margin.
+   PICTURE: the country drawn large, decisions as magenta fills, need and context hatched in contour brown.
+   COLOUR and TYPE: sea #bfe3ee, land #fbfbf2, contour #a8551b, ink #13242e, route magenta #d6127e; Overpass.
+   LAYOUT: map plus margin legend first, then timeline, findings, the full decision table, caveats. */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123441);--land:light-dark(#fbfbf2,#1a2a31);--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9f0ee);--mute:light-dark(#566b74,#9fb3b8);--brown:light-dark(#a8551b,#d98c4f);--mag:#d6127e;--teal:light-dark(#0b5d63,#5fb8b6);--rule:light-dark(#d9d6c6,#2c3f46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
+.lede{max-width:70ch;margin:0;color:var(--mute)}.tag{display:inline-block;border:1.5px solid var(--brown);color:var(--brown);border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-bottom:14px}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+.switch a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.switch a[aria-current=true]{background:var(--ink);color:var(--bg)}.switch a:focus-visible,button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.mapbox{position:relative;background:var(--sea);min-height:560px}.mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.legend{padding:20px;border-left:1.5px solid var(--ink);display:flex;flex-direction:column;gap:16px;background:var(--bg)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.kpis b{display:block;font-size:30px;line-height:1;font-weight:800}.kpis span{font-size:13px;color:var(--mute)}
+.key{display:grid;gap:7px;font-size:14px}.key label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:28px}
+.sw{width:22px;height:14px;border:1.5px solid var(--ink);flex:none}.key input{width:18px;height:18px;accent-color:var(--mag)}
+#pick{font-size:14px;border-top:1px solid var(--rule);padding-top:12px}#pick h3{margin:0 0 6px;font-size:16px}#pick ul{margin:0;padding-left:18px}#pick li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.find li{margin-bottom:10px}.find b{color:var(--mag)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}th{font-size:13px;color:var(--mute);font-weight:600}
+td.d{white-space:nowrap}.pill{display:inline-block;font-size:12px;padding:0 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.flag{color:var(--mag);font-weight:600}a{color:var(--teal)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;max-width:260px;opacity:0;transition:opacity .12s}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.mapbox{min-height:440px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.mapbox{min-height:360px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band"><div class="wrap">
+<span class="tag">Exploratory pilot · analysis in progress · not operational</span>
+<h1>Where early action happened, it was cash and shelter. Nutrition came after the shock.</h1>
+<p class="lede">28 decisions documented in public sources: Haiti during the armed-group offensive of March to June 2024, and Super Typhoon Fung-wong (Uwan) in the Philippines, November 2025. Each one records what was chosen, where, when, and what the document says drove it.</p>
+<nav class="switch" aria-label="Case"><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a></nav>
+</div></header>
+
+<section class="sheet" aria-label="Map">
+<div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Map of documented decisions"></svg><div class="tip" id="tip"></div></div>
+<aside class="legend">
+<div class="kpis" id="kpis"></div>
+<div class="key" id="key"></div>
+<div id="pick"><p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p></div>
+<p class="note">A map of where documents record action is not a map of need. Decisions reported only at national level cannot be placed and are listed in the table below.</p>
+</aside>
+</section>
+
+<section class="band"><div class="wrap">
+<h2 id="tl-title">Decisions against the shock</h2>
+<p class="note" id="tl-note"></p>
+<div class="fig" id="tlbox"><svg id="tl" role="img" aria-label="Timeline of decisions"></svg></div>
+<div class="key" style="grid-auto-flow:column;justify-content:start;gap:18px;margin-top:10px;font-size:13px">
+<span><span class="sw" style="display:inline-block;background:var(--mag);border-radius:50%;width:12px;height:12px;vertical-align:-1px"></span> nutrition treatment</span>
+<span><span class="sw" style="display:inline-block;background:var(--brown);border-radius:50%;width:12px;height:12px;vertical-align:-1px"></span> prevention or nutrition-sensitive</span>
+<span><span class="sw" style="display:inline-block;background:var(--mute);border-radius:50%;width:12px;height:12px;vertical-align:-1px"></span> other</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div><h2>What the pilot shows</h2><ul class="find" id="find"></ul></div>
+<div><h2>What it cannot show yet</h2><ul class="find" id="gaps"></ul></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Every decision in this case</h2>
+<p class="note">Passages were extracted with a web reader and still need checking against each source. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>When</th><th>Organization</th><th>Decision</th><th>Nutrition link</th><th>Where</th><th>Stated driver</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap note">
+<p>Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Point locations are approximate. Built 2 December 2026 for Rethinking Early Warning.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CASES={haiti:{code:'HTI',name:'Haiti',shock:'2024-02-29',shockLabel:'Offensive begins 29 Feb',dom:['2024-02-20','2024-06-12'],
+  find:['<b>Every documented decision was a response, not an anticipation.</b> The window starts at the offensive, so this is partly by design, but no document links any decision to a warning. The one rule-based payout was a rainfall insurance trigger in May, in the south, away from the violence.',
+   '<b>Two agencies faced different binding constraints.</b> WFP warned its food stocks could run out by the end of April. UNICEF said therapeutic food stock was ample, but partners could not reach children in parts of Port-au-Prince.',
+   '<b>Only the Logistics Sector minutes record options weighed:</b> Cap-Haitien as entry point, road transport from the Dominican Republic, an air bridge to Santo Domingo. Agency reports record what was done, not what was considered.',
+   '<b>Conflict sets the map.</b> Action concentrates in the capital and at Cap-Haitien because the roads between them were cut.'],
+  gaps:['Commune-level locations: 5 of 16 decisions are reported only nationally.','Local organizations: no 2024 document found for any GNDR member in Haiti.','Haitian Red Cross decisions: the IFRC operation update could not be read from this workspace.','Access negotiations, which organizations do not publish for staff safety.']},
+ philippines:{code:'PHL',name:'Philippines',shock:'2025-11-09',shockLabel:'Landfall 9 Nov',dom:['2025-11-03','2025-12-21'],
+  find:['<b>8 of 12 decisions came before landfall</b>, under at least four instruments: the CERF framework, WFP with DSWD through the 4Ps registry, the Red Cross protocol, and Oxfam’s protocol.',
+   '<b>None of the pre-landfall decisions was a nutrition decision.</b> Nutrition appears only after landfall: RUTF requested for Region 7, then 1,250 boxes procured for Catanduanes and Camarines Sur after 101 children with SAM were found. UNICEF also reported a region-wide RUTF stockout in Region VII.',
+   '<b>The documents disagree on the flagship activation.</b> WFP’s summary gives US$73 per family in three provinces; its country brief and after-action review give PHP 4,000 (US$68) and five provinces. The trigger is described as a forecast on 5 November by WFP and an observed threshold on 6 November by OCHA.',
+   '<b>CERF money went first to northern Luzon, outside its regular coverage,</b> where OCHA says limited preparedness constrained early action.'],
+  gaps:['The full WFP after-action review could not be fetched here; only its landing page was read.','National NGOs appear in one sentence (CODE-NGO, Caritas); no GNDR member record found.','Municipality-level targeting for the cash transfers.','Decisions for Kalmaegi, the storm a week earlier, are not yet separated out.']}};
+let D=null,cur=null,zoomT=d3.zoomIdentity,picked=null;
+const show={act:true,need:true,pts:true};
+const map=d3.select('#map'),tip=document.getElementById('tip');
+function rowsFor(k){return D.rows.filter(r=>r.case===CASES[k].name)}
+function kpis(k){const r=rowsFor(k),n=x=>r.filter(x).length;
+ const v=[[r.length,'documented decisions'],[n(x=>x.phase==='before'),'before the shock'],[n(x=>/treatment|prevention/.test(x.nutrition_link)),'nutrition-specific'],[n(x=>x.reconstruction_flag==='yes'),'flagged rationales']];
+ document.getElementById('kpis').innerHTML=v.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join('')}
+function keyHTML(k){const need=k==='haiti'?'Named IPC Phase 4 concentration areas (partial)':'Regular CERF coverage (outline) and main Kalmaegi regions (dots)';
+ const pts=k==='haiti'?'Blocked corridor, closed port and airport, alternative entry':'Landfall point';
+ return `<label><input type="checkbox" data-l="act" ${show.act?'checked':''}><span class="sw" style="background:var(--mag);opacity:.75"></span>Documented decisions (darker = more)</label>
+ <label><input type="checkbox" data-l="need" ${show.need?'checked':''}>${k==='haiti'?'<span class="sw" style="background:repeating-linear-gradient(45deg,var(--brown) 0 2px,transparent 2px 5px)"></span>':'<span class="sw" style="border:2.5px dashed var(--teal);background:radial-gradient(var(--brown) 1.2px,transparent 1.6px) 0 0/6px 6px"></span>'}${esc(need)}</label>
+ <label><input type="checkbox" data-l="pts" ${show.pts?'checked':''}><span class="sw" style="border-radius:50%;width:14px;background:var(--ink)"></span>${esc(pts)}</label>`}
+function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.getElementById('mapbox');
+ const W=box.clientWidth,H=box.clientHeight;map.attr('viewBox',`0 0 ${W} ${H}`);
+ const base=G.adm1,fit={type:'FeatureCollection',features:base};
+ const pr=d3.geoMercator().fitExtent([[18,18],[W-18,H-18]],fit),path=d3.geoPath(pr);
+ const all=[...(G.adm3||[]),...(G.adm2||[]),...G.adm1].filter(f=>f.properties.ids.length);
+ const mx=d3.max(all,f=>f.properties.ids.length)||1,op=d3.scaleLinear([1,mx],[.3,.85]);
+ map.html(`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--brown)" stroke-width="2"/></pattern><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="var(--brown)"/></pattern></defs><g id="z"></g>`);
+ const z=map.select('#z');
+ z.append('g').selectAll('path').data(k==='philippines'?G.adm2:G.adm3).join('path').attr('d',path).attr('fill','var(--land)').attr('stroke','var(--rule)').attr('stroke-width',.6);
+ const needF=k==='haiti'?[...G.adm3.filter(f=>f.properties.ipc),...G.adm1.filter(f=>f.properties.ipc)]:G.adm1.filter(f=>f.properties.kal);
+ if(show.need){z.append('g').selectAll('path').data(needF).join('path').attr('d',path).attr('fill',k==='haiti'?'url(#hatch)':'url(#dots)').attr('opacity',.55).attr('pointer-events','none');
+}
+ if(show.act){const order=[...G.adm1,...(G.adm2||[]),...(G.adm3||[])].filter(f=>f.properties.ids.length);
+  z.append('g').selectAll('path').data(order).join('path').attr('d',path).attr('fill','var(--mag)').attr('fill-opacity',f=>op(f.properties.ids.length)*(f.properties.lvl==='ADM1'?.6:1))
+   .attr('stroke',f=>f===picked?'var(--ink)':'#fff').attr('stroke-width',f=>f===picked?2.5:.8).style('cursor','pointer')
+   .on('mousemove',(e,f)=>{const r=box.getBoundingClientRect();tip.textContent=`${f.properties.n}: ${f.properties.ids.length} decision${f.properties.ids.length>1?'s':''}`;tip.style.left=Math.min(e.clientX-r.left+12,W-270)+'px';tip.style.top=(e.clientY-r.top+12)+'px';tip.style.opacity=1})
+   .on('mouseleave',()=>tip.style.opacity=0).on('click',(e,f)=>{picked=f;pick(f);draw()})}
+ z.append('g').selectAll('path').data(G.adm1).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--brown)').attr('stroke-width',1.1).attr('pointer-events','none');
+ if(show.need&&k==='philippines')z.append('g').selectAll('path').data(G.adm1.filter(f=>f.properties.cerf)).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--teal)').attr('stroke-width',2.6).attr('stroke-dasharray','6 4').attr('pointer-events','none');
+ if(show.pts){const p=z.append('g').selectAll('g').data(G.points).join('g').attr('transform',d=>`translate(${pr([d.lon,d.lat])})`);
+  p.append('path').attr('d',d=>d.k==='conflict'?'M-6,-6L6,6M6,-6L-6,6':'M0,-7L7,0L0,7L-7,0Z').attr('stroke',d=>d.k==='conflict'?'var(--mag)':'var(--ink)').attr('stroke-width',3).attr('fill',d=>d.k==='conflict'?'none':'var(--ink)');
+  p.append('title').text(d=>d.n)}
+ const zm=d3.zoom().scaleExtent([1,14]).on('zoom',e=>{zoomT=e.transform;z.attr('transform',e.transform)});map.call(zm).call(zm.transform,zoomT)}
+function pick(f){const ids=new Set(f.properties.ids),r=D.rows.filter(x=>ids.has(x.entry_id));
+ document.getElementById('pick').innerHTML=`<h3>${esc(f.properties.n)}</h3><ul>${r.map(x=>`<li><b>${esc(x.org_name)}</b>, ${esc(x.decision_date)}: ${esc(x.response_option)}${x.reconstruction_flag==='yes'?' <span class="flag">flagged</span>':''}</li>`).join('')}</ul>`}
+function parse(s){if(s.includes('/')){const [a,b]=s.split('/');return [parse(a)[0],parse(b)[1]]}
+ if(s.length===7){const d=new Date(s+'-01T12:00');const e=new Date(d.getFullYear(),d.getMonth()+1,0,12);return [d,e]}
+ const d=new Date(s+'T12:00');return [d,d]}
+const tlbox=document.getElementById('tlbox'),tl=d3.select('#tl');
+function drawTL(){if(!D)return;const k=cur,C=CASES[k],r=rowsFor(k);const orgs=[...new Set(r.map(x=>x.org_name))];
+ const W=tlbox.clientWidth,narrow=W<520,L=narrow?110:230,lane=26,H=orgs.length*lane+48;tlbox.style.minHeight=H+'px';tl.attr('viewBox',`0 0 ${W} ${H}`);
+ const x=d3.scaleTime([new Date(C.dom[0]+'T00:00'),new Date(C.dom[1]+'T00:00')],[L,W-12]),y=o=>20+orgs.indexOf(o)*lane+lane/2;
+ const col=n=>/treatment/.test(n)?'var(--mag)':/prevention|sensitive/.test(n)?'var(--brown)':'var(--mute)';
+ const sx=x(new Date(C.shock+'T12:00'));
+ const ticks=x.ticks(narrow?3:7).map(t=>`<g transform="translate(${x(t)},0)"><line y1="14" y2="${H-26}" stroke="var(--rule)"/><text y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(d3.timeFormat(k==='haiti'?'%b %Y':'%d %b')(t))}</text></g>`).join('');
+ const lanes=orgs.map(o=>`<text x="${L-10}" y="${y(o)+4}" text-anchor="end" font-size="${narrow?11:12.5}" fill="var(--ink)"><title>${esc(o)}</title>${esc(o.length>(narrow?12:30)?o.slice(0,narrow?11:29)+'…':o)}</text><line x1="${L}" x2="${W-12}" y1="${y(o)}" y2="${y(o)}" stroke="var(--rule)" stroke-dasharray="2 4"/>`).join('');
+ const sh=new Date(C.shock+'T12:00'),d0=x.domain()[0],d1=x.domain()[1];
+ const marks=r.map(d=>{let [a,b]=parse(d.decision_date);if(d.phase==='before'&&b>sh)b=sh;if(d.phase==='after'&&a<sh)a=sh;if(a<d0)a=d0;if(b>d1)b=d1;
+  const c=col(d.nutrition_link),xa=x(a),xb=x(b),yy=y(d.org_name);
+  const t=`<title>${esc(d.org_name+', '+d.decision_date+': '+d.response_option)}</title>`;
+  return (xb-xa>4?`<rect x="${xa}" y="${yy-5}" width="${xb-xa}" height="10" rx="5" fill="${c}" opacity=".45">${t}</rect>`:'')+`<circle cx="${(xa+xb)/2}" cy="${yy}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="1.5">${t}</circle>`}).join('');
+ tl.html(ticks+lanes+`<line x1="${sx}" x2="${sx}" y1="8" y2="${H-26}" stroke="var(--ink)" stroke-width="2"/><text x="${sx+6}" y="12" font-size="12" font-weight="600" fill="var(--ink)">${esc(C.shockLabel)}</text>`+marks);
+ document.getElementById('tl-note').textContent=k==='haiti'?'Bars span the month or period a document reports; dots mark its middle. Most Haiti documents give months, not decision dates.':'Each dot is a decision date or, where only that is known, the date of the report.'}
+function table(k){const r=rowsFor(k).slice().sort((a,b)=>parse(a.decision_date)[0]-parse(b.decision_date)[0]);
+ document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td><a href="${esc(d.source_url)}">${esc(d.source_title)}</a></td></tr>`).join('')}
+function setCase(){const k=location.hash==='#philippines'?'philippines':'haiti';if(k!==cur){cur=k;zoomT=d3.zoomIdentity;picked=null;
+ document.getElementById('pick').innerHTML='<p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p>'}
+ for(const c of ['haiti','philippines'])document.getElementById('t-'+c).setAttribute('aria-current',c===k);
+ kpis(k);document.getElementById('key').innerHTML=keyHTML(k);
+ document.getElementById('find').innerHTML=CASES[k].find.map(s=>`<li>${s}</li>`).join('');
+ document.getElementById('gaps').innerHTML=CASES[k].gaps.map(s=>`<li>${esc(s)}</li>`).join('');
+ document.getElementById('tl-title').textContent=`${CASES[k].name}: decisions against the shock`;
+ table(k);draw();drawTL()}
+document.getElementById('key').addEventListener('change',e=>{const l=e.target.dataset.l;if(l){show[l]=e.target.checked;draw()}});
+window.addEventListener('hashchange',setCase);
+const roM=new ResizeObserver(()=>draw()),roT=new ResizeObserver(()=>drawTL());roM.observe(document.getElementById('mapbox'));roT.observe(tlbox);
+fetch('mapdata.json').then(r=>r.json()).then(j=>{D=j;setCase()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
+}</script>
+</body></html>

@@ -1,0 +1,77 @@
+# response-choice-atlas
+
+A catalog and map of how humanitarian organizations choose food security and nutrition responses in a crisis: which program they picked, under what conditions, and what the documents say drove the choice.
+
+**Status: ANALYSIS IN PROGRESS.** This is an exploratory pilot for Rethinking Early Warning (REW). Nothing here is operational.
+
+## Why
+
+Early warning systems usually start from indicators. This work starts from decisions. Maxwell and colleagues ([HPN Network Paper 73, 2013](https://fic.tufts.edu/wp-content/uploads/Responseananalysischoice-Maxwell2013.pdf)) found that response choices follow agency ethos, staff experience, donor resources and assumptions about risk more than assessments. Coding many decisions against the same criteria shows whether there is any rhythm or reason between situation and choice, and can become light guidance that does not slow decisions down.
+
+Public documents record what organizations decided. They do not record what people knew, or wished they knew, at the moment of deciding. The catalog complements the REW Node 1 interviews and does not replace them.
+
+## Cases
+
+| Case | Window | Why |
+| --- | --- | --- |
+| Haiti | March to June 2024 | Armed-group offensive from 29 February: airport and port closed, roads cut. Conflict is the shock. |
+| Philippines | Super Typhoon Fung-wong (Uwan), November 2025 | A forecastable hazard with several anticipatory action instruments triggered before landfall. |
+
+## Pilot results so far
+
+28 decisions coded from 15 public documents (16 Haiti, 12 Philippines).
+
+- In the Philippines, 8 of 12 decisions came before landfall, all cash, shelter or livelihood protection. No nutrition decision came before landfall.
+- In Haiti, WFP warned its food stocks could run out while UNICEF reported ample therapeutic food stock but no access. The binding constraint differed by agency.
+- Only cluster meeting minutes record options that were weighed. Agency reports record what was done.
+- No decision by a local (GNDR member) organization was found in either case.
+
+Passages were extracted with a web reader and must be checked against each source before external use.
+
+## Layout
+
+```
+data/catalog_pilot.csv     one row per decision (schema below)
+data/coverage_log.csv      per organization: documents searched, used, and what is missing
+scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
+scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
+scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
+site/index.html            map and timeline page (d3), reads site/mapdata.json
+```
+
+## Rebuild
+
+```
+pip install -r requirements.txt
+bash scripts/get_boundaries.sh
+python scripts/build_catalog.py
+python scripts/build_mapdata.py
+cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
+```
+
+## Schema (main fields)
+
+| Field | Meaning |
+| --- | --- |
+| `entry_id`, `case`, `shock_id`, `shock_date` | Which case and shock the decision belongs to |
+| `org_name`, `org_type`, `gndr_member` | Who decided |
+| `decision_type` | Deliver, scale, activate, not activate, suspend, reroute, negotiate access, request funds |
+| `response_level1`, `response_option`, `design_choice` | Maxwell's three levels: what to protect, the program, the design (targeting, transfer value, local procurement) |
+| `modality`, `nutrition_link` | Cash, in-kind, nutrition products...; treatment, prevention or nutrition-sensitive |
+| `decision_date`, `date_precision`, `phase`, `lead_time_days` | When, relative to the shock |
+| `trigger_type`, `trigger_detail`, `info_cited`, `info_gap_admitted` | What the document says prompted the decision |
+| `constraints`, `conflict_event`, `alternatives_named`, `choice_drivers` | What limited or drove the choice |
+| `geo`, `geo_precision` | `COUNTRY\|ADM level\|names`, never finer than the source allows |
+| `source_*`, `passage`, `passage_status` | The document and the supporting passage |
+| `rationale_timing`, `reconstruction_flag`, `flag_note`, `confidence` | Whether the stated reason looks written after the fact, or two documents disagree |
+
+## Cautions
+
+- A map of where documents record action is not a map of need.
+- Small and local organizations publish little; the coverage log keeps that gap visible.
+- Access negotiations in conflict settings are deliberately unpublished.
+- The Haiti need layer marks only areas named as IPC Phase 4 concentrations in March 2024 reporting. It is not the IPC map.
+
+## Data sources
+
+Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Decision sources are listed per row in `data/catalog_pilot.csv`.
