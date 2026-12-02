@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/response-choice-atlas-logo.webp" alt="Response Choice Atlas logo: a map emblem where a route forks into three response choices (cash, therapeutic food, livelihoods)" width="720"></p>
+<p align="center"><img src="assets/response-choice-atlas-logo.webp" alt="Response Choice Atlas logo: a road forks at a signpost toward a market stall, a nutrition tent and cattle grazing by a grain field" width="560"></p>
 
 # response-choice-atlas
 
@@ -39,7 +39,7 @@ scripts/build_catalog.py   source of truth for the catalog rows; writes data/cat
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
 site/index.html            map and timeline page (d3), reads site/mapdata.json
-assets/                    logo (wordmark and square icon) as SVG, PNG and WebP
+assets/                    logo and square emblem (PNG and WebP)
 ```
 
 ## Rebuild
