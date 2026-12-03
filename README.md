@@ -21,15 +21,17 @@ Public documents record what organizations decided. They do not record what peop
 
 ## Pilot results so far
 
-28 decisions coded from 15 public documents (16 Haiti, 12 Philippines).
+60 decisions coded from 45 public documents (36 Haiti, 24 Philippines). The first 28 came from a first pass; the rest from a deeper search on 3 December 2026 (agency situation reports, Red Cross DREF records, cluster minutes, NGO statements, one learning brief).
 
-- In the Philippines, 8 of 12 decisions came before landfall, all cash, shelter or livelihood protection. No nutrition decision came before landfall.
-- In Haiti, WFP warned its food stocks could run out while UNICEF reported ample therapeutic food stock but no access. The binding constraint differed by agency.
-- Only cluster meeting minutes record options that were weighed. Agency reports record what was done.
-- No decision by a local (GNDR member) organization was found in either case.
-- Forecast and pre-agreed triggers led to cash, shelter and livelihood protection, never to nutrition. Half of the nutrition decisions state no reason at all.
+- In the Philippines, 11 of 24 decisions came before landfall, all cash, shelter or livelihood protection. No nutrition decision came before landfall; the nearest is a nutrition-in-emergencies training in June 2025.
+- In Haiti, four organizations paused or stopped work because of the violence (GOAL, Mercy Corps, Concern, CRS). Pauses are rarely published, so this is probably a floor.
+- In Haiti, the therapeutic food pipeline was rerouted rather than stopped: in-country RUTF sourcing, a Cap-Haïtien hub served by an air bridge, and CERF money naming malnutrition treatment.
+- Cash choices in the Philippines come with stated reasons: UNICEF's cash-first policy and DSWD's view that relief packs do not cover all needs. Modality choices in Haiti mostly do not.
+- Only cluster minutes and one NGO statement record options that were weighed. Agency reports record what was done.
+- No decision recorded by a GNDR member in its own document was found in either case. Local groups (IDEJEN, PDRRN, Catholic dioceses) appear through partners or news.
+- Forecast and pre-agreed triggers led to cash, shelter and livelihood protection, never to nutrition. Four of the ten nutrition decisions state no reason.
 
-Every passage was checked against its source on 3 December 2026; six were corrected to the source’s exact wording.
+Every passage was checked against its source on 3 December 2026; six were corrected to the source’s exact wording and one was re-sourced to the organization’s own statement.
 
 ## Layout
 

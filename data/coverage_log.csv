@@ -1,16 +1,32 @@
 case,organization,org_type,gndr_member,documents_searched,documents_used,rows,what_is_missing
-Haiti,WFP,UN,no,"country briefs Mar, Apr, May 2024; news releases 11 Apr and 3 Jun 2024",4,10,"Brief gives monthly totals, not decision dates; no commune-level locations; no reasons for modality choice"
-Haiti,UNICEF,UN,no,"press releases 26 Mar and 9 May 2024; 2024 appeal",2,4,"No site or commune breakdown; RUTF quantities not stated; monthly sitreps for Mar to Jun 2024 not yet read"
+Haiti,WFP,UN,no,"country briefs Feb, Mar, Apr, May 2024; news releases 11 Apr and 3 Jun 2024",4,10,"Briefs give monthly totals, not decision dates; no commune-level locations; no reasons for modality choice"
+Haiti,UNICEF,UN,no,"press releases 26 Mar, 9 May, 22 May 2024; sitrep No. 4 (May 2024); story 28 Jun 2024; UN News 22 May 2024",5,7,Sitreps for March and April not read; RUTF quantities and where locally sourced RUTF went are not stated
 Haiti,Save the Children,international NGO,unknown,"press releases 14 Mar, 26 Mar, 24 Apr 2024",1,1,"Press releases only: activities named without scale, dates or places"
-Haiti,Logistics Sector (WFP-led),UN,no,"meeting minutes 5 Apr 2024",1,1,"Only one set of minutes read; weekly minutes through June likely hold more decisions"
-Haiti,Haitian Red Cross / IFRC,Red Cross or Red Crescent,unknown,"IFRC operation update MDRHT021 (found)",0,0,"PDF could not be read from Claude's workspace (IFRC GO blocked); the Red Cross appears only as a meeting participant"
-Haiti,GNDR member (Views from the Frontline partners),local,yes,"GNDR Haiti page; web search",0,0,"No 2024 documents found for any named partner; GNDR member directory not reachable"
-Philippines,WFP with DSWD,UN,no,"activation summary; country briefs Nov and Dec 2025; after-action review",3,3,"Full after-action review PDF could not be fetched; only its landing page was read"
-Philippines,OCHA / CERF,UN,no,"flash updates 1 and 2; CERF key messages Dec 2025",2,1,"Allocation by agency not stated"
-Philippines,Philippine Red Cross / IFRC,Red Cross or Red Crescent,unknown,"activation report 30 Apr 2026; annual report Mar 2026",1,1,"Readiness and kit numbers by municipality not extracted"
-Philippines,FAO with Department of Agriculture,UN,no,"FAO story Mar 2026; OCHA flash update 1",1,1,"No decision date, trigger value or cash amount"
-Philippines,IOM,UN,no,"OCHA flash update 1",1,1,"No own document read"
-Philippines,Oxfam and PDRRN,international NGO,unknown,"OCHA flash updates 1 and 2",1,1,"No own document read; scale unknown"
-Philippines,CODE-NGO and Caritas Philippines,national NGO,unknown,"OCHA flash update 2",1,1,"One sentence only"
-Philippines,UNICEF,UN,no,"sitreps (13 Nov, 17 Dec 2025); OCHA flash update 2",2,2,"No pre-landfall nutrition action found"
-Philippines,Center for Disaster Preparedness (GNDR-affiliated),national NGO,yes,"web search",0,0,"No public record of Uwan decisions found"
+Haiti,Logistics Sector (WFP-led),UN,no,minutes 5 Apr 2024; summary of minutes 8 Mar 2024; airbridge feedback story; OCHA sitrep 14,3,3,Weekly minutes through June not read; 8 March minutes read only as a summary
+Haiti,WFP / UNHAS,UN,no,OCHA sitrep 12 (27 Mar 2024); WFP news 3 Jun 2024,2,2,Flight schedules and cargo volumes by route not extracted
+Haiti,Haitian Red Cross / IFRC,Red Cross or Red Crescent,unknown,DREF MDRHT021 (ReliefWeb page; operation update and final report found),1,1,"DREF plan of action and updates come back as unreadable files here, so sectors and communes are not coded"
+Haiti,OCHA / CERF,UN,no,"CERF allocation summary 24-RR-HTI-64320; CERF report (found); OCHA sitreps 5, 10, 12, 14, 15",2,1,Allocation split by agency and sector not extracted; CERF report read only in part
+Haiti,European Commission (ECHO),donor,no,ECHO news 18 Apr 2024,1,1,Flight numbers after April not found
+Haiti,Action Against Hunger,international NGO,unknown,press releases 26 Mar 2024 and later; mission page,1,1,No record of its own nutrition or cash work in March to June 2024
+Haiti,Concern Worldwide,international NGO,unknown,"USAID/BHA fact sheet 15 Mar 2024; Concern press releases 19 Feb, 5 Mar 2024; 2024 factsheet",1,1,Only the donor reports the halted nutrition work; Concern's own account not found
+Haiti,Mercy Corps,international NGO,unknown,press releases 7 Mar 2024 and later,1,1,When Port-au-Prince work restarted is not stated
+Haiti,GOAL,international NGO,unknown,GOAL story 15 Apr 2024,1,2,Restart dates for each programme not stated
+Haiti,"CORE, World Central Kitchen, Acceso",international NGO,unknown,learning brief Oct 2024 (landing page); WCK news 18 and 26 Mar 2024; CORE pages,2,2,Full learning brief with monitoring findings not read; kitchen locations not listed
+Haiti,Catholic Relief Services,international NGO,unknown,CRS emergency update Apr/May 2024; Catholic Health World 28 Mar 2024,2,2,Scale of the relocation cash and of work outside the capital not stated
+Haiti,CARE with IDEJEN,international NGO,unknown,CARE press release 30 May 2024,1,1,"Which sites, and what each partner provided, not stated"
+Haiti,FAO,UN,no,FAO news 25 Mar and Sep 2024,1,1,Stated readiness only; no record of delivery in March to June 2024
+Haiti,GNDR member (Views from the Frontline partners),local,yes,"GNDR Haiti page; web search for Haitian organizations (Fonkoze, FOKAL, IDEJEN)",0,0,No 2024 document from any named GNDR partner; Haitian groups appear only through international NGOs
+Philippines,WFP with DSWD,UN,no,activation summary; country briefs Nov and Dec 2025; after-action review landing page; WFP news,4,3,Full after-action review PDF could not be fetched; only its landing page was read
+Philippines,OCHA / CERF,UN,no,flash updates 1 and 2; CERF key messages Dec 2025,2,1,Allocation by agency not stated
+Philippines,Philippine Red Cross / IFRC,Red Cross or Red Crescent,unknown,EAP activation 7 Nov 2025; activation report 30 Apr 2026; EAP annual report Mar 2026; DREF MDRPH057; appeal strategy revision 20 Nov 2025,4,3,Readiness and kit numbers by municipality not extracted; DREF sectors not coded
+Philippines,FAO with Department of Agriculture,UN,no,FAO story Mar 2026; OCHA flash update 1,1,1,"No decision date, trigger value or cash amount"
+Philippines,IOM,UN,no,OCHA flash update 1,1,1,No own document read
+Philippines,Oxfam Pilipinas and PDRRN,international NGO,unknown,Oxfam Pilipinas statement 10 Nov 2025; OCHA flash update 2; Anticipation Hub news,2,1,Eastern Samar distribution known only from OCHA
+Philippines,CODE-NGO and Caritas Philippines,national NGO,unknown,OCHA flash update 2; Vatican News/LiCAS 9 Nov 2025,2,2,Diocesan actions known from one news story
+Philippines,UNICEF,UN,no,"sitreps 10 Nov, 13 Nov, 17 Dec 2025; story 18 Dec 2025; story 19 Jun 2025; OCHA flash update 2",5,4,No pre-landfall nutrition action found; sitreps 3 and 4 not read in full
+Philippines,DSWD (Government of the Philippines),government,no,PTV News 13 Nov 2025; Daily Tribune 9 Nov 2025,1,2,Official DSWD DROMIC reports not read
+Philippines,Humanity & Inclusion (Start Ready),international NGO,unknown,HI news 7 Nov 2025; Start Ready case study 2025; UK government statement 26 Nov 2025,1,1,Start Ready activation for Uwan itself not documented; HI's response is for Kalmaegi
+Philippines,Plan International,international NGO,unknown,press release 10 Nov 2025,1,1,Places and scale not stated
+Philippines,World Vision Philippines,international NGO,unknown,"Manila Bulletin 11 Nov 2025; assessment summary 21 Nov 2025 (found, not read)",1,1,Assessment summary not read; no pre-landfall action reported
+Philippines,Save the Children Philippines,international NGO,unknown,press releases 10 and 11 Nov 2025; appeal page,1,1,Plans not tied to Uwan in the text
+Philippines,Center for Disaster Preparedness (GNDR-affiliated),national NGO,yes,web search,0,0,No public record of Uwan decisions found
