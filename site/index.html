@@ -185,12 +185,15 @@ function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.get
   rd(dep,1,'var(--road)').attr('opacity',.5);rd(nat,3.8,'var(--land)').attr('opacity',.85);rd(nat,k==='haiti'?2.1:1.8,'var(--road)')}
  z.append('g').selectAll('path').data(G.adm1).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--brown)').attr('stroke-width',1.1).attr('pointer-events','none');
  if(show.need&&k==='philippines')z.append('g').selectAll('path').data(G.adm1.filter(f=>f.properties.cerf)).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--teal)').attr('stroke-width',2.6).attr('stroke-dasharray','6 4').attr('pointer-events','none');
- const mg=map.append('g'),cg=map.append('g').attr('pointer-events','none');
+ const mg=map.append('g'),cg=map.append('g').attr('pointer-events','none'),sg=map.append('g').attr('pointer-events','none');
+ function placeScale(t){const a=pr.invert(t.invert([W/2-50,H/2])),b=pr.invert(t.invert([W/2+50,H/2])),kpp=d3.geoDistance(a,b)*6371/100;
+  const max=kpp*110,e=10**Math.floor(Math.log10(max)),nice=[5,2,1].map(m=>m*e).find(v=>v<=max),L=nice/kpp,x=14,y=H-16;
+  sg.html(`<rect x="${x-6}" y="${y-22}" width="${L+12+46}" height="30" rx="4" fill="var(--land)" opacity=".85"/><path d="M${x},${y-5}V${y}H${(x+L).toFixed(1)}V${y-5}" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M${(x+L/2).toFixed(1)},${y-3}V${y}" stroke="var(--ink)" stroke-width="1.5"/><text x="${(x+L+6).toFixed(1)}" y="${y+1}" font-size="12" font-weight="700" fill="var(--ink)">${nice>=1?nice:nice*1000} ${nice>=1?'km':'m'}</text>`)}
  function placeMarks(t){mg.html((show.pts?G.points:[]).map(d=>{const [px,py]=pr([d.lon,d.lat]),x=t.applyX(px),y=t.applyY(py);
   return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">${markPath(d.k)}<title>${esc(d.n)}</title></g>`}).join(''))}
  const over=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
  function placeCities(t){
-  const maxTier=t.k>=1.8?2:1,placed=[],marks=(show.pts?G.points:[]).map(d=>{const [x,y]=pr([d.lon,d.lat]);return [t.applyX(x)-10,t.applyY(y)-10,20,20]});
+  const maxTier=t.k>=1.8?2:1,placed=[[0,H-46,190,46]],marks=(show.pts?G.points:[]).map(d=>{const [x,y]=pr([d.lon,d.lat]);return [t.applyX(x)-10,t.applyY(y)-10,20,20]});
   const cities=show.cities?CITIES[k]:[],shields=show.roads?(G.roads||[]).filter(f=>f.properties.shield):[];
   const items=[...cities.filter(c=>c[3]===1).map(c=>({c})),...shields.map(f=>({f})),...cities.filter(c=>c[3]===2&&maxTier>=2).map(c=>({c}))];
   const fits=b=>!(b[0]<2||b[0]+b[2]>W-2||b[1]<2||b[1]+b[3]>H-2)&&!placed.some(q=>over(q,b))&&!marks.some(m=>over(m,b));
@@ -207,7 +210,7 @@ function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.get
    if(ok){const tx=ok[2]==='start'?ok[0]+2:ok[2]==='end'?ok[0]+w-2:ok[0]+w/2;
     out+=`<text x="${tx.toFixed(1)}" y="${(ok[1]+h-4).toFixed(1)}" text-anchor="${ok[2]}" font-size="${fs}" font-weight="${tier===1?700:500}" fill="var(--ink)" stroke="var(--land)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(n)}</text>`}}
   cg.html(out)}
- const zm=d3.zoom().scaleExtent([1,10]).on('zoom',e=>{const t=e.transform;zoomT=t;z.attr('transform',t);map.select('#hatch').attr('patternTransform',`scale(${1/t.k}) rotate(45)`);map.select('#dots').attr('patternTransform',`scale(${1/t.k})`);placeMarks(t);placeCities(t)});map.call(zm).call(zm.transform,zoomT)}
+ const zm=d3.zoom().scaleExtent([1,10]).on('zoom',e=>{const t=e.transform;zoomT=t;z.attr('transform',t);map.select('#hatch').attr('patternTransform',`scale(${1/t.k}) rotate(45)`);map.select('#dots').attr('patternTransform',`scale(${1/t.k})`);placeMarks(t);placeCities(t);placeScale(t)});map.call(zm).call(zm.transform,zoomT)}
 function pick(f){const ids=new Set(f.properties.ids),r=D.rows.filter(x=>ids.has(x.entry_id));
  document.getElementById('pick').innerHTML=`<h3>${esc(f.properties.n)}</h3><ul>${r.map(x=>`<li><b>${esc(x.org_name)}</b>, ${esc(x.decision_date)}: ${esc(x.response_option)}${x.reconstruction_flag==='yes'?' <span class="flag">flagged</span>':''}</li>`).join('')}</ul>`}
 function parse(s){if(s.includes('/')){const [a,b]=s.split('/');return [parse(a)[0],parse(b)[1]]}
