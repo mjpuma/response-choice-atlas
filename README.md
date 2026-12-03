@@ -42,6 +42,10 @@ site/index.html            map and timeline page (d3), reads site/mapdata.json
 assets/                    logo (ResponseChoiceAtlas.png, and a lighter ResponseChoiceAtlas.webp for the web)
 ```
 
+## View the map
+
+Once GitHub Pages is on (Settings, Pages, Source: GitHub Actions), the map and timeline are published from `site/` at https://mjpuma.github.io/response-choice-atlas/ and update on every push to `site/`.
+
 ## Rebuild
 
 ```
