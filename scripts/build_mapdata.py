@@ -86,6 +86,9 @@ cols = ["entry_id", "case", "org_name", "org_type", "decision_type", "response_o
         "info_cited", "constraints", "conflict_event", "alternatives_named", "geo", "geo_precision",
         "source_title", "source_url", "source_type", "passage", "rationale_timing", "reconstruction_flag",
         "flag_note", "confidence", "choice_group", "driver_group", "passage_status"]
+roads = json.load(open("data/roads.geojson"))["features"]
+hti["roads"] = [f for f in roads if f["properties"]["country"] == "HTI"]
+phl["roads"] = [f for f in roads if f["properties"]["country"] == "PHL"]
 data = {"HTI": rnd(hti), "PHL": rnd(phl), "rows": df[cols].to_dict("records")}
 s = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 open("site/mapdata.json", "w").write(s)

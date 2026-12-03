@@ -1,0 +1,70 @@
+"""Main roads for the map, written to data/roads.geojson.
+
+Philippines: Natural Earth 10m roads (major highways and scalerank-3 roads),
+clipped to the country and simplified.
+
+Haiti: Natural Earth's Haitian roads are too generalized (RN1 misplaced, RN3
+missing), and OpenStreetMap was not reachable when this was built. So the four
+national routes are drawn SCHEMATICALLY through the main towns each one links.
+They show which corridors connect which places, not the exact alignment.
+Replace with OpenStreetMap trunk/primary roads when available.
+"""
+import json
+import os
+import urllib.request
+
+import geopandas as gpd
+import shapely
+from shapely.geometry import LineString, mapping
+from shapely.ops import linemerge
+
+NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_roads.geojson"
+NE_PATH = "boundaries/ne_10m_roads.geojson"
+
+# (lon, lat) waypoints through towns on each route; approximate.
+HAITI = {
+    "RN1": [(-72.335, 18.555), (-72.300, 18.610), (-72.270, 18.645), (-72.419, 18.734), (-72.512, 18.770),
+            (-72.703, 18.950), (-72.694, 19.108), (-72.689, 19.447), (-72.484, 19.483), (-72.468, 19.598),
+            (-72.400, 19.705), (-72.198, 19.759)],
+    "RN2": [(-72.335, 18.548), (-72.365, 18.523), (-72.399, 18.534), (-72.527, 18.541), (-72.634, 18.511),
+            (-72.769, 18.430), (-72.867, 18.431), (-73.090, 18.446), (-73.231, 18.374), (-73.398, 18.280),
+            (-73.546, 18.262), (-73.655, 18.299), (-73.750, 18.193)],
+    "RN3": [(-72.335, 18.555), (-72.226, 18.578), (-72.180, 18.660), (-72.105, 18.835), (-72.004, 19.143),
+            (-72.115, 19.335), (-72.198, 19.437), (-72.243, 19.528), (-72.198, 19.759)],
+    "RN7": [(-73.750, 18.193), (-73.867, 18.317), (-73.950, 18.483), (-74.114, 18.650)],
+}
+# where each route's shield sits (lon, lat), on the line
+HAITI_SHIELDS = {"RN1": (-72.700, 19.030), "RN2": (-72.818, 18.430), "RN3": (-72.054, 18.990), "RN7": (-73.910, 18.400)}
+
+def main():
+    feats = []
+    for ref, pts in HAITI.items():
+        feats.append({"type": "Feature", "properties": {"country": "HTI", "ref": ref, "schematic": True,
+                      "shield": list(HAITI_SHIELDS[ref])}, "geometry": mapping(LineString(pts))})
+    if not os.path.exists(NE_PATH):
+        os.makedirs("boundaries", exist_ok=True)
+        urllib.request.urlretrieve(NE_URL, NE_PATH)
+    r = gpd.read_file(NE_PATH)
+    phl = gpd.read_file("boundaries/PHL-ADM1.geojson").union_all()
+    s = r[r.intersects(phl)]
+    s = s[(s["type"] == "Major Highway") | ((s["type"] == "Road") & (s["scalerank"] == 3))]
+    merged = linemerge(shapely.set_precision(s.geometry.union_all(), 0.002)).simplify(0.003)
+    for g in getattr(merged, "geoms", [merged]):
+        if g.length < 0.004:
+            continue
+        feats.append({"type": "Feature", "properties": {"country": "PHL", "ref": None, "schematic": False},
+                      "geometry": mapping(g)})
+    out = {"type": "FeatureCollection", "features": feats}
+    def rnd(o):
+        if isinstance(o, float):
+            return round(o, 3)
+        if isinstance(o, (list, tuple)):
+            return [rnd(x) for x in o]
+        if isinstance(o, dict):
+            return {k: rnd(v) for k, v in o.items()}
+        return o
+    json.dump(rnd(out), open("data/roads.geojson", "w"), separators=(",", ":"))
+    print(len(feats), "features,", os.path.getsize("data/roads.geojson") // 1024, "KB")
+
+if __name__ == "__main__":
+    main()

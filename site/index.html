@@ -18,7 +18,7 @@
    PICTURE: the country drawn large, decisions as magenta fills, need and context hatched in contour brown.
    COLOUR and TYPE: sea #bfe3ee, land #fbfbf2, contour #a8551b, ink #13242e, route magenta #d6127e; Overpass.
    LAYOUT: map plus margin legend first, then timeline, findings, the full decision table, caveats. */
-:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123441);--land:light-dark(#fbfbf2,#1a2a31);--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9f0ee);--mute:light-dark(#566b74,#9fb3b8);--brown:light-dark(#a8551b,#d98c4f);--mag:#d6127e;--teal:light-dark(#0b5d63,#5fb8b6);--rule:light-dark(#d9d6c6,#2c3f46)}
+:root{--road:light-dark(#5c5247,#c2b4a0);color-scheme:light dark;--sea:light-dark(#bfe3ee,#123441);--land:light-dark(#fbfbf2,#1a2a31);--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9f0ee);--mute:light-dark(#566b74,#9fb3b8);--brown:light-dark(#a8551b,#d98c4f);--mag:#d6127e;--teal:light-dark(#0b5d63,#5fb8b6);--rule:light-dark(#d9d6c6,#2c3f46)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
@@ -125,7 +125,7 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 </div></div></section>
 
 <footer class="band" style="padding-top:0"><div class="wrap note">
-<p>Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Point and city locations are approximate. Updated 3 December 2026.</p>
+<p>Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Point and city locations are approximate. Roads: Natural Earth for the Philippines; Haiti’s national routes are drawn schematically through the towns they link, pending OpenStreetMap data. Updated 3 December 2026.</p>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -144,7 +144,7 @@ const CASES={haiti:{code:'HTI',name:'Haiti',shock:'2024-02-29',shockLabel:'Offen
    '<b>CERF money went first to northern Luzon, outside its regular coverage,</b> where OCHA says limited preparedness constrained early action.'],
   gaps:['The full WFP after-action review could not be fetched here; only its landing page was read.','National NGOs appear in one sentence (CODE-NGO, Caritas); no GNDR member record found.','Municipality-level targeting for the cash transfers.','Decisions for Kalmaegi, the storm a week earlier, are not yet separated out.']}};
 let D=null,cur=null,zoomT=d3.zoomIdentity,picked=null;
-const show={act:true,need:true,pts:true,cities:true};
+const show={act:true,need:true,pts:true,cities:true,roads:true};
 // [name, lon, lat, tier]: tier 1 always shown, tier 2 once zoomed in. Locations approximate.
 const CITIES={haiti:[['Port-au-Prince',-72.307,18.594,1],['Cap-Haïtien',-72.198,19.759,1],['Gonaïves',-72.689,19.447,1],['Les Cayes',-73.750,18.193,1],
  ['Jérémie',-74.114,18.650,2],['Jacmel',-72.535,18.234,2],['Hinche',-72.004,19.143,2],['Port-de-Paix',-72.830,19.940,2],['Saint-Marc',-72.694,19.108,2],['Miragoâne',-73.090,18.446,2]],
@@ -160,6 +160,7 @@ function keyHTML(k){const need=k==='haiti'?'Named IPC Phase 4 concentration area
  return `<label><input type="checkbox" data-l="act" ${show.act?'checked':''}><span class="sw" style="background:var(--mag);opacity:.75"></span>Documented decisions (darker = more)</label>
  <label><input type="checkbox" data-l="need" ${show.need?'checked':''}>${k==='haiti'?'<span class="sw" style="background:repeating-linear-gradient(45deg,var(--brown) 0 2px,transparent 2px 5px)"></span>':'<span class="sw" style="border:2.5px dashed var(--teal);background:radial-gradient(var(--brown) 1.2px,transparent 1.6px) 0 0/6px 6px"></span>'}${esc(need)}</label>
  <label><input type="checkbox" data-l="pts" ${show.pts?'checked':''}><span class="sw" style="border-radius:50%;width:14px;background:var(--ink)"></span>${esc(pts)}</label>
+ <label><input type="checkbox" data-l="roads" ${show.roads?'checked':''}><span class="sw" style="border:0;height:4px;background:var(--road);border-radius:2px"></span>${k==='haiti'?'National routes (schematic, through main towns)':'Main roads'}</label>
  <label><input type="checkbox" data-l="cities" ${show.cities?'checked':''}><span class="sw" style="border:0;width:22px;font-size:12px;font-weight:700;line-height:14px;text-align:center">Aa</span>Main cities (more appear as you zoom in)</label>`}
 function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.getElementById('mapbox');
  const W=box.clientWidth,H=box.clientHeight;map.attr('viewBox',`0 0 ${W} ${H}`);
@@ -178,6 +179,8 @@ function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.get
    .attr('stroke',f=>f===picked?'var(--ink)':'#fff').attr('stroke-width',f=>f===picked?2.5:.8).style('cursor','pointer')
    .on('mousemove',(e,f)=>{const r=box.getBoundingClientRect();tip.textContent=`${f.properties.n}: ${f.properties.ids.length} decision${f.properties.ids.length>1?'s':''}`;tip.style.left=Math.min(e.clientX-r.left+12,W-270)+'px';tip.style.top=(e.clientY-r.top+12)+'px';tip.style.opacity=1})
    .on('mouseleave',()=>tip.style.opacity=0).on('click',(e,f)=>{picked=f;pick(f);draw()})}
+ if(show.roads&&G.roads){const rd=(w,c)=>z.append('g').attr('pointer-events','none').selectAll('path').data(G.roads).join('path').attr('d',path).attr('fill','none').attr('stroke',c).attr('stroke-width',w).attr('vector-effect','non-scaling-stroke').attr('stroke-linecap','round').attr('stroke-linejoin','round');
+  rd(k==='haiti'?4.2:3.6,'var(--land)').attr('opacity',.85);rd(k==='haiti'?2.2:1.8,'var(--road)')}
  z.append('g').selectAll('path').data(G.adm1).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--brown)').attr('stroke-width',1.1).attr('pointer-events','none');
  if(show.need&&k==='philippines')z.append('g').selectAll('path').data(G.adm1.filter(f=>f.properties.cerf)).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--teal)').attr('stroke-width',2.6).attr('stroke-dasharray','6 4').attr('pointer-events','none');
  if(show.pts){const p=z.append('g').selectAll('g').data(G.points).join('g').attr('transform',d=>`translate(${pr([d.lon,d.lat])})`);
@@ -185,14 +188,20 @@ function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.get
   p.append('title').text(d=>d.n)}
  const cg=map.append('g').attr('pointer-events','none');
  const over=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
- function placeCities(t){if(!show.cities){cg.html('');return}
+ function placeCities(t){
   const maxTier=t.k>=1.8?2:1,placed=[],marks=(show.pts?G.points:[]).map(d=>{const [x,y]=pr([d.lon,d.lat]);return [t.applyX(x)-10,t.applyY(y)-10,20,20]});
+  const cities=show.cities?CITIES[k]:[],shields=show.roads?(G.roads||[]).filter(f=>f.properties.shield):[];
+  const items=[...cities.filter(c=>c[3]===1).map(c=>({c})),...shields.map(f=>({f})),...cities.filter(c=>c[3]===2&&maxTier>=2).map(c=>({c}))];
+  const fits=b=>!(b[0]<2||b[0]+b[2]>W-2||b[1]<2||b[1]+b[3]>H-2)&&!placed.some(q=>over(q,b))&&!marks.some(m=>over(m,b));
   let out='';
-  for(const [n,lon,lat,tier] of CITIES[k]){if(tier>maxTier)continue;
-   const [px,py]=pr([lon,lat]),x=t.applyX(px),y=t.applyY(py);if(x<4||y<4||x>W-4||y>H-4)continue;
+  for(const it of items){
+   if(it.f){const [lon,lat]=it.f.properties.shield,[px,py]=pr([lon,lat]),x=t.applyX(px),y=t.applyY(py),b=[x-16,y-10,32,20];
+    if(!fits(b))continue;placed.push(b);
+    out+=`<rect x="${(x-16).toFixed(1)}" y="${(y-10).toFixed(1)}" width="32" height="20" rx="5" fill="var(--road)" stroke="var(--land)" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${esc(it.f.properties.ref)}</text>`;continue}
+   const [n,lon,lat,tier]=it.c,[px,py]=pr([lon,lat]),x=t.applyX(px),y=t.applyY(py);if(x<4||y<4||x>W-4||y>H-4)continue;
    const fs=tier===1?13:12,w=n.length*fs*.58+6,h=fs+4;
    const opts=[[x+6,y-h/2,'start'],[x-6-w,y-h/2,'end'],[x-w/2,y-h-5,'middle'],[x-w/2,y+5,'middle'],[x+16,y-h-8,'start'],[x-16-w,y-h-8,'end'],[x+16,y+8,'start'],[x-16-w,y+8,'end'],[x-w/2,y-h-20,'middle'],[x-w/2,y+20,'middle']];
-   let ok=null;for(const o of opts){const b=[o[0],o[1],w,h];if(b[0]<2||b[0]+w>W-2||b[1]<2||b[1]+h>H-2)continue;if(placed.some(q=>over(q,b))||marks.some(m=>over(m,b)))continue;ok=o;placed.push(b);break}
+   let ok=null;for(const o of opts){const b=[o[0],o[1],w,h];if(fits(b)){ok=o;placed.push(b);break}}
    out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tier===1?3.2:2.5}" fill="var(--ink)" stroke="var(--land)" stroke-width="1.2"/>`;
    if(ok){const tx=ok[2]==='start'?ok[0]+2:ok[2]==='end'?ok[0]+w-2:ok[0]+w/2;
     out+=`<text x="${tx.toFixed(1)}" y="${(ok[1]+h-4).toFixed(1)}" text-anchor="${ok[2]}" font-size="${fs}" font-weight="${tier===1?700:500}" fill="var(--ink)" stroke="var(--land)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(n)}</text>`}}
