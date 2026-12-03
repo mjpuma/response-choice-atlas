@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NGO decision catalog pilot</title>
+<title>Response Choice Atlas</title>
+<meta name="description" content="What humanitarian responders chose, where, and why: a catalog and map of food security and nutrition decisions in Haiti (2024) and the Philippines (2025), built from public documents.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Response Choice Atlas">
+<meta property="og:description" content="What humanitarian responders chose, where, and why. Food security and nutrition decisions in Haiti (2024) and the Philippines (2025), mapped from public documents. Exploratory pilot.">
+<meta property="og:url" content="https://mjpuma.github.io/response-choice-atlas/">
+<meta property="og:image" content="https://mjpuma.github.io/response-choice-atlas/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Response Choice Atlas logo: a globe and compass over a landscape with a signpost, market stall, cattle and grain">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a survey sheet for program staff and donors; plain, exact, calm.
@@ -37,14 +47,26 @@ td.d{white-space:nowrap}.pill{display:inline-block;font-size:12px;padding:0 7px;
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 @media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.mapbox{min-height:440px}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.mapbox{min-height:360px}}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:32px;align-items:center}.hd img{width:168px;height:168px;border-radius:50%;display:block}
+.brand{font-weight:800;font-size:15px;color:var(--brown);margin:0 0 10px;letter-spacing:.01em}.brand a{color:inherit;text-decoration:none}
+.mx{display:grid;grid-template-columns:180px repeat(6,minmax(104px,1fr));min-width:820px;font-size:14px}
+.mx .h{font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px 8px;align-self:end;line-height:1.25}
+.mx .rl{font-weight:600;padding:10px 10px 10px 0;border-top:1px solid var(--rule)}.mx .rl.n{color:var(--mag)}
+.mx .c{border-top:1px solid var(--rule);border-left:1px solid var(--rule);padding:9px;min-height:58px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--bg);padding:0;cursor:pointer}.dot.h{background:var(--brown)}.dot.p{background:var(--teal)}
+.dot:focus-visible{outline:3px solid var(--mag);outline-offset:1px}
+tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
+.about p{max-width:70ch}.links a{white-space:nowrap}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr)}.hd img{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<header class="band"><div class="wrap">
+<header class="band"><div class="wrap hd"><div>
+<p class="brand">Response Choice Atlas</p>
 <span class="tag">Exploratory pilot · analysis in progress · not operational</span>
 <h1>Where early action happened, it was cash and shelter. Nutrition came after the shock.</h1>
 <p class="lede">28 decisions documented in public sources: Haiti during the armed-group offensive of March to June 2024, and Super Typhoon Fung-wong (Uwan) in the Philippines, November 2025. Each one records what was chosen, where, when, and what the document says drove it.</p>
-<nav class="switch" aria-label="Case"><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a></nav>
-</div></header>
+<nav class="switch" aria-label="Case"><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a><a href="#about" id="t-about">About and data</a></nav>
+</div><img src="emblem.webp" alt="" width="168" height="168"></div></header>
 
 <section class="sheet" aria-label="Map">
 <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Map of documented decisions"></svg><div class="tip" id="tip"></div></div>
@@ -71,14 +93,39 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 <div><h2>What it cannot show yet</h2><ul class="find" id="gaps"></ul></div>
 </div></section>
 
+<section class="band" style="padding-top:0" aria-labelledby="mx-title"><div class="wrap">
+<h2 id="mx-title">What drove each choice, both cases</h2>
+<p class="lede">Forecast and pre-agreed triggers led to cash, shelter and livelihood protection, never to nutrition. Half of the nutrition decisions state no reason at all; the rest followed an assessment or a request. Security shocks went mostly into logistics and access.</p>
+<div class="key" style="grid-auto-flow:column;justify-content:start;gap:18px;margin:16px 0 10px;font-size:13px">
+<span><span class="dot h" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Haiti, March to June 2024</span>
+<span><span class="dot p" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Philippines, Fung-wong 2025</span></div>
+<div class="scroll"><div class="mx" id="mx" role="table" aria-label="Decisions by what drove them and what was chosen"></div></div>
+<p class="note">Each dot is one decision, placed by what its document says prompted it (columns) and the kind of response chosen (rows). Select a dot to see it in the table. Groups are coded by hand from the catalog; with 28 decisions from two cases this describes a pattern and tests nothing.</p>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Every decision in this case</h2>
-<p class="note">Passages were extracted with a web reader and still need checking against each source. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
+<p class="note">Each passage was checked against its source on 3 December 2026, and six were corrected to the source’s exact wording. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
 <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>When</th><th>Organization</th><th>Decision</th><th>Nutrition link</th><th>Where</th><th>Stated driver</th><th>Source</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
+<section class="band about" id="about" style="padding-top:0"><div class="wrap cols">
+<div><h2>About this atlas</h2>
+<p>The Response Choice Atlas records how humanitarian organizations choose food security and nutrition responses: which program they picked, under what conditions, and what the documents say drove the choice. It starts from decisions rather than indicators, as part of the Rethinking Early Warning work of the Food for Humanity Initiative at Columbia University.</p>
+<p>Each decision is coded from a public document: appeals, situation reports, early action protocols, activation reports, after-action reviews and cluster minutes. Response options follow the three levels of <a href="https://fic.tufts.edu/wp-content/uploads/Responseananalysischoice-Maxwell2013.pdf">Maxwell and colleagues’ roadmap for response analysis</a> (2013): what is being protected, the program, and its design. Every row keeps the passage it rests on and a link to the source.</p>
+</div>
+<div><h2>Read with care</h2>
+<ul class="find">
+<li>This is an exploratory pilot. Nothing here is operational, and nothing is an assessment of any organization’s performance.</li>
+<li>Documents record what was done, not what people knew when they decided. Interviews with decision-makers fill that gap.</li>
+<li>Small and local organizations publish little, and access negotiations in conflict are deliberately unpublished, so both are undercounted.</li>
+<li>A map of documented action is not a map of need.</li>
+</ul>
+<p class="links"><a href="https://github.com/mjpuma/response-choice-atlas">Code and data on GitHub</a> · <a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/catalog_pilot.csv">Decision catalog (CSV)</a> · <a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/coverage_log.csv">Coverage log (CSV)</a> · <a href="https://mjpuma.github.io/">Michael J. Puma, Columbia University</a></p>
+</div></div></section>
+
 <footer class="band" style="padding-top:0"><div class="wrap note">
-<p>Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Point locations are approximate. Built 2 December 2026 for Rethinking Early Warning.</p>
+<p>Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Point locations are approximate. Updated 3 December 2026.</p>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -152,8 +199,8 @@ function drawTL(){if(!D)return;const k=cur,C=CASES[k],r=rowsFor(k);const orgs=[.
  tl.html(ticks+lanes+`<line x1="${sx}" x2="${sx}" y1="8" y2="${H-26}" stroke="var(--ink)" stroke-width="2"/><text x="${sx+6}" y="12" font-size="12" font-weight="600" fill="var(--ink)">${esc(C.shockLabel)}</text>`+marks);
  document.getElementById('tl-note').textContent=k==='haiti'?'Bars span the month or period a document reports; dots mark its middle. Most Haiti documents give months, not decision dates.':'Each dot is a decision date or, where only that is known, the date of the report.'}
 function table(k){const r=rowsFor(k).slice().sort((a,b)=>parse(a.decision_date)[0]-parse(b.decision_date)[0]);
- document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td><a href="${esc(d.source_url)}">${esc(d.source_title)}</a></td></tr>`).join('')}
-function setCase(){const k=location.hash==='#philippines'?'philippines':'haiti';if(k!==cur){cur=k;zoomT=d3.zoomIdentity;picked=null;
+ document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr id="r-${esc(d.entry_id)}"><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td><a href="${esc(d.source_url)}">${esc(d.source_title)}</a></td></tr>`).join('')}
+function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':(h==='#haiti'||!cur)?'haiti':cur;if(k!==cur){cur=k;zoomT=d3.zoomIdentity;picked=null;
  document.getElementById('pick').innerHTML='<p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p>'}
  for(const c of ['haiti','philippines'])document.getElementById('t-'+c).setAttribute('aria-current',c===k);
  kpis(k);document.getElementById('key').innerHTML=keyHTML(k);
@@ -164,6 +211,16 @@ function setCase(){const k=location.hash==='#philippines'?'philippines':'haiti';
 document.getElementById('key').addEventListener('change',e=>{const l=e.target.dataset.l;if(l){show[l]=e.target.checked;draw()}});
 window.addEventListener('hashchange',setCase);
 const roM=new ResizeObserver(()=>draw()),roT=new ResizeObserver(()=>drawTL());roM.observe(document.getElementById('mapbox'));roT.observe(tlbox);
-fetch('mapdata.json').then(r=>r.json()).then(j=>{D=j;setCase()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
+const DRV=['Forecast or pre-agreed trigger','Assessment','Security shock','Stock or pipeline','Request from partner or government','None stated'];
+const CH=['Cash','Food in kind','Nutrition','Livelihood protection','Shelter and evacuation','Logistics and access'];
+function matrix(){const m=document.getElementById('mx');let h='<div class="h"></div>'+DRV.map(x=>`<div class="h" role="columnheader">${esc(x)}</div>`).join('');
+ for(const c of CH){h+=`<div class="rl${c==='Nutrition'?' n':''}" role="rowheader">${esc(c)}</div>`;
+  for(const dv of DRV){const rs=D.rows.filter(r=>r.choice_group===c&&r.driver_group===dv);
+   h+=`<div class="c" role="cell" style="${rs.length?`background:rgba(168,85,27,${Math.min(.05+.04*rs.length,.22)})`:''}">${rs.map(r=>`<button class="dot ${r.case==='Haiti'?'h':'p'}" data-id="${esc(r.entry_id)}" data-case="${r.case==='Haiti'?'haiti':'philippines'}" title="${esc(r.org_name+', '+r.decision_date+': '+r.response_option)}" aria-label="${esc(r.org_name+': '+r.response_option)}"></button>`).join('')}</div>`}}
+ m.innerHTML=h}
+document.getElementById('mx').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;
+ const go=()=>{const tr=document.getElementById('r-'+b.dataset.id);if(!tr)return;tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('hl');setTimeout(()=>tr.classList.remove('hl'),2400)};
+ if(cur!==b.dataset.case){location.hash='#'+b.dataset.case;setTimeout(go,80)}else go()});
+fetch('mapdata.json').then(r=>r.json()).then(j=>{D=j;setCase();matrix()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
 }</script>
 </body></html>

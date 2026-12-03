@@ -85,7 +85,7 @@ cols = ["entry_id", "case", "org_name", "org_type", "decision_type", "response_o
         "nutrition_link", "scale", "decision_date", "date_precision", "phase", "trigger_type", "trigger_detail",
         "info_cited", "constraints", "conflict_event", "alternatives_named", "geo", "geo_precision",
         "source_title", "source_url", "source_type", "passage", "rationale_timing", "reconstruction_flag",
-        "flag_note", "confidence"]
+        "flag_note", "confidence", "choice_group", "driver_group", "passage_status"]
 data = {"HTI": rnd(hti), "PHL": rnd(phl), "rows": df[cols].to_dict("records")}
 s = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 open("site/mapdata.json", "w").write(s)

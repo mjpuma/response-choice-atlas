@@ -22,7 +22,7 @@ S = {  # sources
     "ocha_fu1": ("OCHA Flash Update No. 1, Kalmaegi/Tino and Fung-wong/Uwan (7 Nov 2025)", "https://reliefweb.int/report/philippines/philippines-tropical-cyclones-kalmaegitino-and-fung-wonguwan-flash-update-no1-07-november-9-pm-local-time", "sitrep", "2025-11-07"),
     "ocha_fu2": ("OCHA Flash Update No. 2, Kalmaegi/Tino and Fung-wong/Uwan (11 Nov 2025)", "https://reliefweb.int/report/philippines/philippines-tropical-cyclones-kalmaegitino-and-fung-wonguwan-flash-update-no-2-11-november-11-pm-local-time", "sitrep", "2025-11-11"),
     "cerf_dec25": ("CERF Key Messages, Advisory Group, December 2025", "https://cerf.un.org/sites/default/files/resources/Key%20Messages%20Why%20invest%20in%20CERF%20Dec%202025.pdf", "donor report", "2025-12"),
-    "ifrc_eap_rep": ("IFRC Early Action Protocol Activation Report, Philippines Typhoon (30 Apr 2026)", "https://go-api.ifrc.org/api/DownloadFile/93640/MDRPH055eapacr1", "activation report", "2026-04-30"),
+    "ifrc_eap_rep": ("IFRC Early Action Protocol Activation Report, Philippines Typhoon, MDRPH550 (30 Apr 2026)", "https://reliefweb.int/report/philippines/philippines-typhoon-early-action-protocol-activation-operation-no-mdrph550-30-april-2026", "activation report", "2026-04-30"),
     "fao_story": ("FAO: Turning the tide on typhoon havoc in the Philippines", "https://www.fao.org/newsroom/story/turning-the-tide-on-typhoon-havoc-in-the-philippines/en", "news story", "2026-03-16"),
     "unicef_sr5": ("UNICEF Philippines Humanitarian Situation Report No. 5 (17 Dec 2025)", "https://www.unicef.org/media/177621/file/Philippines-Humanitarian-Situation-Report-5-%28Multiple-typhoons-and-earthquakes%29,-17-December-2025.pdf", "sitrep", "2025-12-17"),
 }
@@ -70,7 +70,7 @@ rows = [
       info_cited="none stated", info_gap_admitted="", constraints="pipeline or inventory",
       conflict_event="airport or port closure", alternatives_named="", choice_drivers="mandate or ethos",
       geo="HTI|ADM0|Haiti", geo_precision="national",
-      src="wfp_news_apr24", passage="WFP purchased over 520 metric tons of food from local producers, valued at approximately US$ 1million.",
+      src="wfp_news_apr24", passage="WFP purchased over 520 metric tons of food from local producers, valued at approximately US$ 1million",
       rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="Local purchase predates the crisis as policy; link to port closure is not stated", confidence="medium"),
  dict(**H, org_name="WFP", org_type="UN", decision_type="negotiate access", response_level1="protect consumption",
       response_option="advocacy for port reopening and road access", design_choice="", modality="access negotiation",
@@ -128,7 +128,7 @@ rows = [
       info_cited="rainfall index", info_gap_admitted="", constraints="none named",
       conflict_event="none named", alternatives_named="", choice_drivers="pre-agreed trigger",
       geo="HTI|ADM1|Département de la Grande-Anse|Département des Nippes|Sud Department", geo_precision="admin1 (communes named only as counts)",
-      src="wfp_cb_may24", passage="Heavy rains in May in Grand'Anse and Sud triggered insurance payouts under WFP's Disaster Risk Financing actions",
+      src="wfp_cb_may24", passage="Heavy rains in May in Grand’Anse and Sud triggered insurance payouts under WFP’s Disaster Risk Financing actions",
       rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="A rule-based payout inside the conflict case", confidence="high"),
  dict(**H, org_name="Logistics Sector (WFP-led) with partners", org_type="UN", decision_type="reroute or relocate", response_level1="other support",
       response_option="alternative entry point and transit storage", design_choice="entry point: Cap-Haitien port and airport", modality="logistics",
@@ -249,8 +249,8 @@ rows = [
       info_cited="none stated", info_gap_admitted="", constraints="none named",
       conflict_event="", alternatives_named="", choice_drivers="pre-agreed trigger",
       geo="PHL|ADM2|Catanduanes|Eastern Samar", geo_precision="admin2",
-      src="ocha_fu2", passage="Oxfam and PDRRN distributed cash in Catanduanes and Eastern Samar",
-      rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="Passage paraphrased by the reader; check wording", confidence="medium"),
+      src="ocha_fu2", passage="Oxfam and PDRRN distributing cash in Catanduanes and Eastern Samar",
+      rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="", confidence="medium"),
  dict(**P, org_name="CODE-NGO and Caritas Philippines", org_type="national NGO", decision_type="deliver assistance", response_level1="multiple",
       response_option="community preparedness through regional hubs", design_choice="", modality="other",
       nutrition_link="", scale="not stated",
@@ -258,7 +258,7 @@ rows = [
       trigger_type="none stated", trigger_detail="", info_cited="none stated", info_gap_admitted="",
       constraints="none named", conflict_event="", alternatives_named="", choice_drivers="none stated",
       geo="PHL|ADM0|Philippines", geo_precision="national",
-      src="ocha_fu2", passage="Regional hubs prepared communities before and after Tino and Uwan.",
+      src="ocha_fu2", passage="preparing communities prior to and immediately after the impact of Typhoons Tino and Uwan",
       rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="Only national NGOs in the record; no detail", confidence="low"),
  dict(**P, org_name="Government of the Philippines and local governments", org_type="government", decision_type="deliver assistance", response_level1="other support",
       response_option="pre-emptive evacuation; state of calamity", design_choice="", modality="other",
@@ -268,7 +268,7 @@ rows = [
       info_cited="early warnings", info_gap_admitted="", constraints="none named",
       conflict_event="", alternatives_named="", choice_drivers="government policy",
       geo="PHL|ADM0|Philippines", geo_precision="national",
-      src="ocha_fu2", passage="Over 1.5 million people were evacuated",
+      src="ocha_fu2", passage="more than 1.5 million people were pre-emptively evacuated",
       rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="Government row kept because it shapes NGO decisions", confidence="medium"),
  dict(**P, org_name="WFP with DSWD", org_type="UN", decision_type="deliver assistance", response_level1="protect consumption",
       response_option="early response cash", design_choice="", modality="cash",
@@ -286,7 +286,7 @@ rows = [
       trigger_type="partner request", trigger_detail="Support to government response", info_cited="none stated", info_gap_admitted="",
       constraints="none named", conflict_event="", alternatives_named="", choice_drivers="government policy",
       geo="PHL|ADM0|Philippines", geo_precision="national",
-      src="wfp_cb_nov25", passage="WFP deployed 141 trucks that transported 225,600 government family food packs (FFPs).",
+      src="wfp_cb_nov25", passage="WFP deployed 141 trucks that transported 225,600 government family food packs (FFPs)",
       rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="", confidence="high"),
  dict(**P, org_name="UNICEF (nutrition cluster co-lead)", org_type="UN", decision_type="deliver assistance", response_level1="protect nutritional status",
       response_option="therapeutic feeding supply (RUTF, F-75, MUAC, breastfeeding kits)", design_choice="", modality="nutrition products",
@@ -315,7 +315,31 @@ df["source_title"] = df.src.map(lambda k: S[k][0])
 df["source_url"] = df.src.map(lambda k: S[k][1])
 df["source_type"] = df.src.map(lambda k: S[k][2])
 df["source_date"] = df.src.map(lambda k: S[k][3])
-df["passage_status"] = "extracted by web reader; check against source"
+CORRECTED = {"HTI-24LS-04", "HTI-24LS-10", "PHL-FW25-06", "PHL-FW25-07", "PHL-FW25-08", "PHL-FW25-10"}
+df["passage_status"] = df.entry_id.map(lambda e: "corrected to source wording, 3 Dec 2026" if e in CORRECTED else "checked against source, 3 Dec 2026")
+
+# Coarse groups for the choice-versus-conditions view (coded by hand from each row)
+CHOICE = {
+ "HTI-24LS-01": "Food in kind", "HTI-24LS-02": "Food in kind", "HTI-24LS-03": "Cash", "HTI-24LS-04": "Food in kind",
+ "HTI-24LS-05": "Logistics and access", "HTI-24LS-06": "Nutrition", "HTI-24LS-07": "Nutrition", "HTI-24LS-08": "Logistics and access",
+ "HTI-24LS-09": "Logistics and access", "HTI-24LS-10": "Livelihood protection", "HTI-24LS-11": "Logistics and access", "HTI-24LS-12": "Nutrition",
+ "HTI-24LS-13": "Nutrition", "HTI-24LS-14": "Nutrition", "HTI-24LS-15": "Logistics and access", "HTI-24LS-16": "Nutrition",
+ "PHL-FW25-01": "Cash", "PHL-FW25-02": "Cash", "PHL-FW25-03": "Shelter and evacuation", "PHL-FW25-04": "Livelihood protection",
+ "PHL-FW25-05": "Shelter and evacuation", "PHL-FW25-06": "Cash", "PHL-FW25-07": "Shelter and evacuation", "PHL-FW25-08": "Shelter and evacuation",
+ "PHL-FW25-09": "Cash", "PHL-FW25-10": "Food in kind", "PHL-FW25-11": "Nutrition", "PHL-FW25-12": "Nutrition",
+}
+DRIVER = {
+ "HTI-24LS-01": "Security shock", "HTI-24LS-02": "Security shock", "HTI-24LS-03": "Assessment", "HTI-24LS-04": "None stated",
+ "HTI-24LS-05": "Stock or pipeline", "HTI-24LS-06": "None stated", "HTI-24LS-07": "None stated", "HTI-24LS-08": "Security shock",
+ "HTI-24LS-09": "Security shock", "HTI-24LS-10": "Forecast or pre-agreed trigger", "HTI-24LS-11": "Security shock", "HTI-24LS-12": "Assessment",
+ "HTI-24LS-13": "Assessment", "HTI-24LS-14": "None stated", "HTI-24LS-15": "Security shock", "HTI-24LS-16": "None stated",
+ "PHL-FW25-01": "Forecast or pre-agreed trigger", "PHL-FW25-02": "Forecast or pre-agreed trigger", "PHL-FW25-03": "Forecast or pre-agreed trigger", "PHL-FW25-04": "Forecast or pre-agreed trigger",
+ "PHL-FW25-05": "None stated", "PHL-FW25-06": "Forecast or pre-agreed trigger", "PHL-FW25-07": "None stated", "PHL-FW25-08": "Forecast or pre-agreed trigger",
+ "PHL-FW25-09": "Assessment", "PHL-FW25-10": "Request from partner or government", "PHL-FW25-11": "Request from partner or government", "PHL-FW25-12": "Assessment",
+}
+df["choice_group"] = df.entry_id.map(CHOICE)
+df["driver_group"] = df.entry_id.map(DRIVER)
+assert df.choice_group.notna().all() and df.driver_group.notna().all()
 df["gndr_member"] = "unknown"
 df = df.drop(columns="src")
 df.to_csv("data/catalog_pilot.csv", index=False)

@@ -27,8 +27,9 @@ Public documents record what organizations decided. They do not record what peop
 - In Haiti, WFP warned its food stocks could run out while UNICEF reported ample therapeutic food stock but no access. The binding constraint differed by agency.
 - Only cluster meeting minutes record options that were weighed. Agency reports record what was done.
 - No decision by a local (GNDR member) organization was found in either case.
+- Forecast and pre-agreed triggers led to cash, shelter and livelihood protection, never to nutrition. Half of the nutrition decisions state no reason at all.
 
-Passages were extracted with a web reader and must be checked against each source before external use.
+Every passage was checked against its source on 3 December 2026; six were corrected to the source’s exact wording.
 
 ## Layout
 
@@ -70,6 +71,7 @@ cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
 | `constraints`, `conflict_event`, `alternatives_named`, `choice_drivers` | What limited or drove the choice |
 | `geo`, `geo_precision` | `COUNTRY\|ADM level\|names`, never finer than the source allows |
 | `source_*`, `passage`, `passage_status` | The document and the supporting passage |
+| `choice_group`, `driver_group` | Coarse groups for the choice-versus-conditions view, coded by hand |
 | `rationale_timing`, `reconstruction_flag`, `flag_note`, `confidence` | Whether the stated reason looks written after the fact, or two documents disagree |
 
 ## Cautions
