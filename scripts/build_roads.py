@@ -3,11 +3,12 @@
 Philippines: Natural Earth 10m roads (major highways and scalerank-3 roads),
 clipped to the country and simplified.
 
-Haiti: Natural Earth's Haitian roads are too generalized (RN1 misplaced, RN3
-missing), and OpenStreetMap was not reachable when this was built. So the four
-national routes are drawn SCHEMATICALLY through the main towns each one links.
-They show which corridors connect which places, not the exact alignment.
-Replace with OpenStreetMap trunk/primary roads when available.
+Haiti: OpenStreetMap roads with official route codes, from the HDX dataset
+"Haiti - Roads and Road Codes" (hti_road_all_unk_osm_2025, OpenStreetMap
+contributors, ODbL). Download it from
+https://data.humdata.org/dataset/ba335933-0f5f-4785-b6d3-1f9546af923f and unzip
+into boundaries/. National routes (RN*) and other primary roads are drawn as
+national; departmental routes (RD*) and secondary roads as departmental.
 """
 import json
 import os
@@ -21,6 +22,7 @@ from shapely.ops import linemerge
 NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_roads.geojson"
 NE_PATH = "boundaries/ne_10m_roads.geojson"
 INCLUDE_SCHEMATIC_HAITI = False
+HTI_OSM = "boundaries/hti_road_all_unk_osm_2025/hti_road_all_unk_osm_2025.shp"
 
 # (lon, lat) waypoints through towns on each route; approximate.
 HAITI = {
@@ -37,12 +39,40 @@ HAITI = {
 # where each route's shield sits (lon, lat), on the line
 HAITI_SHIELDS = {"RN1": (-72.700, 19.030), "RN2": (-72.818, 18.430), "RN3": (-72.054, 18.990), "RN7": (-73.910, 18.400)}
 
+def haiti_osm():
+    g = gpd.read_file(HTI_OSM, columns=["highway", "code_route", "country"])
+    g = g[g["country"] == "hti"]
+    code = g["code_route"].fillna("")
+    national = code.str.startswith("RN") | (g["highway"].isin(["primary", "primary_link"]) & ~code.str.startswith(("RD", "RC")))
+    departmental = ~national & (code.str.startswith("RD") | g["highway"].isin(["secondary", "secondary_link"]))
+    out = []
+    for cls, mask, tol in (("national", national, 0.0006), ("departmental", departmental, 0.0012)):
+        merged = linemerge(shapely.set_precision(g[mask].geometry.union_all(), 0.0002)).simplify(tol)
+        for part in getattr(merged, "geoms", [merged]):
+            if part.length < 0.002:
+                continue
+            out.append({"type": "Feature", "properties": {"country": "HTI", "ref": None, "class": cls, "schematic": False},
+                        "geometry": mapping(part)})
+    # one shield per national route, at the middle of its longest stretch
+    rn = g[code.str.match(r"^RN\d+$")]
+    for ref, sub in rn.groupby("code_route"):
+        m = linemerge(shapely.set_precision(sub.geometry.union_all(), 0.0002))
+        longest = max(getattr(m, "geoms", [m]), key=lambda x: x.length)
+        if longest.length < 0.05:
+            continue
+        p = longest.interpolate(0.5, normalized=True)
+        out.append({"type": "Feature", "properties": {"country": "HTI", "ref": ref, "class": "shield", "schematic": False,
+                    "shield": [p.x, p.y]}, "geometry": None})
+    return out
+
 def main():
     feats = []
     # Schematic Haiti routes are switched off: not accurate enough. Set to True only for a rough sketch.
     for ref, pts in (HAITI.items() if INCLUDE_SCHEMATIC_HAITI else []):
         feats.append({"type": "Feature", "properties": {"country": "HTI", "ref": ref, "schematic": True,
                       "shield": list(HAITI_SHIELDS[ref])}, "geometry": mapping(LineString(pts))})
+    if os.path.exists(HTI_OSM):
+        feats += haiti_osm()
     if not os.path.exists(NE_PATH):
         os.makedirs("boundaries", exist_ok=True)
         urllib.request.urlretrieve(NE_URL, NE_PATH)
@@ -54,7 +84,7 @@ def main():
     for g in getattr(merged, "geoms", [merged]):
         if g.length < 0.004:
             continue
-        feats.append({"type": "Feature", "properties": {"country": "PHL", "ref": None, "schematic": False},
+        feats.append({"type": "Feature", "properties": {"country": "PHL", "ref": None, "class": "main", "schematic": False},
                       "geometry": mapping(g)})
     out = {"type": "FeatureCollection", "features": feats}
     def rnd(o):

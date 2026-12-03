@@ -38,7 +38,7 @@ data/catalog_pilot.csv     one row per decision (schema below)
 data/coverage_log.csv      per organization: documents searched, used, and what is missing
 scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
-scripts/build_roads.py     main roads (Natural Earth for the Philippines); writes data/roads.geojson
+scripts/build_roads.py     main roads: OpenStreetMap with route codes (Haiti, HDX), Natural Earth (Philippines); writes data/roads.geojson
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
 site/index.html            map and timeline page (d3), reads site/mapdata.json
 assets/                    logo (ResponseChoiceAtlas.png, and a lighter ResponseChoiceAtlas.webp for the web)
@@ -53,6 +53,8 @@ Once GitHub Pages is on (Settings, Pages, Source: GitHub Actions), the map and t
 ```
 pip install -r requirements.txt
 bash scripts/get_boundaries.sh
+# Haiti roads: download "Haiti - Roads and Road Codes" from HDX
+# (https://data.humdata.org/dataset/ba335933-0f5f-4785-b6d3-1f9546af923f) and unzip into boundaries/
 python scripts/build_catalog.py
 python scripts/build_roads.py
 python scripts/build_mapdata.py
@@ -82,8 +84,8 @@ cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
 - Small and local organizations publish little; the coverage log keeps that gap visible.
 - Access negotiations in conflict settings are deliberately unpublished.
 - The Haiti need layer marks only areas named as IPC Phase 4 concentrations in March 2024 reporting. It is not the IPC map.
-- Haiti roads are not shown yet; they will come from the OpenStreetMap “Haiti - Roads and Road Codes” dataset on HDX. City locations are approximate.
+- City locations are approximate.
 
 ## Data sources
 
-Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Decision sources are listed per row in `data/catalog_pilot.csv`.
+Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: Natural Earth (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.
