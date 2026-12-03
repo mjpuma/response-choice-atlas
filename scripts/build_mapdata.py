@@ -24,6 +24,35 @@ def load(c, l, tol, keep=None):
     g["geometry"] = g.geometry.simplify(tol, preserve_topology=True).apply(d3wind)
     return g[g.geometry.notna()]
 
+
+def line_feat(g, **props):
+    g = shapely.set_precision(g, 0.001)
+    if g.is_empty:
+        return None
+    return {"type": "Feature", "properties": props, "geometry": json.loads(gpd.GeoSeries([g]).to_json())["features"][0]["geometry"]}
+
+def inner_borders(g):
+    """Shared land borders between units, drawn once, so coastlines are not outlined."""
+    geoms = list(g.geometry)
+    out = []
+    for i, a in enumerate(geoms):
+        for b in geoms[i + 1:]:
+            if a.distance(b) > 0.002:
+                continue
+            seg = a.boundary.intersection(b.buffer(0.002))
+            seg = shapely.line_merge(shapely.unary_union([x for x in getattr(seg, "geoms", [seg]) if x.geom_type in ("LineString", "MultiLineString")]))
+            if not seg.is_empty and seg.length > 0.005:
+                out.append(seg)
+    f = line_feat(shapely.unary_union(out))
+    return [f] if f else []
+
+def outline(g, tol, min_area):
+    """Smoothed outline of a group of units, ignoring small islets."""
+    u = shapely.unary_union(list(g.geometry)).buffer(0.01).buffer(-0.01).simplify(tol)
+    parts = [x for x in getattr(u, "geoms", [u]) if x.area >= min_area]
+    f = line_feat(shapely.unary_union([x.exterior for x in parts]))
+    return [f] if f else []
+
 # decision -> admin units
 def units(geo):
     c, lvl, *names = geo.split("|")
@@ -87,6 +116,9 @@ cols = ["entry_id", "case", "org_name", "org_type", "decision_type", "response_o
         "source_title", "source_url", "source_type", "passage", "rationale_timing", "reconstruction_flag",
         "flag_note", "confidence", "choice_group", "driver_group", "passage_status"]
 roads = json.load(open("data/roads.geojson"))["features"]
+hti["borders"] = inner_borders(hti1)
+phl["borders"] = inner_borders(phl1)
+phl["cerf_line"] = outline(phl1[phl1.shapeName.isin(CERF)], 0.01, 0.03)
 hti["roads"] = [f for f in roads if f["properties"]["country"] == "HTI"]
 phl["roads"] = [f for f in roads if f["properties"]["country"] == "PHL"]
 data = {"HTI": rnd(hti), "PHL": rnd(phl), "rows": df[cols].to_dict("records")}
