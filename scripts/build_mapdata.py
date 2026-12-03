@@ -56,8 +56,8 @@ def rnd(o):
     return o
 
 IPC4 = {"Port au Prince", "Cite Soleil", "Croix des Bouquets", "Anse a Galets", "Pointe a Raquette"}
-hti1 = load("HTI", "ADM1", 0.004)
-hti3 = load("HTI", "ADM3", 0.003)
+hti1 = load("HTI", "ADM1", 0.002)
+hti3 = load("HTI", "ADM3", 0.0015)
 hti = {
     "adm1": feats(hti1, "HTI", "ADM1", lambda n: {"ipc": n == "Département de la Grande-Anse"}),
     "adm3": feats(hti3, "HTI", "ADM3", lambda n: {"ipc": n in IPC4}),
@@ -71,8 +71,8 @@ hti = {
 
 CERF = {"Bicol Region", "Eastern Visayas", "Caraga"}
 KAL = {"Western Visayas", "Central Visayas", "Eastern Visayas"}
-phl1 = load("PHL", "ADM1", 0.02)
-phl2 = load("PHL", "ADM2", 0.012)
+phl1 = load("PHL", "ADM1", 0.008)
+phl2 = load("PHL", "ADM2", 0.006)
 phl3 = load("PHL", "ADM3", 0.002, keep=["Santa Praxedes", "Buguey"])
 phl = {
     "adm1": feats(phl1, "PHL", "ADM1", lambda n: {"cerf": n in CERF, "kal": n in KAL}),

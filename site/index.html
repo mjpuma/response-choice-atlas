@@ -30,7 +30,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
 .switch a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
 .switch a[aria-current=true]{background:var(--ink);color:var(--bg)}.switch a:focus-visible,button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-.mapbox{position:relative;background:var(--sea);min-height:560px}.mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.mapbox{position:relative;background:var(--sea);min-height:560px}#map path,#map circle{vector-effect:non-scaling-stroke}.mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .legend{padding:20px;border-left:1.5px solid var(--ink);display:flex;flex-direction:column;gap:16px;background:var(--bg)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.kpis b{display:block;font-size:30px;line-height:1;font-weight:800}.kpis span{font-size:13px;color:var(--mute)}
 .key{display:grid;gap:7px;font-size:14px}.key label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:28px}
@@ -184,10 +184,9 @@ function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.get
   rd(dep,1,'var(--road)').attr('opacity',.5);rd(nat,3.8,'var(--land)').attr('opacity',.85);rd(nat,k==='haiti'?2.1:1.8,'var(--road)')}
  z.append('g').selectAll('path').data(G.adm1).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--brown)').attr('stroke-width',1.1).attr('pointer-events','none');
  if(show.need&&k==='philippines')z.append('g').selectAll('path').data(G.adm1.filter(f=>f.properties.cerf)).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--teal)').attr('stroke-width',2.6).attr('stroke-dasharray','6 4').attr('pointer-events','none');
- if(show.pts){const p=z.append('g').selectAll('g').data(G.points).join('g').attr('transform',d=>`translate(${pr([d.lon,d.lat])})`);
-  p.append('path').attr('d',d=>d.k==='conflict'?'M-6,-6L6,6M6,-6L-6,6':'M0,-7L7,0L0,7L-7,0Z').attr('stroke',d=>d.k==='conflict'?'var(--mag)':'var(--ink)').attr('stroke-width',3).attr('fill',d=>d.k==='conflict'?'none':'var(--ink)');
-  p.append('title').text(d=>d.n)}
- const cg=map.append('g').attr('pointer-events','none');
+ const mg=map.append('g'),cg=map.append('g').attr('pointer-events','none');
+ function placeMarks(t){mg.html((show.pts?G.points:[]).map(d=>{const [px,py]=pr([d.lon,d.lat]),x=t.applyX(px),y=t.applyY(py),c=d.k==='conflict';
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><path d="${c?'M-6,-6L6,6M6,-6L-6,6':'M0,-7L7,0L0,7L-7,0Z'}" stroke="${c?'var(--mag)':'var(--ink)'}" stroke-width="3" fill="${c?'none':'var(--ink)'}"/><title>${esc(d.n)}</title></g>`}).join(''))}
  const over=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
  function placeCities(t){
   const maxTier=t.k>=1.8?2:1,placed=[],marks=(show.pts?G.points:[]).map(d=>{const [x,y]=pr([d.lon,d.lat]);return [t.applyX(x)-10,t.applyY(y)-10,20,20]});
@@ -207,7 +206,7 @@ function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.get
    if(ok){const tx=ok[2]==='start'?ok[0]+2:ok[2]==='end'?ok[0]+w-2:ok[0]+w/2;
     out+=`<text x="${tx.toFixed(1)}" y="${(ok[1]+h-4).toFixed(1)}" text-anchor="${ok[2]}" font-size="${fs}" font-weight="${tier===1?700:500}" fill="var(--ink)" stroke="var(--land)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(n)}</text>`}}
   cg.html(out)}
- const zm=d3.zoom().scaleExtent([1,14]).on('zoom',e=>{zoomT=e.transform;z.attr('transform',e.transform);placeCities(e.transform)});map.call(zm).call(zm.transform,zoomT)}
+ const zm=d3.zoom().scaleExtent([1,10]).on('zoom',e=>{const t=e.transform;zoomT=t;z.attr('transform',t);map.select('#hatch').attr('patternTransform',`scale(${1/t.k}) rotate(45)`);map.select('#dots').attr('patternTransform',`scale(${1/t.k})`);placeMarks(t);placeCities(t)});map.call(zm).call(zm.transform,zoomT)}
 function pick(f){const ids=new Set(f.properties.ids),r=D.rows.filter(x=>ids.has(x.entry_id));
  document.getElementById('pick').innerHTML=`<h3>${esc(f.properties.n)}</h3><ul>${r.map(x=>`<li><b>${esc(x.org_name)}</b>, ${esc(x.decision_date)}: ${esc(x.response_option)}${x.reconstruction_flag==='yes'?' <span class="flag">flagged</span>':''}</li>`).join('')}</ul>`}
 function parse(s){if(s.includes('/')){const [a,b]=s.split('/');return [parse(a)[0],parse(b)[1]]}

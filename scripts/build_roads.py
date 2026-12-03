@@ -78,7 +78,7 @@ def phl_osm():
     for cls, mask, tol in groups:
         merged = linemerge(shapely.set_precision(g[mask].geometry.union_all(), 0.001)).simplify(tol)
         for part in getattr(merged, "geoms", [merged]):
-            if part.length < (0.02 if cls == "national" else 0.05):
+            if part.length < (0.003 if cls == "national" else 0.01):
                 continue
             out.append({"type": "Feature", "properties": {"country": "PHL", "ref": None, "class": cls, "schematic": False},
                         "geometry": mapping(part)})
