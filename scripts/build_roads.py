@@ -1,7 +1,9 @@
 """Main roads for the map, written to data/roads.geojson.
 
-Philippines: Natural Earth 10m roads (major highways and scalerank-3 roads),
-clipped to the country and simplified.
+Philippines: OpenStreetMap roads from the HOT export on HDX ("Philippines Roads
+(OpenStreetMap Export)", hotosm_phl_roads, ODbL; unzip roads.gpkg into
+boundaries/hotosm_phl_roads/). Motorway and trunk are drawn as national, primary
+as secondary. Falls back to Natural Earth 10m roads if the file is missing.
 
 Haiti: OpenStreetMap roads with official route codes, from the HDX dataset
 "Haiti - Roads and Road Codes" (hti_road_all_unk_osm_2025, OpenStreetMap
@@ -23,6 +25,7 @@ NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/
 NE_PATH = "boundaries/ne_10m_roads.geojson"
 INCLUDE_SCHEMATIC_HAITI = False
 HTI_OSM = "boundaries/hti_road_all_unk_osm_2025/hti_road_all_unk_osm_2025.shp"
+PHL_OSM = "boundaries/hotosm_phl_roads/roads.gpkg"
 
 # (lon, lat) waypoints through towns on each route; approximate.
 HAITI = {
@@ -65,6 +68,22 @@ def haiti_osm():
                     "shield": [p.x, p.y]}, "geometry": None})
     return out
 
+def phl_osm():
+    import pyogrio
+    g = pyogrio.read_dataframe(PHL_OSM, columns=["highway"],
+        where="highway IN ('motorway','trunk','primary','motorway_link','trunk_link')")
+    out = []
+    groups = (("national", g["highway"].isin(["motorway", "trunk", "motorway_link", "trunk_link"]), 0.0025),
+              ("departmental", g["highway"] == "primary", 0.004))
+    for cls, mask, tol in groups:
+        merged = linemerge(shapely.set_precision(g[mask].geometry.union_all(), 0.001)).simplify(tol)
+        for part in getattr(merged, "geoms", [merged]):
+            if part.length < (0.02 if cls == "national" else 0.05):
+                continue
+            out.append({"type": "Feature", "properties": {"country": "PHL", "ref": None, "class": cls, "schematic": False},
+                        "geometry": mapping(part)})
+    return out
+
 def main():
     feats = []
     # Schematic Haiti routes are switched off: not accurate enough. Set to True only for a rough sketch.
@@ -73,6 +92,9 @@ def main():
                       "shield": list(HAITI_SHIELDS[ref])}, "geometry": mapping(LineString(pts))})
     if os.path.exists(HTI_OSM):
         feats += haiti_osm()
+    if os.path.exists(PHL_OSM):
+        feats += phl_osm()
+        return write(feats)
     if not os.path.exists(NE_PATH):
         os.makedirs("boundaries", exist_ok=True)
         urllib.request.urlretrieve(NE_URL, NE_PATH)
@@ -86,6 +108,9 @@ def main():
             continue
         feats.append({"type": "Feature", "properties": {"country": "PHL", "ref": None, "class": "main", "schematic": False},
                       "geometry": mapping(g)})
+    return write(feats)
+
+def write(feats):
     out = {"type": "FeatureCollection", "features": feats}
     def rnd(o):
         if isinstance(o, float):

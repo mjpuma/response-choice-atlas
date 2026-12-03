@@ -38,7 +38,7 @@ data/catalog_pilot.csv     one row per decision (schema below)
 data/coverage_log.csv      per organization: documents searched, used, and what is missing
 scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
-scripts/build_roads.py     main roads: OpenStreetMap with route codes (Haiti, HDX), Natural Earth (Philippines); writes data/roads.geojson
+scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
 site/index.html            map and timeline page (d3), reads site/mapdata.json
 assets/                    logo (ResponseChoiceAtlas.png, and a lighter ResponseChoiceAtlas.webp for the web)
@@ -88,4 +88,4 @@ cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
 
 ## Data sources
 
-Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: Natural Earth (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.
+Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Decision sources are listed per row in `data/catalog_pilot.csv`.
