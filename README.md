@@ -39,7 +39,7 @@ scripts/build_catalog.py   source of truth for the catalog rows; writes data/cat
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
 site/index.html            map and timeline page (d3), reads site/mapdata.json
-assets/                    logo (ResponseChoiceAtlas.png)
+assets/                    logo (ResponseChoiceAtlas.png, and a lighter ResponseChoiceAtlas.webp for the web)
 ```
 
 ## Rebuild
