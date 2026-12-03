@@ -40,7 +40,8 @@ One decision is often reported by several documents (an agency's own brief, an O
 - `data/catalog_pilot.csv` is the decisions table: one row per decision. Its source and passage columns show the preferred report. New columns: `n_mentions`, `reported_by`, `conflict_note` (where reports disagree, both versions are named, never averaged) and `related_to` (linked but separate decisions).
 - `data/mentions.csv` has one row per document passage that reports a decision, with its publisher, reporter type (own account, coordination body, other agency, donor, news) and whether it is the preferred one. Preference order: the organization's own account, then a coordination body, another agency, a donor, the news; contemporaneous before retrospective; earlier before later. A `match` of `possible` marks a report that is probably, not certainly, the same decision.
 - `data/duplicate_review.csv` lists every pair of decisions flagged by a fixed rule (`scripts/dedupe_rule.py`: same case, organization and choice group, dates within 14 days, overlapping places or national) with a verdict and reason. 17 pairs were flagged; none were the same decision; 8 are recorded as related or part of another.
-- `data/shocks.csv` gives each event's identifiers. Fung-wong is GLIDE TC-2025-000204-PHL; its EM-DAT number is still to add from an EM-DAT export. The Haiti crisis has no GLIDE number and falls outside EM-DAT's scope (natural and technological hazards), so it has no shared event ID.
+- `data/shocks.csv` gives each event's identifiers. Fung-wong is GLIDE TC-2025-000204-PHL and EM-DAT 2025-0954-PHL (matched on GLIDE).
+- `data/emdat_extract.csv` holds the few EM-DAT records the atlas cites: Fung-wong, the seven Philippine disasters in the 60 days before it, and the one Haiti event in the case window. `data/impact_figures.csv` puts Fung-wong's impact counts from different sources side by side (2.2 to 7.7 million affected). EM-DAT's terms do not allow redistributing the database, so the raw export stays in `data_raw/` (git-ignored); `scripts/build_emdat.py` writes the extract from it. Cite as: EM-DAT, UCLouvain / CRED, Brussels, accessed 2026-12-03, https://www.emdat.be/. The Haiti crisis has no GLIDE number and falls outside EM-DAT's scope (natural and technological hazards), so it has no shared event ID.
 
 ## What was known, and when (Philippines)
 
@@ -77,6 +78,8 @@ pip install -r requirements.txt
 bash scripts/get_boundaries.sh
 # Haiti roads: download "Haiti - Roads and Road Codes" from HDX
 # (https://data.humdata.org/dataset/ba335933-0f5f-4785-b6d3-1f9546af923f) and unzip into boundaries/
+# optional: EM-DAT export saved as data_raw/emdat_export.xlsx
+python scripts/build_emdat.py
 python scripts/build_catalog.py
 python scripts/build_roads.py
 python scripts/build_mapdata.py

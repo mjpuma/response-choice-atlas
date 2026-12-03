@@ -866,8 +866,12 @@ for (a, b), (v, _) in DUP_VERDICTS.items():
         rel.setdefault(a, []).append(b); rel.setdefault(b, []).append(a)
 df["related_to"] = df.entry_id.map(lambda e: "; ".join(rel.get(e, [])))
 
-# event identifiers
-pd.DataFrame([
+# event identifiers (EM-DAT number and figures from data/emdat_extract.csv, written by build_emdat.py)
+import os
+_em = pd.read_csv("data/emdat_extract.csv") if os.path.exists("data/emdat_extract.csv") else pd.DataFrame(columns=["role", "case", "disno", "total_deaths", "total_affected", "last_update"])
+_fw = _em[(_em.role == "case event") & (_em.case == "Philippines")]
+_fw = _fw.iloc[0] if len(_fw) else None
+_shocks = pd.DataFrame([
  dict(shock_id="HTI-24LS", name="Haiti armed-group offensive, March to June 2024", start="2024-02-29", glide="",
       glide_note="No GLIDE number: the IFRC DREF for this crisis lists none", emdat_disno="",
       emdat_note="EM-DAT covers natural and technological hazards; armed conflict is outside its scope",
@@ -875,7 +879,27 @@ pd.DataFrame([
  dict(shock_id="PHL-FW25", name="Super Typhoon Fung-wong (Uwan), Philippines, November 2025", start="2025-11-09", glide="TC-2025-000204-PHL",
       glide_note="From ReliefWeb's disaster page", emdat_disno="", emdat_note="To add from an EM-DAT export (account needed)",
       reliefweb_disaster="https://reliefweb.int/disaster/tc-2025-000204-phl"),
-]).to_csv("data/shocks.csv", index=False)
+]).fillna("")
+if _fw is not None:
+    i = _shocks.index[_shocks.shock_id == "PHL-FW25"][0]
+    _shocks.loc[i, "emdat_disno"] = _fw.disno
+    _shocks.loc[i, "emdat_note"] = (f"EM-DAT: {int(_fw.total_deaths)} deaths, {int(_fw.total_affected):,} affected; no damage figure; "
+                                    f"last updated {_fw.last_update}. Matched on GLIDE (EM-DAT lists TC-2025-000204)")
+    _shocks.loc[_shocks.shock_id == "HTI-24LS", "emdat_note"] = ("EM-DAT covers natural and technological hazards; armed conflict is outside its scope. "
+        "In the case window it records one event: a landslide in Cap-Haïtien in May 2024 (2024-0278-HTI)")
+_shocks.to_csv("data/shocks.csv", index=False)
+
+# impact figures for Fung-wong from different sources, kept side by side (they disagree)
+pd.DataFrame([
+ dict(shock_id="PHL-FW25", source="NDRRMC via ECHO Daily Flash", as_of="2025-11-13", deaths=25, affected=4670000,
+      passage="more than 4.67 million affected people", url="https://reliefweb.int/report/china-taiwan-province/philippines-taiwan-japan-tropical-cyclones-fung-wong-and-kalmaegi-update-gdacs-jtwc-noaa-south-asia-ndrrmc-echo-daily-flash-13-november-2025"),
+ dict(shock_id="PHL-FW25", source="NDRRMC via Manila Bulletin Tempo", as_of="2025-11", deaths=18, affected=2350000,
+      passage="The NDRRMC said Uwan affected 2.35 million people or 652,632 families in 15 regions across the country.", url="https://tempo.mb.com.ph/?p=404725"),
+ dict(shock_id="PHL-FW25", source="NDRRMC Situation Report No. 24 via PAGASA preliminary report", as_of="2025-11-26", deaths=33, affected=2242319,
+      passage="", url="https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/tamss/weather/tcprelimsummary/PAGASA_Prelim_2025_UWAN_rev1.pdf"),
+ dict(shock_id="PHL-FW25", source="EM-DAT", as_of=(_fw.last_update if _fw is not None else ""), deaths=(int(_fw.total_deaths) if _fw is not None else ""),
+      affected=(int(_fw.total_affected) if _fw is not None else ""), passage="", url="https://www.emdat.be/"),
+]).to_csv("data/impact_figures.csv", index=False)
 print("mentions:", len(mdf), "| decisions with >1 mention:", (df.n_mentions > 1).sum(), "| candidate pairs:", len(pairs))
 df.to_csv("data/catalog_pilot.csv", index=False)
 print(df.shape); print(df.groupby(["case", "phase"]).size())

@@ -29,6 +29,10 @@ ITEMS = [
   "Bicol has the third-highest child wasting rate (8.4%) after MIMAROPA and Caraga",
   "CPBRD: Nutritional status of children under 5 in 2023","https://cpbrd.congress.gov.ph/wp-content/uploads/2025/02/FF2025-03-NUTRITIONAL-STATUS-OF-CHILDREN-UNDER-5-IN-2023.pdf",
   "followed by CARAGA at 9.5% and Region 5-Bicol at 8.4%",Q),
+ ("PHL-I00","2025-11-04","OCHA (consolidated rapid assessment)","Typhoon Kalmaegi (Tino) landfall, five days before Uwan","prior shock","prior-shock","Visayas",
+  "Kalmaegi made first landfall in Southern Leyte on 4 November; EM-DAT later records 372 deaths and 5.46 million affected",
+  "OCHA: Philippines: Super Typhoon Uwan/Fung-wong Consolidated Rapid Assessment Report (20 Nov 2025)","https://reliefweb.int/report/philippines/philippines-super-typhoon-uwanfung-wong-consolidated-rapid-assessment-report-20-november-2025",
+  "Tropical Cyclone Kalmaegi (local name Tino) intensified into a typhoon before its first landfall on 04 November in Southern Leyte",Q),
  ("PHL-I03","2025-11-04 11:00","PAGASA","First Tropical Cyclone Advisory on the system later named Uwan","forecast or warning","hazard","Philippine Area of Responsibility",
   "Tropical cyclone outside PAR, advisory issued",
   "PAGASA Tropical Cyclone Preliminary Report: Super Typhoon Uwan (Rev. 1)","https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/tamss/weather/tcprelimsummary/PAGASA_Prelim_2025_UWAN_rev1.pdf",
@@ -123,6 +127,8 @@ NUTRITION_TOPICS = {"nutrition-baseline", "nutrition-supply", "nutrition-needs"}
 def relevant(dec, topic):
     nut = dec["choice_group"] == "Nutrition" or dec["nutrition_link"] in ("treatment", "prevention", "treatment (referral)")
     consumption = "consumption" in str(dec["response_level1"]) or dec["choice_group"] in ("Cash or voucher", "Food in kind")
+    if topic == "prior-shock":
+        return True
     if topic == "hazard":
         return dec["phase"] == "before"
     if topic == "impact":

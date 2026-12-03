@@ -1,3 +1,3 @@
 shock_id,name,start,glide,glide_note,emdat_disno,emdat_note,reliefweb_disaster
-HTI-24LS,"Haiti armed-group offensive, March to June 2024",2024-02-29,,No GLIDE number: the IFRC DREF for this crisis lists none,,EM-DAT covers natural and technological hazards; armed conflict is outside its scope,
-PHL-FW25,"Super Typhoon Fung-wong (Uwan), Philippines, November 2025",2025-11-09,TC-2025-000204-PHL,From ReliefWeb's disaster page,,To add from an EM-DAT export (account needed),https://reliefweb.int/disaster/tc-2025-000204-phl
+HTI-24LS,"Haiti armed-group offensive, March to June 2024",2024-02-29,,No GLIDE number: the IFRC DREF for this crisis lists none,,EM-DAT covers natural and technological hazards; armed conflict is outside its scope. In the case window it records one event: a landslide in Cap-Haïtien in May 2024 (2024-0278-HTI),
+PHL-FW25,"Super Typhoon Fung-wong (Uwan), Philippines, November 2025",2025-11-09,TC-2025-000204-PHL,From ReliefWeb's disaster page,2025-0954-PHL,"EM-DAT: 34 deaths, 7,660,051 affected; no damage figure; last updated 2025-12-17. Matched on GLIDE (EM-DAT lists TC-2025-000204)",https://reliefweb.int/disaster/tc-2025-000204-phl
