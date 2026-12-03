@@ -30,7 +30,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
 .switch a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
 .switch a[aria-current=true]{background:var(--ink);color:var(--bg)}.switch a:focus-visible,button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-.mapbox{position:relative;background:var(--sea);min-height:560px}#map path,#map circle{vector-effect:non-scaling-stroke}.mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.mkl{display:flex;flex-direction:column;gap:6px}.mkl>span{display:flex;align-items:center;gap:9px}.mkl svg{flex:none;width:22px}.mapbox{position:relative;background:var(--sea);min-height:560px}#map path,#map circle{vector-effect:non-scaling-stroke}.mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .legend{padding:20px;border-left:1.5px solid var(--ink);display:flex;flex-direction:column;gap:16px;background:var(--bg)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.kpis b{display:block;font-size:30px;line-height:1;font-weight:800}.kpis span{font-size:13px;color:var(--mute)}
 .key{display:grid;gap:7px;font-size:14px}.key label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:28px}
@@ -155,11 +155,12 @@ function rowsFor(k){return D.rows.filter(r=>r.case===CASES[k].name)}
 function kpis(k){const r=rowsFor(k),n=x=>r.filter(x).length;
  const v=[[r.length,'documented decisions'],[n(x=>x.phase==='before'),'before the shock'],[n(x=>/treatment|prevention/.test(x.nutrition_link)),'nutrition-specific'],[n(x=>x.reconstruction_flag==='yes'),'flagged rationales']];
  document.getElementById('kpis').innerHTML=v.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join('')}
+function markPath(kind){const c=kind==='conflict';return c?`<path d="M-6,-6L6,6M6,-6L-6,6" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-6,-6L6,6M6,-6L-6,6" stroke="var(--mag)" stroke-width="3.4" stroke-linecap="round"/>`:`<path d="M0,-7.5L7.5,0L0,7.5L-7.5,0Z" fill="var(--ink)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`}
+function markSVG(kind){return `<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true">${markPath(kind)}</svg>`}
 function keyHTML(k){const need=k==='haiti'?'Named IPC Phase 4 concentration areas (partial)':'Regular CERF coverage (outline) and main Kalmaegi regions (dots)';
- const pts=k==='haiti'?'Blocked corridor, closed port and airport, alternative entry':'Landfall point';
  return `<label><input type="checkbox" data-l="act" ${show.act?'checked':''}><span class="sw" style="background:var(--mag);opacity:.75"></span>Documented decisions (darker = more)</label>
  <label><input type="checkbox" data-l="need" ${show.need?'checked':''}>${k==='haiti'?'<span class="sw" style="background:repeating-linear-gradient(45deg,var(--brown) 0 2px,transparent 2px 5px)"></span>':'<span class="sw" style="border:2.5px dashed var(--teal);background:radial-gradient(var(--brown) 1.2px,transparent 1.6px) 0 0/6px 6px"></span>'}${esc(need)}</label>
- <label><input type="checkbox" data-l="pts" ${show.pts?'checked':''}><span class="sw" style="border-radius:50%;width:14px;background:var(--ink)"></span>${esc(pts)}</label>
+ <label><input type="checkbox" data-l="pts" ${show.pts?'checked':''}>${k==='haiti'?`<span class="mkl"><span>${markSVG('conflict')}Blocked or closed: Martissant road, port, airport</span><span>${markSVG('entry')}Alternative entry: Cap-Haïtien</span></span>`:`<span class="mkl"><span>${markSVG('landfall')}Landfall point</span></span>`}</label>
  ${(D[CASES[k].code].roads||[]).length?`<label><input type="checkbox" data-l="roads" ${show.roads?'checked':''}><span class="sw" style="border:0;height:4px;background:var(--road);border-radius:2px"></span>${k==='haiti'?'National routes (bold) and departmental roads':'Trunk roads and expressways (bold), primary roads'}</label>`:''}
  <label><input type="checkbox" data-l="cities" ${show.cities?'checked':''}><span class="sw" style="border:0;width:22px;font-size:12px;font-weight:700;line-height:14px;text-align:center">Aa</span>Main cities (more appear as you zoom in)</label>`}
 function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.getElementById('mapbox');
@@ -185,8 +186,8 @@ function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.get
  z.append('g').selectAll('path').data(G.adm1).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--brown)').attr('stroke-width',1.1).attr('pointer-events','none');
  if(show.need&&k==='philippines')z.append('g').selectAll('path').data(G.adm1.filter(f=>f.properties.cerf)).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--teal)').attr('stroke-width',2.6).attr('stroke-dasharray','6 4').attr('pointer-events','none');
  const mg=map.append('g'),cg=map.append('g').attr('pointer-events','none');
- function placeMarks(t){mg.html((show.pts?G.points:[]).map(d=>{const [px,py]=pr([d.lon,d.lat]),x=t.applyX(px),y=t.applyY(py),c=d.k==='conflict';
-  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><path d="${c?'M-6,-6L6,6M6,-6L-6,6':'M0,-7L7,0L0,7L-7,0Z'}" stroke="${c?'var(--mag)':'var(--ink)'}" stroke-width="3" fill="${c?'none':'var(--ink)'}"/><title>${esc(d.n)}</title></g>`}).join(''))}
+ function placeMarks(t){mg.html((show.pts?G.points:[]).map(d=>{const [px,py]=pr([d.lon,d.lat]),x=t.applyX(px),y=t.applyY(py);
+  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">${markPath(d.k)}<title>${esc(d.n)}</title></g>`}).join(''))}
  const over=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
  function placeCities(t){
   const maxTier=t.k>=1.8?2:1,placed=[],marks=(show.pts?G.points:[]).map(d=>{const [x,y]=pr([d.lon,d.lat]);return [t.applyX(x)-10,t.applyY(y)-10,20,20]});
