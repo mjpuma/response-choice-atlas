@@ -20,6 +20,7 @@ from shapely.ops import linemerge
 
 NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_roads.geojson"
 NE_PATH = "boundaries/ne_10m_roads.geojson"
+INCLUDE_SCHEMATIC_HAITI = False
 
 # (lon, lat) waypoints through towns on each route; approximate.
 HAITI = {
@@ -38,7 +39,8 @@ HAITI_SHIELDS = {"RN1": (-72.700, 19.030), "RN2": (-72.818, 18.430), "RN3": (-72
 
 def main():
     feats = []
-    for ref, pts in HAITI.items():
+    # Schematic Haiti routes are switched off: not accurate enough. Set to True only for a rough sketch.
+    for ref, pts in (HAITI.items() if INCLUDE_SCHEMATIC_HAITI else []):
         feats.append({"type": "Feature", "properties": {"country": "HTI", "ref": ref, "schematic": True,
                       "shield": list(HAITI_SHIELDS[ref])}, "geometry": mapping(LineString(pts))})
     if not os.path.exists(NE_PATH):
