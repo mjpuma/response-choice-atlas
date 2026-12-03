@@ -21,9 +21,9 @@ Public documents record what organizations decided. They do not record what peop
 
 ## Pilot results so far
 
-60 decisions coded from 45 public documents (36 Haiti, 24 Philippines). The first 28 came from a first pass; the rest from a deeper search on 3 December 2026 (agency situation reports, Red Cross DREF records, cluster minutes, NGO statements, one learning brief).
+61 decisions coded from 45 public documents (36 Haiti, 25 Philippines). The first 28 came from a first pass; the rest from a deeper search on 3 December 2026 (agency situation reports, Red Cross DREF records, cluster minutes, NGO statements, one learning brief).
 
-- In the Philippines, 11 of 24 decisions came before landfall, all cash, shelter or livelihood protection. No nutrition decision came before landfall; the nearest is a nutrition-in-emergencies training in June 2025.
+- In the Philippines, 12 of 25 decisions came before landfall, all cash, shelter or livelihood protection. No nutrition decision came before landfall; the nearest is a nutrition-in-emergencies training in June 2025.
 - In Haiti, four organizations paused or stopped work because of the violence (GOAL, Mercy Corps, Concern, CRS). Pauses are rarely published, so this is probably a floor.
 - In Haiti, the therapeutic food pipeline was rerouted rather than stopped: in-country RUTF sourcing, a Cap-Haïtien hub served by an air bridge, and CERF money naming malnutrition treatment.
 - Cash choices in the Philippines come with stated reasons: UNICEF's cash-first policy and DSWD's view that relief packs do not cover all needs. Modality choices in Haiti mostly do not.
@@ -33,12 +33,22 @@ Public documents record what organizations decided. They do not record what peop
 
 Every passage was checked against its source on 3 December 2026; six were corrected to the source’s exact wording and one was re-sourced to the organization’s own statement.
 
+## What was known, and when (Philippines)
+
+The catalog records what each document says drove a decision, which is often nothing. A second layer records the information that existed at the time, so the two can be compared.
+
+- `data/info_items.csv`: 22 dated information products for Fung-wong (Uwan): PAGASA bulletins and signals, trigger readings by WFP, OCHA/CERF and the Red Cross, evacuation and impact reports, the 2023 nutrition survey baseline, and nutrition supply and needs reports. Each has its issue date (and time where known), issuer, reading, source and, where the wording was readable, an exact quote; otherwise it is marked as summarized.
+- `data/decision_info.csv`: one row per decision and information item, coded `cited`, `cited generically`, `available, not cited`, `same day, order unknown`, `timing unclear` (decision dated only to a month) or `arrived after`. Which items are relevant to which decision is set by fixed rules in `scripts/build_info.py` (forecasts for pre-landfall decisions, impact reports for later ones, nutrition information for nutrition and consumption decisions).
+
+First results: 6 of the 12 pre-landfall decisions cite a forecast, warning or trigger. The 2023 nutrition baseline (Bicol with the third-highest child wasting rate, 8.4%) was available to 13 decisions and cited by none. Available is not the same as used: only interviews or after-action reviews can show what people actually looked at. Haiti's information layer is not built yet.
+
 ## Layout
 
 ```
 data/catalog_pilot.csv     one row per decision (schema below)
 data/coverage_log.csv      per organization: documents searched, used, and what is missing
 scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
+scripts/build_info.py      information items and decision links (Philippines); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
@@ -60,6 +70,7 @@ bash scripts/get_boundaries.sh
 python scripts/build_catalog.py
 python scripts/build_roads.py
 python scripts/build_mapdata.py
+python scripts/build_info.py
 cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
 ```
 

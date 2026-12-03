@@ -57,6 +57,7 @@ S = {  # sources
     "plan_nov10": ("Plan International: Emergency response launched after twin typhoons hit Philippines", "https://reliefweb.int/report/philippines/emergency-response-launched-after-twin-typhoons-hit-philippines", "news release", "2025-11-10"),
     "mb_nov11": ("Manila Bulletin: Thousands displaced by typhoons Tino and Uwan receive aid from World Vision Philippines", "https://mb.com.ph/2025/11/11/thousands-displaced-by-typhoons-tino-and-uwan-receive-aid-from-world-vision-philippines", "news story", "2025-11-11"),
     "stc_nov10": ("Save the Children: Philippines: second deadly typhoon in a week forces millions of children out of school", "https://savethechildren.org.uk/news/media-centre/press-releases/2025/philippines-second-deadly-typhoon-week-forces-millions", "news release", "2025-11-10"),
+    "unicef_nov7": ("UNICEF: Back-to-Back emergencies pushing children and families to the brink", "https://www.unicef.org/philippines/press-releases/back-back-emergencies-pushing-children-and-families-brink-unicef-expresses-concerns", "news release", "2025-11-07"),
 }
 
 H = dict(case="Haiti", shock_id="HTI-24LS", shock_date="2024-02-29")
@@ -693,6 +694,17 @@ rows = [
       src="stc_nov10", passage="The children's charity is also preparing to scale up the provision of food and emergency cash",
       rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="The article places this after Kalmaegi and the Cebu earthquake; it is not tied to Uwan", confidence="low",
       cg="Mixed or unspecified", dg="None stated"),
+ dict(**P, org_name="UNICEF", org_type="UN", decision_type="prepare or plan", response_level1="other support",
+      response_option="emergency supplies pre-positioned across strategic locations", design_choice="", modality="logistics (prepositioning)",
+      nutrition_link="", scale="not stated",
+      decision_date="2025-11-07", date_precision="report date", phase="before",
+      trigger_type="none stated", trigger_detail="Uwan expected to enter the country over the weekend",
+      info_cited="none stated", info_gap_admitted="", constraints="none named",
+      conflict_event="", alternatives_named="", choice_drivers="none stated",
+      geo="PHL|ADM0|Philippines", geo_precision="national",
+      src="unicef_nov7", passage="UNICEF has also pre-positioned additional emergency supplies across strategic locations",
+      rationale_timing="contemporaneous", reconstruction_flag="no", flag_note="Release is mainly about Tino; what was pre-positioned, how much and where is not stated, so whether nutrition supplies were included is unknown", confidence="medium",
+      cg="Logistics and access", dg="None stated"),
 ]
 
 df = pd.DataFrame(rows)

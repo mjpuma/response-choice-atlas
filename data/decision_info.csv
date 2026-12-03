@@ -1,0 +1,199 @@
+entry_id,info_id,relation
+PHL-FW25-01,PHL-I01,"available, not cited"
+PHL-FW25-01,PHL-I02,"available, not cited"
+PHL-FW25-01,PHL-I03,"available, not cited"
+PHL-FW25-01,PHL-I04,"available, not cited"
+PHL-FW25-01,PHL-I05,cited
+PHL-FW25-02,PHL-I01,"available, not cited"
+PHL-FW25-02,PHL-I02,"available, not cited"
+PHL-FW25-02,PHL-I03,"available, not cited"
+PHL-FW25-02,PHL-I04,cited
+PHL-FW25-02,PHL-I05,"same day, order unknown"
+PHL-FW25-03,PHL-I03,"available, not cited"
+PHL-FW25-03,PHL-I04,"available, not cited"
+PHL-FW25-03,PHL-I05,"available, not cited"
+PHL-FW25-03,PHL-I06,"same day, order unknown"
+PHL-FW25-03,PHL-I07,"same day, order unknown"
+PHL-FW25-03,PHL-I08,cited
+PHL-FW25-04,PHL-I03,cited generically
+PHL-FW25-04,PHL-I04,timing unclear
+PHL-FW25-04,PHL-I05,timing unclear
+PHL-FW25-04,PHL-I06,timing unclear
+PHL-FW25-04,PHL-I07,cited generically
+PHL-FW25-04,PHL-I08,timing unclear
+PHL-FW25-04,PHL-I09,timing unclear
+PHL-FW25-04,PHL-I10,timing unclear
+PHL-FW25-04,PHL-I12,timing unclear
+PHL-FW25-04,PHL-I13,timing unclear
+PHL-FW25-05,PHL-I03,"available, not cited"
+PHL-FW25-05,PHL-I04,"available, not cited"
+PHL-FW25-05,PHL-I05,"available, not cited"
+PHL-FW25-05,PHL-I06,"same day, order unknown"
+PHL-FW25-05,PHL-I07,"same day, order unknown"
+PHL-FW25-05,PHL-I08,"same day, order unknown"
+PHL-FW25-06,PHL-I01,"available, not cited"
+PHL-FW25-06,PHL-I02,"available, not cited"
+PHL-FW25-06,PHL-I03,"available, not cited"
+PHL-FW25-06,PHL-I04,"available, not cited"
+PHL-FW25-06,PHL-I05,"available, not cited"
+PHL-FW25-06,PHL-I06,"same day, order unknown"
+PHL-FW25-06,PHL-I07,"same day, order unknown"
+PHL-FW25-06,PHL-I08,"same day, order unknown"
+PHL-FW25-07,PHL-I03,timing unclear
+PHL-FW25-07,PHL-I04,timing unclear
+PHL-FW25-07,PHL-I05,timing unclear
+PHL-FW25-07,PHL-I06,timing unclear
+PHL-FW25-07,PHL-I07,timing unclear
+PHL-FW25-07,PHL-I08,timing unclear
+PHL-FW25-07,PHL-I09,timing unclear
+PHL-FW25-07,PHL-I10,timing unclear
+PHL-FW25-07,PHL-I12,timing unclear
+PHL-FW25-07,PHL-I13,timing unclear
+PHL-FW25-08,PHL-I03,"available, not cited"
+PHL-FW25-08,PHL-I04,"available, not cited"
+PHL-FW25-08,PHL-I05,"same day, order unknown"
+PHL-FW25-08,PHL-I06,"same day, order unknown"
+PHL-FW25-08,PHL-I07,cited generically
+PHL-FW25-08,PHL-I08,"same day, order unknown"
+PHL-FW25-08,PHL-I09,cited generically
+PHL-FW25-08,PHL-I10,cited generically
+PHL-FW25-08,PHL-I12,"same day, order unknown"
+PHL-FW25-08,PHL-I13,"same day, order unknown"
+PHL-FW25-09,PHL-I01,"available, not cited"
+PHL-FW25-09,PHL-I02,"available, not cited"
+PHL-FW25-09,PHL-I11,timing unclear
+PHL-FW25-09,PHL-I14,timing unclear
+PHL-FW25-09,PHL-I15,timing unclear
+PHL-FW25-09,PHL-I16,timing unclear
+PHL-FW25-09,PHL-I17,timing unclear
+PHL-FW25-09,PHL-I18,timing unclear
+PHL-FW25-09,PHL-I19,timing unclear
+PHL-FW25-09,PHL-I20,timing unclear
+PHL-FW25-09,PHL-I21,arrived after
+PHL-FW25-09,PHL-I22,arrived after
+PHL-FW25-10,PHL-I01,"available, not cited"
+PHL-FW25-10,PHL-I02,"available, not cited"
+PHL-FW25-10,PHL-I11,timing unclear
+PHL-FW25-10,PHL-I14,timing unclear
+PHL-FW25-10,PHL-I15,timing unclear
+PHL-FW25-10,PHL-I16,timing unclear
+PHL-FW25-10,PHL-I17,timing unclear
+PHL-FW25-10,PHL-I18,timing unclear
+PHL-FW25-10,PHL-I19,timing unclear
+PHL-FW25-10,PHL-I20,timing unclear
+PHL-FW25-10,PHL-I21,arrived after
+PHL-FW25-10,PHL-I22,arrived after
+PHL-FW25-11,PHL-I01,"available, not cited"
+PHL-FW25-11,PHL-I02,"available, not cited"
+PHL-FW25-11,PHL-I11,"available, not cited"
+PHL-FW25-11,PHL-I14,"available, not cited"
+PHL-FW25-11,PHL-I15,"available, not cited"
+PHL-FW25-11,PHL-I16,cited
+PHL-FW25-11,PHL-I18,arrived after
+PHL-FW25-11,PHL-I21,arrived after
+PHL-FW25-11,PHL-I22,arrived after
+PHL-FW25-12,PHL-I01,"available, not cited"
+PHL-FW25-12,PHL-I02,"available, not cited"
+PHL-FW25-12,PHL-I11,"available, not cited"
+PHL-FW25-12,PHL-I14,"available, not cited"
+PHL-FW25-12,PHL-I15,"available, not cited"
+PHL-FW25-12,PHL-I16,"available, not cited"
+PHL-FW25-12,PHL-I17,"available, not cited"
+PHL-FW25-12,PHL-I18,"available, not cited"
+PHL-FW25-12,PHL-I19,"available, not cited"
+PHL-FW25-12,PHL-I20,"available, not cited"
+PHL-FW25-12,PHL-I21,"available, not cited"
+PHL-FW25-12,PHL-I22,cited
+PHL-FW25-13,PHL-I11,"available, not cited"
+PHL-FW25-13,PHL-I14,"available, not cited"
+PHL-FW25-13,PHL-I15,cited generically
+PHL-FW25-13,PHL-I17,cited generically
+PHL-FW25-14,PHL-I11,"available, not cited"
+PHL-FW25-14,PHL-I14,"available, not cited"
+PHL-FW25-14,PHL-I15,"available, not cited"
+PHL-FW25-14,PHL-I17,"available, not cited"
+PHL-FW25-14,PHL-I19,"available, not cited"
+PHL-FW25-15,PHL-I01,"available, not cited"
+PHL-FW25-15,PHL-I02,"available, not cited"
+PHL-FW25-15,PHL-I11,"available, not cited"
+PHL-FW25-15,PHL-I14,"available, not cited"
+PHL-FW25-15,PHL-I15,"available, not cited"
+PHL-FW25-15,PHL-I16,"available, not cited"
+PHL-FW25-15,PHL-I17,"available, not cited"
+PHL-FW25-15,PHL-I18,"available, not cited"
+PHL-FW25-15,PHL-I19,"available, not cited"
+PHL-FW25-15,PHL-I20,"available, not cited"
+PHL-FW25-15,PHL-I21,"available, not cited"
+PHL-FW25-15,PHL-I22,"same day, order unknown"
+PHL-FW25-16,PHL-I01,"available, not cited"
+PHL-FW25-16,PHL-I02,"available, not cited"
+PHL-FW25-16,PHL-I03,"available, not cited"
+PHL-FW25-16,PHL-I04,"available, not cited"
+PHL-FW25-16,PHL-I05,"available, not cited"
+PHL-FW25-16,PHL-I06,"same day, order unknown"
+PHL-FW25-16,PHL-I07,"same day, order unknown"
+PHL-FW25-16,PHL-I08,"same day, order unknown"
+PHL-FW25-17,PHL-I03,"available, not cited"
+PHL-FW25-17,PHL-I04,"available, not cited"
+PHL-FW25-17,PHL-I05,"available, not cited"
+PHL-FW25-17,PHL-I06,"available, not cited"
+PHL-FW25-17,PHL-I07,"available, not cited"
+PHL-FW25-17,PHL-I08,"available, not cited"
+PHL-FW25-17,PHL-I09,"available, not cited"
+PHL-FW25-17,PHL-I10,"same day, order unknown"
+PHL-FW25-17,PHL-I12,"same day, order unknown"
+PHL-FW25-17,PHL-I13,"same day, order unknown"
+PHL-FW25-18,PHL-I01,"available, not cited"
+PHL-FW25-18,PHL-I02,"available, not cited"
+PHL-FW25-18,PHL-I11,"available, not cited"
+PHL-FW25-18,PHL-I14,"available, not cited"
+PHL-FW25-18,PHL-I15,"available, not cited"
+PHL-FW25-18,PHL-I16,"available, not cited"
+PHL-FW25-18,PHL-I17,"available, not cited"
+PHL-FW25-18,PHL-I18,"same day, order unknown"
+PHL-FW25-18,PHL-I19,"same day, order unknown"
+PHL-FW25-18,PHL-I21,arrived after
+PHL-FW25-18,PHL-I22,arrived after
+PHL-FW25-19,PHL-I01,"available, not cited"
+PHL-FW25-19,PHL-I02,"available, not cited"
+PHL-FW25-19,PHL-I11,"available, not cited"
+PHL-FW25-19,PHL-I14,"available, not cited"
+PHL-FW25-19,PHL-I15,"available, not cited"
+PHL-FW25-19,PHL-I16,"available, not cited"
+PHL-FW25-19,PHL-I17,"same day, order unknown"
+PHL-FW25-19,PHL-I18,arrived after
+PHL-FW25-19,PHL-I21,arrived after
+PHL-FW25-19,PHL-I22,arrived after
+PHL-FW25-20,PHL-I01,"available, not cited"
+PHL-FW25-20,PHL-I02,"available, not cited"
+PHL-FW25-20,PHL-I16,arrived after
+PHL-FW25-20,PHL-I18,arrived after
+PHL-FW25-20,PHL-I21,arrived after
+PHL-FW25-20,PHL-I22,arrived after
+PHL-FW25-21,PHL-I11,"available, not cited"
+PHL-FW25-21,PHL-I14,"available, not cited"
+PHL-FW25-21,PHL-I15,"available, not cited"
+PHL-FW25-21,PHL-I17,"available, not cited"
+PHL-FW25-21,PHL-I19,"available, not cited"
+PHL-FW25-21,PHL-I20,"available, not cited"
+PHL-FW25-22,PHL-I11,"available, not cited"
+PHL-FW25-22,PHL-I14,"same day, order unknown"
+PHL-FW25-22,PHL-I15,"same day, order unknown"
+PHL-FW25-23,PHL-I11,"available, not cited"
+PHL-FW25-23,PHL-I14,"available, not cited"
+PHL-FW25-23,PHL-I15,"available, not cited"
+PHL-FW25-24,PHL-I01,"available, not cited"
+PHL-FW25-24,PHL-I02,"available, not cited"
+PHL-FW25-24,PHL-I11,"available, not cited"
+PHL-FW25-24,PHL-I14,"same day, order unknown"
+PHL-FW25-24,PHL-I15,"same day, order unknown"
+PHL-FW25-24,PHL-I16,arrived after
+PHL-FW25-24,PHL-I18,arrived after
+PHL-FW25-24,PHL-I21,arrived after
+PHL-FW25-24,PHL-I22,arrived after
+PHL-FW25-25,PHL-I03,"available, not cited"
+PHL-FW25-25,PHL-I04,"available, not cited"
+PHL-FW25-25,PHL-I05,"available, not cited"
+PHL-FW25-25,PHL-I06,cited
+PHL-FW25-25,PHL-I07,"same day, order unknown"
+PHL-FW25-25,PHL-I08,"same day, order unknown"
