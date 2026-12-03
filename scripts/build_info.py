@@ -1,4 +1,5 @@
-"""Information environment for the Philippines case (Super Typhoon Fung-wong / Uwan).
+"""Information environment for both cases: Super Typhoon Fung-wong / Uwan (Philippines)
+and the armed-group offensive in Haiti (March to June 2024).
 
 Writes data/info_items.csv (dated information products) and data/decision_info.csv
 (one row per decision-information pair, with a relation code), then adds both to
@@ -14,6 +15,8 @@ Relation codes
 
 "Relevant" is set by simple rules (see RELEVANT below), not by judgement case by case.
 Available is not the same as used: only interviews or after-action reviews can show use.
+Haiti items are dated by public release (ReliefWeb posting or the issuer's news release);
+an item known only to a month carries the month.
 """
 import csv, json
 from datetime import date
@@ -110,6 +113,38 @@ ITEMS = [
   "UNICEF Philippines Humanitarian Situation Report No. 5 (17 Dec 2025)","https://www.unicef.org/media/177621/file/Philippines-Humanitarian-Situation-Report-5-%28Multiple-typhoons-and-earthquakes%29,-17-December-2025.pdf","",S),
 ]
 
+ITEMS_HTI = [
+ ("HTI-I01","2024-03-09","IOM","Displacement tracking and news release, first week of the offensive","displacement","displacement","Port-au-Prince; national",
+  "15,000 people newly displaced in one week; 362,000 displaced nationally (round 6, data to 3 March)",
+  "IOM: Waves of Violence Storm Port-au-Prince in Haiti Further Displacing Thousands (9 Mar 2024)","https://www.iom.int/news/waves-violence-storm-port-au-prince-haiti-further-displacing-thousands",
+  "15,000 people have been displaced within just one week",Q),
+ ("HTI-I02","2024-03-18","FEWS NET","Food Security Outlook, February to September 2024","food security analysis","food-security","national; Cité Soleil",
+  "Cité Soleil in Emergency (Phase 4), most of the country in Crisis (Phase 3); emergency food aid reached under 10% of people in need in 2023; violent events in January up 70% on a year earlier (ACLED)",
+  "FEWS NET: Haiti Food Security Outlook February to September 2024 (posted on ReliefWeb 18 Mar 2024)","https://fews.net/latin-america-and-caribbean/haiti/food-security-outlook/february-2024",
+  "Emergency (IPC Phase 4) food insecurity persists in this municipality",Q),
+ ("HTI-I03","2024-03-22","IPC (CNSA, FAO, WFP)","Acute food insecurity projection update, March to June 2024","food security analysis","food-security","national",
+  "4.97 million people (half the analysed population) in Phase 3 or worse, 1.64 million in Phase 4",
+  "WFP: New IPC data confirms record levels of hunger in Haiti (22 Mar 2024)","https://www.wfp.org/news/new-ipc-data-confirms-record-levels-hunger-haiti",
+  "4.97 million people face crisis or worse levels of acute food insecurity",Q),
+ ("HTI-I04","2024-03","IPC (Ministry of Health with UNICEF, FAO, WFP, WHO)","First IPC acute malnutrition analysis, December 2023 to November 2024","nutrition baseline","nutrition-baseline","national; Croix-des-Bouquets",
+  "About 277,000 children acutely malnourished over the year, 125,000 of them severely; Croix-des-Bouquets Critical (Phase 4)",
+  "EC Knowledge4Policy: Haiti acute malnutrition situation December 2023 to May 2024, projection June to November 2024","https://knowledge4policy.ec.europa.eu/publication/haiti-acute-malnutrition-situation-december-2023-may-2024-projection-june-november-2024_en",
+  "nearly 277,000 children aged 6 to 59 months",Q),
+ ("HTI-I05","2024-05","FEWS NET","Key Message Update, May 2024","food security analysis","food-security","national; Port-au-Prince",
+  "Violent events and deaths down about 60% in April and May from March (ACLED); gangs still taxing the main roads; Cité Soleil still in Emergency",
+  "FEWS NET: Haiti Key Message Update May 2024","https://fews.net/latin-america-and-caribbean/haiti/key-message-update/may-2024",
+  "an approximate 60 percent drop in the number of violent events and deaths",Q),
+ ("HTI-I06","2024-06-18","IOM (DTM with DGPC)","Displacement report, round 7","displacement","displacement","national; southern region",
+  "578,074 people displaced, up 60% since March; displaced people in the southern region more than doubled, from 116,000 to 270,000",
+  "IOM: Protracted Crises in Haiti Drive 60 Per Cent Increase in Displacement since March (18 Jun 2024)","https://www.iom.int/news/protracted-crises-haiti-drive-60-cent-increase-displacement-march",
+  "a 60 per cent increase since March",Q),
+ ("HTI-I07","2024-08-03","FEWS NET","Food Security Outlook, June 2024 to January 2025 (analysis as of 14 June; first public report of it found on 3 August)","nutrition needs","nutrition-needs","Cité Soleil",
+  "Severe acute malnutrition in Cité Soleil at 2.13%, above the WHO emergency threshold of 2%; emergency food aid reached under 4% of the population from January to March",
+  "FEWS NET: Haiti Food Security Outlook June 2024 to January 2025","https://fews.net/latin-america-and-caribbean/haiti/food-security-outlook/june-2024",
+  "the rate of severe acute malnutrition is set at 2.13 percent",Q),
+]
+ALL_ITEMS = ITEMS + ITEMS_HTI
+
 # What each decision's document cites (manual, from info_cited and trigger_detail in the catalog)
 CITED = {
  "PHL-FW25-01": {"PHL-I05": "cited"},
@@ -121,14 +156,23 @@ CITED = {
  "PHL-FW25-12": {"PHL-I22": "cited"},
  "PHL-FW25-13": {"PHL-I15": "cited generically", "PHL-I17": "cited generically"},
  "PHL-FW25-25": {"PHL-I06": "cited"},
+ "HTI-24LS-03": {"HTI-I03": "cited"},
+ "HTI-24LS-12": {"HTI-I04": "cited", "HTI-I03": "cited generically"},
+ "HTI-24LS-13": {"HTI-I04": "cited", "HTI-I03": "cited generically"},
+ "HTI-24LS-15": {"HTI-I04": "cited", "HTI-I03": "cited"},
+ "HTI-24LS-18": {"HTI-I01": "cited generically"},
+ "HTI-24LS-26": {"HTI-I03": "cited"},
+ "HTI-24LS-36": {"HTI-I03": "cited"},
 }
 NUTRITION_TOPICS = {"nutrition-baseline", "nutrition-supply", "nutrition-needs"}
 
 def relevant(dec, topic):
     nut = dec["choice_group"] == "Nutrition" or dec["nutrition_link"] in ("treatment", "prevention", "treatment (referral)")
     consumption = "consumption" in str(dec["response_level1"]) or dec["choice_group"] in ("Cash or voucher", "Food in kind")
-    if topic == "prior-shock":
+    if topic in ("prior-shock", "displacement"):
         return True
+    if topic == "food-security":
+        return dec["choice_group"] != "Logistics and access"
     if topic == "hazard":
         return dec["phase"] == "before"
     if topic == "impact":
@@ -150,18 +194,20 @@ def month_only(s):
 
 def main():
     with open("data/catalog_pilot.csv") as f:
-        decs = [r for r in csv.DictReader(f) if r["case"] == "Philippines"]
+        decs = list(csv.DictReader(f))
     with open("data/info_items.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["info_id","case","issued","issuer","product","info_type","topic","area","reading","source_title","source_url","passage","passage_status"])
-        for it in ITEMS:
-            w.writerow([it[0], "Philippines"] + list(it[1:]))
+        for it in ALL_ITEMS:
+            w.writerow([it[0], "Haiti" if it[0].startswith("HTI") else "Philippines"] + list(it[1:]))
     links = []
     for d in decs:
         e = d["entry_id"]; ds = d["decision_date"]
         a, b = (ds.split("/") + [ds])[:2] if "/" in ds else (ds, ds)
-        for it in ITEMS:
+        for it in ALL_ITEMS:
             iid, issued, topic = it[0], it[1], it[5]
+            if iid[:3] != e[:3]:
+                continue
             if iid in CITED.get(e, {}):
                 rel = CITED[e][iid]
             else:
@@ -178,10 +224,22 @@ def main():
                     elif idate_end.strftime("%Y-%m") < a:
                         rel = "available, not cited"
                     else:
+                        if topic not in NUTRITION_TOPICS:
+                            continue
                         rel = "arrived after"
                 else:
                     da, db = day(a), day(b)
-                    if month_only(issued) or idate_end < da:
+                    if month_only(issued):
+                        # item known only to a month
+                        if issued < a[:7]:
+                            rel = "available, not cited"
+                        elif issued == a[:7]:
+                            rel = "timing unclear"
+                        else:
+                            if topic not in NUTRITION_TOPICS:
+                                continue
+                            rel = "arrived after"
+                    elif idate_end < da:
                         rel = "available, not cited"
                     elif idate_end == da:
                         rel = "same day, order unknown"
@@ -198,11 +256,16 @@ def main():
     # add to site data
     j = json.load(open("site/mapdata.json"))
     keys = ["id","issued","issuer","product","type","topic","area","reading","title","url","passage","pstatus"]
-    j["info"] = [dict(zip(keys, it)) for it in ITEMS]
+    j["info"] = [dict(zip(keys, it)) for it in ALL_ITEMS]
+    try:
+        with open("data/acled_haiti_weekly.csv") as f:
+            j["acled_hti"] = [{"w": r["week_start"], "n": int(r["events"]), "f": int(r["fatalities"])} for r in csv.DictReader(f)]
+    except FileNotFoundError:
+        pass
     j["links"] = [{"e": e, "i": i, "r": r} for e, i, r in links]
     json.dump(j, open("site/mapdata.json", "w"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
-    print(len(ITEMS), "items;", len(links), "links;", Counter(r for _, _, r in links))
+    print(len(ALL_ITEMS), "items;", len(links), "links;", Counter(r for _, _, r in links))
 
 if __name__ == "__main__":
     main()

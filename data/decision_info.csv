@@ -1,4 +1,62 @@
 entry_id,info_id,relation
+HTI-24LS-01,HTI-I01,timing unclear
+HTI-24LS-01,HTI-I02,timing unclear
+HTI-24LS-01,HTI-I03,timing unclear
+HTI-24LS-01,HTI-I04,timing unclear
+HTI-24LS-02,HTI-I01,timing unclear
+HTI-24LS-02,HTI-I02,timing unclear
+HTI-24LS-02,HTI-I03,timing unclear
+HTI-24LS-02,HTI-I04,timing unclear
+HTI-24LS-03,HTI-I01,"same day, order unknown"
+HTI-24LS-03,HTI-I02,"same day, order unknown"
+HTI-24LS-03,HTI-I03,cited
+HTI-24LS-03,HTI-I04,timing unclear
+HTI-24LS-04,HTI-I01,"same day, order unknown"
+HTI-24LS-04,HTI-I02,"same day, order unknown"
+HTI-24LS-04,HTI-I03,"same day, order unknown"
+HTI-24LS-04,HTI-I04,timing unclear
+HTI-24LS-05,HTI-I01,"available, not cited"
+HTI-24LS-05,HTI-I04,"available, not cited"
+HTI-24LS-06,HTI-I01,timing unclear
+HTI-24LS-06,HTI-I02,timing unclear
+HTI-24LS-06,HTI-I03,timing unclear
+HTI-24LS-06,HTI-I04,timing unclear
+HTI-24LS-06,HTI-I07,arrived after
+HTI-24LS-07,HTI-I01,"available, not cited"
+HTI-24LS-07,HTI-I02,"available, not cited"
+HTI-24LS-07,HTI-I03,"available, not cited"
+HTI-24LS-07,HTI-I04,"available, not cited"
+HTI-24LS-07,HTI-I05,timing unclear
+HTI-24LS-07,HTI-I07,arrived after
+HTI-24LS-08,HTI-I01,"available, not cited"
+HTI-24LS-09,HTI-I01,"available, not cited"
+HTI-24LS-10,HTI-I01,"available, not cited"
+HTI-24LS-10,HTI-I02,"available, not cited"
+HTI-24LS-10,HTI-I03,"available, not cited"
+HTI-24LS-10,HTI-I05,timing unclear
+HTI-24LS-11,HTI-I01,"available, not cited"
+HTI-24LS-12,HTI-I01,timing unclear
+HTI-24LS-12,HTI-I02,timing unclear
+HTI-24LS-12,HTI-I03,cited generically
+HTI-24LS-12,HTI-I04,cited
+HTI-24LS-12,HTI-I07,arrived after
+HTI-24LS-13,HTI-I01,timing unclear
+HTI-24LS-13,HTI-I02,timing unclear
+HTI-24LS-13,HTI-I03,cited generically
+HTI-24LS-13,HTI-I04,cited
+HTI-24LS-13,HTI-I07,arrived after
+HTI-24LS-14,HTI-I01,timing unclear
+HTI-24LS-14,HTI-I02,timing unclear
+HTI-24LS-14,HTI-I03,timing unclear
+HTI-24LS-14,HTI-I04,timing unclear
+HTI-24LS-14,HTI-I07,arrived after
+HTI-24LS-15,HTI-I01,"available, not cited"
+HTI-24LS-15,HTI-I03,cited
+HTI-24LS-15,HTI-I04,cited
+HTI-24LS-15,HTI-I07,arrived after
+HTI-24LS-16,HTI-I01,"available, not cited"
+HTI-24LS-16,HTI-I04,timing unclear
+HTI-24LS-16,HTI-I07,arrived after
 PHL-FW25-01,PHL-I01,"available, not cited"
 PHL-FW25-01,PHL-I02,"available, not cited"
 PHL-FW25-01,PHL-I00,"available, not cited"
@@ -116,6 +174,65 @@ PHL-FW25-12,PHL-I19,"available, not cited"
 PHL-FW25-12,PHL-I20,"available, not cited"
 PHL-FW25-12,PHL-I21,"available, not cited"
 PHL-FW25-12,PHL-I22,cited
+HTI-24LS-17,HTI-I01,"available, not cited"
+HTI-24LS-17,HTI-I02,"available, not cited"
+HTI-24LS-17,HTI-I03,"available, not cited"
+HTI-24LS-17,HTI-I04,"available, not cited"
+HTI-24LS-17,HTI-I07,arrived after
+HTI-24LS-18,HTI-I01,cited generically
+HTI-24LS-18,HTI-I02,"available, not cited"
+HTI-24LS-18,HTI-I03,"available, not cited"
+HTI-24LS-18,HTI-I05,timing unclear
+HTI-24LS-20,HTI-I01,"available, not cited"
+HTI-24LS-21,HTI-I01,"available, not cited"
+HTI-24LS-22,HTI-I01,"available, not cited"
+HTI-24LS-23,HTI-I01,"available, not cited"
+HTI-24LS-24,HTI-I01,"available, not cited"
+HTI-24LS-24,HTI-I02,"available, not cited"
+HTI-24LS-24,HTI-I03,"available, not cited"
+HTI-24LS-24,HTI-I04,"available, not cited"
+HTI-24LS-24,HTI-I05,timing unclear
+HTI-24LS-24,HTI-I07,arrived after
+HTI-24LS-25,HTI-I01,"available, not cited"
+HTI-24LS-25,HTI-I02,"available, not cited"
+HTI-24LS-25,HTI-I03,"available, not cited"
+HTI-24LS-25,HTI-I04,"available, not cited"
+HTI-24LS-25,HTI-I05,"available, not cited"
+HTI-24LS-25,HTI-I06,"available, not cited"
+HTI-24LS-26,HTI-I01,"available, not cited"
+HTI-24LS-26,HTI-I03,cited
+HTI-24LS-27,HTI-I01,"available, not cited"
+HTI-24LS-27,HTI-I04,timing unclear
+HTI-24LS-27,HTI-I07,arrived after
+HTI-24LS-29,HTI-I01,timing unclear
+HTI-24LS-29,HTI-I02,timing unclear
+HTI-24LS-29,HTI-I03,timing unclear
+HTI-24LS-30,HTI-I01,timing unclear
+HTI-24LS-30,HTI-I02,timing unclear
+HTI-24LS-30,HTI-I03,timing unclear
+HTI-24LS-30,HTI-I04,timing unclear
+HTI-24LS-31,HTI-I01,timing unclear
+HTI-24LS-31,HTI-I02,timing unclear
+HTI-24LS-31,HTI-I03,timing unclear
+HTI-24LS-31,HTI-I04,timing unclear
+HTI-24LS-32,HTI-I01,"available, not cited"
+HTI-24LS-32,HTI-I02,"available, not cited"
+HTI-24LS-32,HTI-I03,"available, not cited"
+HTI-24LS-32,HTI-I04,timing unclear
+HTI-24LS-33,HTI-I01,"available, not cited"
+HTI-24LS-33,HTI-I02,"available, not cited"
+HTI-24LS-33,HTI-I03,"available, not cited"
+HTI-24LS-33,HTI-I04,"available, not cited"
+HTI-24LS-34,HTI-I01,timing unclear
+HTI-24LS-34,HTI-I02,timing unclear
+HTI-24LS-34,HTI-I03,timing unclear
+HTI-24LS-35,HTI-I01,"available, not cited"
+HTI-24LS-35,HTI-I02,"available, not cited"
+HTI-24LS-35,HTI-I03,"available, not cited"
+HTI-24LS-35,HTI-I05,timing unclear
+HTI-24LS-36,HTI-I01,"available, not cited"
+HTI-24LS-36,HTI-I02,"available, not cited"
+HTI-24LS-36,HTI-I03,cited
 PHL-FW25-13,PHL-I00,"available, not cited"
 PHL-FW25-13,PHL-I11,"available, not cited"
 PHL-FW25-13,PHL-I14,"available, not cited"

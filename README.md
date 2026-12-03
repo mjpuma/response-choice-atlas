@@ -43,14 +43,18 @@ One decision is often reported by several documents (an agency's own brief, an O
 - `data/shocks.csv` gives each event's identifiers. Fung-wong is GLIDE TC-2025-000204-PHL and EM-DAT 2025-0954-PHL (matched on GLIDE).
 - `data/emdat_extract.csv` holds the few EM-DAT records the atlas cites: Fung-wong, the seven Philippine disasters in the 60 days before it, and the one Haiti event in the case window. `data/impact_figures.csv` puts Fung-wong's impact counts from different sources side by side (2.2 to 7.7 million affected). EM-DAT's terms do not allow redistributing the database, so the raw export stays in `data_raw/` (git-ignored); `scripts/build_emdat.py` writes the extract from it. Cite as: EM-DAT, UCLouvain / CRED, Brussels, accessed 2026-12-03, https://www.emdat.be/. The Haiti crisis has no GLIDE number and falls outside EM-DAT's scope (natural and technological hazards), so it has no shared event ID.
 
-## What was known, and when (Philippines)
+## What was known, and when
 
 The catalog records what each document says drove a decision, which is often nothing. A second layer records the information that existed at the time, so the two can be compared.
 
-- `data/info_items.csv`: 22 dated information products for Fung-wong (Uwan): PAGASA bulletins and signals, trigger readings by WFP, OCHA/CERF and the Red Cross, evacuation and impact reports, the 2023 nutrition survey baseline, and nutrition supply and needs reports. Each has its issue date (and time where known), issuer, reading, source and, where the wording was readable, an exact quote; otherwise it is marked as summarized.
-- `data/decision_info.csv`: one row per decision and information item, coded `cited`, `cited generically`, `available, not cited`, `same day, order unknown`, `timing unclear` (decision dated only to a month) or `arrived after`. Which items are relevant to which decision is set by fixed rules in `scripts/build_info.py` (forecasts for pre-landfall decisions, impact reports for later ones, nutrition information for nutrition and consumption decisions).
+- `data/info_items.csv`: 30 dated information products. For Fung-wong (Uwan), 23: PAGASA bulletins and signals, trigger readings by WFP, OCHA/CERF and the Red Cross, evacuation and impact reports, the 2023 nutrition survey baseline, and nutrition supply and needs reports, and Typhoon Kalmaegi as a prior shock. For Haiti, 7: IOM displacement counts (March and June), FEWS NET's outlooks and May update, the IPC food insecurity update of 22 March and the first IPC acute malnutrition analysis. Each has its issue date (and time where known), issuer, reading, source and, where the wording was readable, an exact quote; otherwise it is marked as summarized.
+- `data/decision_info.csv`: one row per decision and information item, coded `cited`, `cited generically`, `available, not cited`, `same day, order unknown`, `timing unclear` (decision dated only to a month) or `arrived after`. Which items are relevant to which decision is set by fixed rules in `scripts/build_info.py` (forecasts for pre-landfall decisions, impact reports for later ones, nutrition information for nutrition and consumption decisions; in Haiti, displacement counts for every decision and food security analysis for every decision except logistics). `arrived after` is kept only for nutrition information.
 
-First results: 6 of the 12 pre-landfall decisions cite a forecast, warning or trigger. The 2023 nutrition baseline (Bicol with the third-highest child wasting rate, 8.4%) was available to 13 decisions and cited by none. Available is not the same as used: only interviews or after-action reviews can show what people actually looked at. Haiti's information layer is not built yet.
+First results: 6 of the 12 pre-landfall decisions cite a forecast, warning or trigger. The 2023 nutrition baseline (Bicol with the third-highest child wasting rate, 8.4%) was available to 13 decisions and cited by none. In Haiti, 7 of 36 decisions cite one of the items, six of them the IPC and all six in news releases; none cites FEWS NET or conflict data. Croix-des-Bouquets, Critical (Phase 4) in the IPC malnutrition analysis and with no planned food aid according to FEWS NET, is named by no decision. Available is not the same as used: only interviews or after-action reviews can show what people actually looked at.
+
+Haiti conflict context: `scripts/build_acled.py` writes weekly and monthly counts of ACLED political violence events (`data/acled_haiti_weekly.csv`, `data/acled_haiti_monthly.csv`) from an export kept in `data_raw/` (git-ignored; ACLED's terms do not allow sharing event data). The counts are from ACLED as downloaded on 3 December 2026, not as decision-makers saw it: 84% of the January to June 2024 events were added or last edited after 2024. FEWS NET, citing ACLED in March 2024, counted 76 violent events in January 2024; today's file holds 141 political violence events for that month.
+
+Other sources checked for Haiti: the IFRC GO appeals list (confirms DREF MDRHT021, started 13 May 2024, CHF 686,691, 11,670 people); IATI activity locations (451 activities in Haiti active in March to June 2024, seven reported by NGOs, none by the NGOs in the Haiti catalog); and a CERF project list that ends in 2017 and so adds nothing for 2024.
 
 ## Layout
 
@@ -59,7 +63,8 @@ data/catalog_pilot.csv     one row per decision (schema below)
 data/coverage_log.csv      per organization: documents searched, used, and what is missing
 scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
 scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
-scripts/build_info.py      information items and decision links (Philippines); run after build_mapdata.py
+scripts/build_acled.py     weekly Haiti conflict counts from a local ACLED export
+scripts/build_info.py      information items and decision links (both cases); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
@@ -80,6 +85,8 @@ bash scripts/get_boundaries.sh
 # (https://data.humdata.org/dataset/ba335933-0f5f-4785-b6d3-1f9546af923f) and unzip into boundaries/
 # optional: EM-DAT export saved as data_raw/emdat_export.xlsx
 python scripts/build_emdat.py
+# optional: ACLED export saved as data_raw/acled_export.csv
+python scripts/build_acled.py
 python scripts/build_catalog.py
 python scripts/build_roads.py
 python scripts/build_mapdata.py
