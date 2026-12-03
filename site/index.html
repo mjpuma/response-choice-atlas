@@ -146,9 +146,9 @@ const CASES={haiti:{code:'HTI',name:'Haiti',shock:'2024-02-29',shockLabel:'Offen
 let D=null,cur=null,zoomT=d3.zoomIdentity,picked=null;
 const show={act:true,need:true,pts:true,cities:true,roads:true};
 // [name, lon, lat, tier]: tier 1 always shown, tier 2 once zoomed in. Locations approximate.
-const CITIES={haiti:[['Port-au-Prince',-72.307,18.594,1],['Cap-Haïtien',-72.198,19.759,1],['Gonaïves',-72.689,19.447,1],['Les Cayes',-73.750,18.193,1],
- ['Jérémie',-74.114,18.650,2],['Jacmel',-72.535,18.234,2],['Hinche',-72.004,19.143,2],['Port-de-Paix',-72.830,19.940,2],['Saint-Marc',-72.694,19.108,2],['Miragoâne',-73.090,18.446,2]],
- philippines:[['Manila',120.984,14.599,1],['Cebu City',123.885,10.316,1],['Davao City',125.455,7.190,1],['Tuguegarao',121.727,17.613,1],
+const CITIES={haiti:[['Port-au-Prince',-72.338,18.540,1],['Cap-Haïtien',-72.198,19.759,1],['Gonaïves',-72.689,19.447,1],['Les Cayes',-73.750,18.193,1],
+ ['Jérémie',-74.114,18.650,2],['Jacmel',-72.535,18.234,2],['Hinche',-72.004,19.143,2],['Port-de-Paix',-72.830,19.940,2],['Saint-Marc',-72.700,19.117,2],['Miragoâne',-73.090,18.446,2]],
+ philippines:[['Manila',120.984,14.599,1],['Cebu City',123.885,10.316,1],['Davao City',125.609,7.066,1],['Tuguegarao',121.727,17.613,1],
  ['Baler',121.562,15.759,2],['Ilagan',121.889,17.148,2],['Legazpi',123.734,13.139,2],['Virac',124.234,13.581,2],['Tacloban',125.004,11.244,2],['Iloilo City',122.562,10.720,2],['Cagayan de Oro',124.647,8.482,2],['Zamboanga',122.079,6.921,2]]};
 const map=d3.select('#map'),tip=document.getElementById('tip');
 function rowsFor(k){return D.rows.filter(r=>r.case===CASES[k].name)}

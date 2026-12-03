@@ -62,9 +62,9 @@ hti = {
     "adm1": feats(hti1, "HTI", "ADM1", lambda n: {"ipc": n == "Département de la Grande-Anse"}),
     "adm3": feats(hti3, "HTI", "ADM3", lambda n: {"ipc": n in IPC4}),
     "points": [
-        {"n": "Martissant road (blocked corridor to the south)", "lon": -72.365, "lat": 18.523, "k": "conflict"},
+        {"n": "Martissant road (blocked corridor to the south)", "lon": -72.357, "lat": 18.529, "k": "conflict"},
         {"n": "Port-au-Prince port (container looted)", "lon": -72.350, "lat": 18.555, "k": "conflict"},
-        {"n": "Toussaint Louverture airport (closed March to late May)", "lon": -72.292, "lat": 18.580, "k": "conflict"},
+        {"n": "Toussaint Louverture airport (closed March to late May)", "lon": -72.295, "lat": 18.575, "k": "conflict"},
         {"n": "Cap-Haitien port and airport (alternative entry)", "lon": -72.200, "lat": 19.760, "k": "entry"},
     ],
 }
