@@ -33,6 +33,15 @@ Public documents record what organizations decided. They do not record what peop
 
 Every passage was checked against its source on 3 December 2026; six were corrected to the source’s exact wording and one was re-sourced to the organization’s own statement.
 
+## Decisions, mentions and event IDs
+
+One decision is often reported by several documents (an agency's own brief, an OCHA update, a donor fact sheet, the news). The catalog keeps these apart:
+
+- `data/catalog_pilot.csv` is the decisions table: one row per decision. Its source and passage columns show the preferred report. New columns: `n_mentions`, `reported_by`, `conflict_note` (where reports disagree, both versions are named, never averaged) and `related_to` (linked but separate decisions).
+- `data/mentions.csv` has one row per document passage that reports a decision, with its publisher, reporter type (own account, coordination body, other agency, donor, news) and whether it is the preferred one. Preference order: the organization's own account, then a coordination body, another agency, a donor, the news; contemporaneous before retrospective; earlier before later. A `match` of `possible` marks a report that is probably, not certainly, the same decision.
+- `data/duplicate_review.csv` lists every pair of decisions flagged by a fixed rule (`scripts/dedupe_rule.py`: same case, organization and choice group, dates within 14 days, overlapping places or national) with a verdict and reason. 17 pairs were flagged; none were the same decision; 8 are recorded as related or part of another.
+- `data/shocks.csv` gives each event's identifiers. Fung-wong is GLIDE TC-2025-000204-PHL; its EM-DAT number is still to add from an EM-DAT export. The Haiti crisis has no GLIDE number and falls outside EM-DAT's scope (natural and technological hazards), so it has no shared event ID.
+
 ## What was known, and when (Philippines)
 
 The catalog records what each document says drove a decision, which is often nothing. A second layer records the information that existed at the time, so the two can be compared.
@@ -48,6 +57,7 @@ First results: 6 of the 12 pre-landfall decisions cite a forecast, warning or tr
 data/catalog_pilot.csv     one row per decision (schema below)
 data/coverage_log.csv      per organization: documents searched, used, and what is missing
 scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
+scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
 scripts/build_info.py      information items and decision links (Philippines); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson

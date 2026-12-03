@@ -58,6 +58,10 @@ S = {  # sources
     "mb_nov11": ("Manila Bulletin: Thousands displaced by typhoons Tino and Uwan receive aid from World Vision Philippines", "https://mb.com.ph/2025/11/11/thousands-displaced-by-typhoons-tino-and-uwan-receive-aid-from-world-vision-philippines", "news story", "2025-11-11"),
     "stc_nov10": ("Save the Children: Philippines: second deadly typhoon in a week forces millions of children out of school", "https://savethechildren.org.uk/news/media-centre/press-releases/2025/philippines-second-deadly-typhoon-week-forces-millions", "news release", "2025-11-10"),
     "unicef_nov7": ("UNICEF: Back-to-Back emergencies pushing children and families to the brink", "https://www.unicef.org/philippines/press-releases/back-back-emergencies-pushing-children-and-families-brink-unicef-expresses-concerns", "news release", "2025-11-07"),
+    "rw_fw25": ("ReliefWeb disaster page: Typhoon Fung-Wong - Nov 2025 (TC-2025-000204-PHL), quoting OCHA 7 Nov 2025", "https://reliefweb.int/disaster/tc-2025-000204-phl", "disaster page", "2025-11-07"),
+    "unicef_nov13": ("UNICEF: Over 1.7 million children live in areas affected by strongest typhoon to hit the Philippines this year", "https://www.unicef.org/press-releases/over-17-million-children-live-areas-affected-strongest-typhoon-hit-philippines-year", "news release", "2025-11-13"),
+    "log_airbridge": ("Logistics Cluster: Haiti, feedback on the use of the airbridge", "https://logcluster.org/en/stories/haiti-feedback-sobre-utilizacao-da-ponte-aerea", "news story", "2024"),
+    "ifrc_ou021": ("IFRC DREF Operational Update, Haiti: Complex Emergency (MDRHT021)", "https://go-api.ifrc.org/api/DownloadFile/89553/MDRHT021ou1", "DREF update", "2024"),
 }
 
 H = dict(case="Haiti", shock_id="HTI-24LS", shock_date="2024-02-29")
@@ -740,5 +744,138 @@ df["driver_group"] = df.pop("dg").fillna(df.entry_id.map(DRIVER))
 assert df.choice_group.notna().all() and df.driver_group.notna().all()
 df["gndr_member"] = "unknown"
 df = df.drop(columns="src")
+
+# ---------------------------------------------------------------------------
+# Decisions and mentions. Each catalog row is one decision. Every document
+# passage that reports it is a mention. The decision shows its preferred
+# mention; the others are kept, with conflicts named, not averaged.
+# ---------------------------------------------------------------------------
+import re, sys
+sys.path.insert(0, "scripts")
+from dedupe_rule import candidates, WINDOW_DAYS
+
+# additional reports of decisions already in the catalog: (decision, source key, passage, what it reports, match)
+EXTRA_MENTIONS = [
+ ("PHL-FW25-02", "wfp_cb_nov25", "The amount provided was PHP 4,000 (US$68) per family.", "PHP 4,000 (US$68) per family; 42,000 households; five provinces", "same"),
+ ("PHL-FW25-06", "ocha_fu2", "Oxfam and PDRRN distributing cash in Catanduanes and Eastern Samar", "cash; Catanduanes and Eastern Samar", "same"),
+ ("PHL-FW25-01", "rw_fw25", "The CERF Anticipatory Action (AA) was activated on 06 November after the observational threshold for Tropical Cyclone Fung-won (Uwan) was triggered.", "activated 6 November on an observational threshold", "same"),
+ ("PHL-FW25-15", "unicef_cash", "During emergencies, UNICEF uses a cash-first approach which prioritizes speed, dignity, and cost-effectiveness", "around 5,000 recipients; PHP 5,000 per family", "same"),
+ ("PHL-FW25-12", "unicef_nov13", "UNICEF will also deliver emergency nutrition supplies – including Ready-to-Use Therapeutic Food (RUTF), therapeutic milk, and breastfeeding kits", "announced intention, 13 November; no place or quantity", "possible"),
+ ("HTI-24LS-22", "log_airbridge", "In May 2024, a humanitarian airbridge was set up between Panama and Haiti to alleviate the logistical bottlenecks.", "set up in May 2024; Logistics Sector and UNHRD", "possible"),
+ ("HTI-24LS-18", "ifrc_ou021", "Operation Start Date: 13-05-2024", "operation start 13 May 2024; CHF 686,691; 11,670 people", "same"),
+]
+CONFLICTS = {
+ "PHL-FW25-02": "Transfer value US$73 (activation summary) or PHP 4,000 (US$68) (country brief); three provinces or five",
+ "PHL-FW25-01": "Trigger met 5 November on a forecast (WFP summary) or activated 6 November on an observational threshold (OCHA)",
+ "PHL-FW25-15": "Over 5,000 families (5,751 recipients) in the situation report; around 5,000 recipients in the story",
+ "HTI-24LS-22": "Five flights had arrived by 18 April (ECHO); the Logistics Cluster dates the air bridge to May. Probably the same service in two phases",
+}
+
+def publisher(title, url):
+    t, u = title.lower(), url.lower()
+    rules = [("ocha", "OCHA"), ("cerf", "OCHA"), ("reliefweb disaster page", "OCHA"), ("logistics", "Logistics Sector"), ("secteur logistique", "Logistics Sector"),
+             ("usaid", "USAID"), ("european commission", "ECHO"), ("un news", "UN News"),
+             ("ifrc", "IFRC"), ("dref", "IFRC"), ("early action protocol", "IFRC"), ("wfp", "WFP"), ("unicef", "UNICEF"),
+             ("fao", "FAO"), ("action against hunger", "Action Against Hunger"), ("mercy corps", "Mercy Corps"),
+             ("goal", "GOAL"), ("world central kitchen", "World Central Kitchen"), ("empowering communities", "CORE"),
+             ("crs", "Catholic Relief Services"), ("care:", "CARE"), ("oxfam", "Oxfam"), ("humanity & inclusion", "Humanity & Inclusion"),
+             ("plan international", "Plan International"), ("save the children", "Save the Children")]
+    for k, v in rules:
+        if k in t:
+            return v
+    for k, v in [("go-api.ifrc", "IFRC"), ("docs.wfp", "WFP"), ("wfp.org", "WFP"), ("unicef", "UNICEF"), ("savethechildren", "Save the Children"), ("logcluster", "Logistics Sector")]:
+        if k in u:
+            return v
+    return "news media"
+
+COORD = {"OCHA", "Logistics Sector"}; DONOR = {"USAID", "ECHO"}
+RANK = {"own": 1, "coordination body": 2, "other agency": 3, "donor": 4, "news": 5}
+
+def reporter_class(org, pub):
+    o = org.lower()
+    own = {"IFRC": ["red cross", "ifrc"], "OCHA": ["ocha", "cerf"], "Logistics Sector": ["logistics"],
+           "Catholic Relief Services": ["catholic relief"], "CORE": ["core "]}.get(pub, [pub.lower()])
+    if any(x in o for x in own):
+        return "own"
+    if pub in COORD: return "coordination body"
+    if pub in DONOR: return "donor"
+    if pub in ("news media", "UN News"): return "news"
+    return "other agency"
+
+ment = []
+for _, r in df.iterrows():
+    ment.append(dict(decision_id=r.entry_id, source_title=r.source_title, source_url=r.source_url, source_type=r.source_type,
+                     source_date=r.source_date, passage=r.passage, passage_status=r.passage_status,
+                     reports=r.scale, match="same", rationale_timing=r.rationale_timing))
+for e, k, pas, rep, m in EXTRA_MENTIONS:
+    assert e in set(df.entry_id), e
+    ment.append(dict(decision_id=e, source_title=S[k][0], source_url=S[k][1], source_type=S[k][2], source_date=S[k][3],
+                     passage=pas, passage_status="checked against source, 3 Dec 2026", reports=rep, match=m,
+                     rationale_timing="contemporaneous"))
+mdf = pd.DataFrame(ment)
+org_of = dict(zip(df.entry_id, df.org_name))
+mdf["publisher"] = [publisher(t, u) for t, u in zip(mdf.source_title, mdf.source_url)]
+mdf["reporter_type"] = [reporter_class(org_of[d], p) for d, p in zip(mdf.decision_id, mdf.publisher)]
+mdf["rank"] = mdf.reporter_type.map(RANK) * 10 + (mdf.rationale_timing != "contemporaneous") * 1
+mdf = mdf.sort_values(["decision_id", "rank", "source_date"]).reset_index(drop=True)
+mdf["preferred"] = ~mdf.duplicated("decision_id")
+mdf["mention_id"] = mdf.decision_id + "-M" + (mdf.groupby("decision_id").cumcount() + 1).astype(str)
+cols = ["mention_id", "decision_id", "preferred", "match", "publisher", "reporter_type", "source_title", "source_url",
+        "source_type", "source_date", "rationale_timing", "passage", "passage_status", "reports"]
+mdf[cols].to_csv("data/mentions.csv", index=False)
+
+# decision row shows its preferred mention
+pref = mdf[mdf.preferred].set_index("decision_id")
+for c in ["source_title", "source_url", "source_type", "source_date", "passage", "passage_status"]:
+    df[c] = df.entry_id.map(pref[c])
+g = mdf.groupby("decision_id")
+df["n_mentions"] = df.entry_id.map(g.size())
+df["reported_by"] = df.entry_id.map(g.publisher.agg(lambda x: "; ".join(dict.fromkeys(x))))
+df["n_reporters"] = df.entry_id.map(g.publisher.nunique())
+df["conflict_note"] = df.entry_id.map(CONFLICTS).fillna("")
+
+# candidate duplicates under the fixed rule, each with a hand verdict
+DUP_VERDICTS = {
+ ("HTI-24LS-01", "HTI-24LS-02"): ("part of", "Hot meals are one component of WFP's March assistance; kept separate because the hot-meal document gives its own scale"),
+ ("HTI-24LS-01", "HTI-24LS-04"): ("different", "School meals are a separate programme"),
+ ("HTI-24LS-02", "HTI-24LS-04"): ("different", "Hot meals for displaced people versus school meals"),
+ ("HTI-24LS-05", "HTI-24LS-20"): ("different", "Advocacy for port and road access versus chartering a boat"),
+ ("HTI-24LS-11", "HTI-24LS-21"): ("related", "Same northern entry strategy; different services (storage and entry point versus domestic flights)"),
+ ("HTI-24LS-11", "HTI-24LS-22"): ("related", "The air bridge serves the Cap-Haïtien entry point; decided by different bodies"),
+ ("HTI-24LS-12", "HTI-24LS-13"): ("related", "Supply of therapeutic food versus treatment it supplies"),
+ ("HTI-24LS-12", "HTI-24LS-14"): ("different", "Therapeutic food versus vitamin A"),
+ ("HTI-24LS-13", "HTI-24LS-14"): ("different", "Treatment of wasting versus vitamin A"),
+ ("PHL-FW25-01", "PHL-FW25-02"): ("related", "CERF funding decision versus WFP's delivery decision; different deciders"),
+ ("PHL-FW25-01", "PHL-FW25-09"): ("different", "Anticipatory allocation versus post-landfall cash"),
+ ("PHL-FW25-02", "PHL-FW25-18"): ("different", "Anticipatory cash through 4Ps versus post-landfall cash by house damage"),
+ ("PHL-FW25-07", "PHL-FW25-17"): ("related", "National preparedness hubs versus diocesan evacuation centres in the same network"),
+ ("PHL-FW25-09", "PHL-FW25-18"): ("different", "Different amounts and targeting (PHP 5,300 per household versus PHP 5,000 or 10,000 by damage)"),
+ ("HTI-24LS-20", "HTI-24LS-21"): ("different", "Sea cargo to Gonaïves versus passenger flights to Cap-Haïtien"),
+ ("HTI-24LS-31", "HTI-24LS-32"): ("different", "Food kits versus hot meals from community kitchens"),
+ ("PHL-FW25-13", "PHL-FW25-14"): ("related", "DREF first, then a larger appeal: an escalation, kept as two decisions"),
+}
+pairs = candidates(df.to_dict("records"))
+missing = [p for p in pairs if p not in DUP_VERDICTS]
+assert not missing, f"candidate pairs need a verdict: {missing}"
+pd.DataFrame([dict(decision_a=a, decision_b=b, verdict=DUP_VERDICTS[(a, b)][0], reason=DUP_VERDICTS[(a, b)][1],
+                   rule=f"same case, organization, choice group; within {WINDOW_DAYS} days; places overlap or national")
+              for a, b in pairs]).to_csv("data/duplicate_review.csv", index=False)
+rel = {}
+for (a, b), (v, _) in DUP_VERDICTS.items():
+    if v in ("related", "part of"):
+        rel.setdefault(a, []).append(b); rel.setdefault(b, []).append(a)
+df["related_to"] = df.entry_id.map(lambda e: "; ".join(rel.get(e, [])))
+
+# event identifiers
+pd.DataFrame([
+ dict(shock_id="HTI-24LS", name="Haiti armed-group offensive, March to June 2024", start="2024-02-29", glide="",
+      glide_note="No GLIDE number: the IFRC DREF for this crisis lists none", emdat_disno="",
+      emdat_note="EM-DAT covers natural and technological hazards; armed conflict is outside its scope",
+      reliefweb_disaster=""),
+ dict(shock_id="PHL-FW25", name="Super Typhoon Fung-wong (Uwan), Philippines, November 2025", start="2025-11-09", glide="TC-2025-000204-PHL",
+      glide_note="From ReliefWeb's disaster page", emdat_disno="", emdat_note="To add from an EM-DAT export (account needed)",
+      reliefweb_disaster="https://reliefweb.int/disaster/tc-2025-000204-phl"),
+]).to_csv("data/shocks.csv", index=False)
+print("mentions:", len(mdf), "| decisions with >1 mention:", (df.n_mentions > 1).sum(), "| candidate pairs:", len(pairs))
 df.to_csv("data/catalog_pilot.csv", index=False)
 print(df.shape); print(df.groupby(["case", "phase"]).size())

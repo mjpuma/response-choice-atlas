@@ -110,7 +110,7 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Every decision in this case</h2>
-<p class="note">Each passage was checked against its source on 3 December 2026. Six were corrected to the source’s exact wording, and one was re-sourced to the organization’s own statement. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
+<p class="note">Each passage was checked against its source on 3 December 2026. Six were corrected to the source’s exact wording, and one was re-sourced to the organization’s own statement. Where several documents report the same decision, the table shows the organization’s own account first and lists the others; where they disagree, both versions are kept. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
 <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>When</th><th>Organization</th><th>Decision</th><th>Nutrition link</th><th>Where</th><th>Stated driver</th><th>What was known</th><th>Source</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -121,7 +121,7 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 </div>
 <div><h2>Read with care</h2>
 <ul class="find">
-<li>This is an exploratory pilot. Nothing here is operational, and nothing is an assessment of any organization’s performance.</li>
+<li>One decision can be reported by several documents. Each is kept as a separate report of the same decision, the organization’s own account is shown first, and disagreements are recorded rather than averaged. A fixed rule flags possible duplicates for a check by hand (<a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/duplicate_review.csv">17 pairs reviewed, none merged</a>).</li><li>Event identifiers: Fung-wong is GLIDE <a href="https://reliefweb.int/disaster/tc-2025-000204-phl">TC-2025-000204-PHL</a>. The Haiti crisis has no GLIDE number, and EM-DAT does not cover armed conflict, so it has no shared event ID.</li><li>This is an exploratory pilot. Nothing here is operational, and nothing is an assessment of any organization’s performance.</li>
 <li>Documents record what was done, not what people knew when they decided. Interviews with decision-makers fill that gap.</li>
 <li>Small and local organizations publish little, and access negotiations in conflict are deliberately unpublished, so both are undercounted.</li>
 <li>A map of documented action is not a map of need.</li>
@@ -266,8 +266,13 @@ function infoCell(d){if(!D.links||d.case!=='Philippines')return '<span class="no
  const by=id=>D.info.find(i=>i.id===id),n=rr=>ls.filter(l=>l.r===rr).length;
  const head=RORDER.filter(rr=>n(rr)).map(rr=>`${n(rr)} ${rr}`).join(' · ');
  return `<details><summary>${esc(head)}</summary><ul class="il">${RORDER.flatMap(rr=>ls.filter(l=>l.r===rr).map(l=>{const i=by(l.i);return `<li><span class="rel ${rr.split(/[ ,]/)[0]}">${esc(rr)}</span> ${esc(i.issued.slice(0,10))} · <a href="${esc(i.url)}">${esc(i.issuer)}</a>: ${esc(i.reading)}</li>`})).join('')}</ul></details>`}
+function srcCell(d){const ms=(D.mentions||[]).filter(m=>m.decision_id===d.entry_id);const main=`<a href="${esc(d.source_url)}">${esc(d.source_title)}</a>`;
+ const rel=d.related_to?`<br><span class="note">Related: ${esc(d.related_to.split('; ').map(x=>{const o=D.rows.find(r=>r.entry_id===x);return o?o.org_name+', '+o.response_option:x}).join('; '))}</span>`:'';
+ const con=d.conflict_note?`<br><span class="flag">Reports differ:</span> <span class="note">${esc(d.conflict_note)}</span>`:'';
+ if(ms.length<2)return main+con+rel;
+ return main+`<details><summary>${ms.length} reports from ${new Set(ms.map(m=>m.publisher)).size} source${new Set(ms.map(m=>m.publisher)).size>1?'s':''}</summary><ul class="il">${ms.map(m=>`<li><span class="rel ${m.preferred?'cited':''}">${m.preferred?'shown':esc(m.reporter_type)}</span> ${esc(m.publisher)}${m.match==='possible'?' (possibly the same)':''}: <a href="${esc(m.source_url)}">${esc(m.source_title)}</a>. “${esc(m.passage)}”${m.reports?` <span class="note">(${esc(m.reports)})</span>`:''}</li>`).join('')}</ul></details>`+con+rel}
 function table(k){const r=rowsFor(k).slice().sort((a,b)=>parse(a.decision_date)[0]-parse(b.decision_date)[0]);
- document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr id="r-${esc(d.entry_id)}"><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td class="ic">${infoCell(d)}</td><td><a href="${esc(d.source_url)}">${esc(d.source_title)}</a></td></tr>`).join('')}
+ document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr id="r-${esc(d.entry_id)}"><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td class="ic">${infoCell(d)}</td><td>${srcCell(d)}</td></tr>`).join('')}
 function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':(h==='#haiti'||!cur)?'haiti':cur;if(k!==cur){cur=k;zoomT=d3.zoomIdentity;picked=null;
  document.getElementById('pick').innerHTML='<p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p>'}
  for(const c of ['haiti','philippines'])document.getElementById('t-'+c).setAttribute('aria-current',c===k);

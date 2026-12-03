@@ -114,14 +114,19 @@ cols = ["entry_id", "case", "org_name", "org_type", "decision_type", "response_o
         "nutrition_link", "scale", "decision_date", "date_precision", "phase", "trigger_type", "trigger_detail",
         "info_cited", "constraints", "conflict_event", "alternatives_named", "geo", "geo_precision",
         "source_title", "source_url", "source_type", "passage", "rationale_timing", "reconstruction_flag",
-        "flag_note", "confidence", "choice_group", "driver_group", "passage_status"]
+        "flag_note", "confidence", "choice_group", "driver_group", "passage_status",
+        "n_mentions", "reported_by", "conflict_note", "related_to"]
 roads = json.load(open("data/roads.geojson"))["features"]
 hti["borders"] = inner_borders(hti1)
 phl["borders"] = inner_borders(phl1)
 phl["cerf_line"] = outline(phl1[phl1.shapeName.isin(CERF)], 0.01, 0.03)
 hti["roads"] = [f for f in roads if f["properties"]["country"] == "HTI"]
 phl["roads"] = [f for f in roads if f["properties"]["country"] == "PHL"]
-data = {"HTI": rnd(hti), "PHL": rnd(phl), "rows": df[cols].to_dict("records")}
+data = {"HTI": rnd(hti), "PHL": rnd(phl), "rows": df[cols].fillna("").to_dict("records")}
+mentions = pd.read_csv("data/mentions.csv").fillna("")
+data["mentions"] = mentions[["mention_id", "decision_id", "preferred", "match", "publisher", "reporter_type",
+                             "source_title", "source_url", "source_date", "passage", "reports"]].to_dict("records")
+data["shocks"] = pd.read_csv("data/shocks.csv").fillna("").to_dict("records")
 s = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 open("site/mapdata.json", "w").write(s)
 print(len(s) // 1024, "KB")
