@@ -128,6 +128,16 @@ nga = {
     ],
 }
 
+AA_MUNI = {"GTM": {"Jocotán", "Camotán", "San Luis Jilotepeque", "San Pedro Pinula"},
+           "HND": {"Texiguat", "Vado Ancho", "Curaren", "Alubaren", "Reitoca"}}
+gtm1, hnd1 = load("GTM", "ADM1", 0.006), load("HND", "ADM1", 0.006)
+gtm2, hnd2 = load("GTM", "ADM2", 0.005), load("HND", "ADM2", 0.005)
+cdc = {
+    "adm1": feats(gtm1, "GTM", "ADM1") + feats(hnd1, "HND", "ADM1"),
+    "adm2": feats(gtm2, "GTM", "ADM2", lambda n: {"aa": n in AA_MUNI["GTM"]}) + feats(hnd2, "HND", "ADM2", lambda n: {"aa": n in AA_MUNI["HND"]}),
+    "points": [],
+}
+
 cols = ["entry_id", "case", "org_name", "org_type", "decision_type", "response_option", "modality",
         "nutrition_link", "scale", "decision_date", "date_precision", "phase", "trigger_type", "trigger_detail",
         "info_cited", "constraints", "conflict_event", "alternatives_named", "geo", "geo_precision",
@@ -152,7 +162,17 @@ nga["ctx"] = _ctx
 nga["borders"] = inner_borders(nga1)
 nga["bay_line"] = outline(nga1[nga1.shapeName.isin(BAY)], 0.01, 0.03)
 nga["roads"] = [f for f in roads if f["properties"]["country"] == "NGA"]
-data = {"HTI": rnd(hti), "PHL": rnd(phl), "NGA": rnd(nga), "rows": df[cols].fillna("").to_dict("records")}
+_ctx = []
+for c, name in (("SLV", "El Salvador"), ("NIC", "Nicaragua"), ("MEX", "Mexico"), ("BLZ", "Belize")):
+    g = gpd.read_file(f"boundaries/{c}-ADM0.geojson")[["geometry"]]
+    g["geometry"] = g.geometry.simplify(0.01, preserve_topology=True).apply(d3wind)
+    for geom in g.geometry.dropna():
+        _ctx.append({"type": "Feature", "properties": {"n": name},
+                     "geometry": json.loads(gpd.GeoSeries([geom]).to_json())["features"][0]["geometry"]})
+cdc["ctx"] = _ctx
+cdc["borders"] = inner_borders(pd.concat([gtm1, hnd1], ignore_index=True))
+cdc["roads"] = [f for f in roads if f["properties"]["country"] == "CDC"]
+data = {"HTI": rnd(hti), "PHL": rnd(phl), "NGA": rnd(nga), "CDC": rnd(cdc), "rows": df[cols].fillna("").to_dict("records")}
 mentions = pd.read_csv("data/mentions.csv").fillna("")
 data["mentions"] = mentions[["mention_id", "decision_id", "preferred", "match", "publisher", "reporter_type",
                              "source_title", "source_url", "source_date", "passage", "reports"]].to_dict("records")

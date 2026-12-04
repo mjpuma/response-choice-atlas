@@ -17,6 +17,7 @@ import os
 import urllib.request
 
 import geopandas as gpd
+import pandas as pd
 import shapely
 from shapely.geometry import LineString, mapping
 from shapely.ops import linemerge
@@ -89,12 +90,19 @@ NE_STATES = ["Borno", "Yobe", "Adamawa", "Gombe", "Bauchi", "Taraba"]
 def nga_ne():
     """Northeast Nigeria: Natural Earth 10m roads (main roads only). OpenStreetMap
     exports could not be downloaded here; replace with the HOT export when available."""
+    a1 = gpd.read_file("boundaries/NGA-ADM1.geojson")
+    return ne_roads(a1[a1.shapeName.isin(NE_STATES)].union_all().buffer(0.05), "NGA")
+
+def cdc_ne():
+    """Guatemala and Honduras (Dry Corridor case): Natural Earth 10m main roads, as for Nigeria."""
+    area = pd.concat([gpd.read_file(f"boundaries/{c}-ADM1.geojson") for c in ("GTM", "HND")]).union_all().buffer(0.02)
+    return ne_roads(area, "CDC")
+
+def ne_roads(area, country):
     if not os.path.exists(NE_PATH):
         os.makedirs("boundaries", exist_ok=True)
         urllib.request.urlretrieve(NE_URL, NE_PATH)
     r = gpd.read_file(NE_PATH)
-    a1 = gpd.read_file("boundaries/NGA-ADM1.geojson")
-    area = a1[a1.shapeName.isin(NE_STATES)].union_all().buffer(0.05)
     s = r[r.intersects(area)].copy()
     s["geometry"] = s.geometry.intersection(area)
     out = []
@@ -106,13 +114,14 @@ def nga_ne():
         for part in getattr(merged, "geoms", [merged]):
             if part.geom_type != "LineString" or part.length < 0.02:
                 continue
-            out.append({"type": "Feature", "properties": {"country": "NGA", "ref": None, "class": cls, "schematic": False},
+            out.append({"type": "Feature", "properties": {"country": country, "ref": None, "class": cls, "schematic": False},
                         "geometry": mapping(part)})
     return out
 
 def main():
     feats = []
     feats += nga_ne()
+    feats += cdc_ne()
     # Schematic Haiti routes are switched off: not accurate enough. Set to True only for a rough sketch.
     for ref, pts in (HAITI.items() if INCLUDE_SCHEMATIC_HAITI else []):
         feats.append({"type": "Feature", "properties": {"country": "HTI", "ref": ref, "schematic": True,

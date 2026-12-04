@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Download simplified admin boundaries (geoBoundaries gbOpen) for Haiti, the Philippines and Nigeria,
-# plus outlines of Nigeria's neighbours (drawn as plain land).
+# Download simplified admin boundaries (geoBoundaries gbOpen) for Haiti, the Philippines, Nigeria,
+# Guatemala and Honduras, plus outlines of their neighbours (drawn as plain land).
 set -euo pipefail
 mkdir -p boundaries
 for c in HTI PHL; do
@@ -15,6 +15,14 @@ for l in ADM1 ADM2; do
     "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/NGA/$l/geoBoundaries-NGA-${l}_simplified.geojson"
 done
 for c in NER TCD CMR BEN; do
+  curl -sSL -o "boundaries/$c-ADM0.geojson" \
+    "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/$c/ADM0/geoBoundaries-$c-ADM0_simplified.geojson"
+done
+for c in GTM HND; do for l in ADM1 ADM2; do
+  curl -sSL -o "boundaries/$c-$l.geojson" \
+    "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/$c/$l/geoBoundaries-$c-${l}_simplified.geojson"
+done; done
+for c in SLV NIC MEX BLZ; do
   curl -sSL -o "boundaries/$c-ADM0.geojson" \
     "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/$c/ADM0/geoBoundaries-$c-ADM0_simplified.geojson"
 done

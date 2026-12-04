@@ -185,7 +185,57 @@ ITEMS_NGA = [
   "OCHA Nigeria Situation Report (7 Oct 2024)","https://reliefweb.int/report/nigeria/nigeria-situation-report-7-oct-2024",
   "Cholera outbreak declared in Borno on 4 October",Q),
 ]
-ALL_ITEMS = ITEMS + ITEMS_HTI + ITEMS_NGA
+ITEMS_CDC = [
+ ("CDC-I01","2025-07-24","OCHA Centre for Humanitarian Data (INSIVUMEH forecast)","Dry Corridor framework: Postrera trigger reached in Guatemala","forecast trigger","hazard","Chiquimula",
+  "INSIVUMEH's forecast of a severe rainfall deficit for September to November 2025 crossed the pre-agreed threshold: the first activation",
+  "Anticipation Hub: OCHA and its partners act to anticipate drought in Guatemala (1 Aug 2025)","https://www.anticipation-hub.org/news/ocha-and-its-partners-act-to-anticipate-drought-in-guatemala",
+  "",S),
+ ("CDC-I02","2026-02-27","MSPAS (Directorate of Epidemiology)","Weekly epidemiological report on acute malnutrition, early 2026","nutrition needs","nutrition-needs","Guatemala",
+  "Cumulative cases of acute malnutrition in children under five up 21% on the same weeks of 2025",
+  "SIINSAN: MSPAS epidemiological report on acute malnutrition (uploaded 27 Feb 2026)","https://apps.siinsan.gob.gt/salasituacional/archivos_subidos/20267EPI_27_2_2026_11_38_29.pdf",
+  "Se reporta un incremento de casos del 21.03% en los casos acumulados de desnutrición aguda total",Q),
+ ("CDC-I03","2026-03-05","OCHA Centre for Humanitarian Data (ECMWF SEAS5)","Dry Corridor framework: Primera triggers reached in Guatemala, Honduras and El Salvador","forecast trigger","hazard","Guatemala, Honduras, El Salvador",
+  "Seasonal forecasts for May to August crossed the pre-agreed drought thresholds in all three countries",
+  "WFP: Anticipatory Action Activation, Guatemala, El Salvador, Honduras and Nicaragua (March 2026)","https://docs.wfp.org/api/documents/WFP-0000172660/download",
+  "On 5 March, the region’s drought triggers were officially activated",Q),
+ ("CDC-I04","2026-03","NOAA (cited by WFP)","ENSO outlook, March 2026","ENSO outlook","hazard","global",
+  "62% chance that El Niño emerges between June and August 2026",
+  "WFP: Anticipatory Action Activation, Guatemala, El Salvador, Honduras and Nicaragua (March 2026)","https://docs.wfp.org/api/documents/WFP-0000172660/download",
+  "El Niño is likely to emerge between June–August 2026 (62% probability)",Q),
+ ("CDC-I05","2026-05","IPC (cited by WFP)","IPC acute food insecurity projection, Guatemala, February to April 2026","food security analysis","food-security","Guatemala",
+  "Up to 3 million people (about 16%) in IPC Phase 3 or above, nearly 250,000 in Phase 4",
+  "WFP Guatemala Country Brief, April 2026","https://docs.wfp.org/api/documents/WFP-0000173708/download/",
+  "",S),
+ ("CDC-I06","2026-06-10","IPC Honduras","IPC acute food insecurity analysis, November 2025 to October 2026","food security analysis","food-security","Honduras",
+  "1.8 million people (18%) projected in IPC Phase 3 or above through October 2026; El Paraíso and Francisco Morazán among five departments expected to deteriorate",
+  "UNICEF Latin America and Caribbean: Humanitarian Situation Report No. 1, El Niño (11 Jun to 18 Sep 2026)","https://www.unicef.org/media/184596/file/UNICEF-Latin-America-and-Caribbean-Region-Humanitarian-Situation-Report-No.1-(El-Ni%C3%B1o-Multi-Country-Preparedness-and-Response),18-September-2026.pdf",
+  "",S),
+ ("CDC-I07","2026-06-11","NOAA","El Niño conditions declared","ENSO declaration","hazard","global",
+  "El Niño conditions declared, expected to reach very strong intensity between November 2026 and January 2027",
+  "UNICEF Latin America and Caribbean: Humanitarian Situation Report No. 1, El Niño (11 Jun to 18 Sep 2026)","https://www.unicef.org/media/184596/file/UNICEF-Latin-America-and-Caribbean-Region-Humanitarian-Situation-Report-No.1-(El-Ni%C3%B1o-Multi-Country-Preparedness-and-Response),18-September-2026.pdf",
+  "On 11 June 2026, the National Oceanic and Atmospheric Administration (NOAA) declared El Niño conditions",Q),
+ ("CDC-I08","2026-06-23","SESAN","Statement on acute malnutrition cases, 2026","nutrition needs","nutrition-needs","Guatemala",
+  "Cumulative acute malnutrition cases in 2026 below the same period of earlier years",
+  "AGN: Sesan identifica menos casos acumulados de desnutrición aguda que en años anteriores (23 Jun 2026)","https://agn.gt/?p=551380",
+  "durante 2026 se ha registrado una disminución en los casos acumulados de desnutrición aguda",Q),
+ ("CDC-I09","2026-08-19","COPECO","Drought alert bulletin: red alert for 75 municipalities","impact report","impact","Honduras",
+  "Red alert in 75 municipalities, yellow in 71, green in 88, in force from 18 August for 120 days",
+  "El Heraldo: Declaran alerta roja para 75 municipios en Honduras por sequía (19 Aug 2026)","https://www.elheraldo.hn/honduras/declaran-alerta-roja-75-municipios-honduras-sequia-fenonemo-el-nino-AA31759485",
+  "declaró en las últimas horas estado de alerta roja para 75 municipios",Q),
+ ("CDC-I10","2026-08-26","COPECO","Drought alert raised to 103 municipalities","impact report","impact","Honduras",
+  "Red alert extended to 103 of 298 municipalities, mainly in the Dry Corridor",
+  "La Tribuna: Copeco eleva a 103 los municipios en alerta roja por sequía (26 Aug 2026)","https://www.latribuna.hn/2026/08/26/copeco-eleva-a-103-los-municipios-en-alerta-roja-por-sequia/",
+  "103 de los 298 municipios de Honduras permanecen en el nivel máximo de alerta por sequía",Q),
+ ("CDC-I11","2026-09","Guatemala Humanitarian Country Team (reported by UNICEF)","Joint preliminary analysis of drought impacts","nutrition needs","nutrition-needs","Guatemala, 70 municipalities",
+  "209,965 children under five at risk of acute malnutrition in 70 climate-vulnerable municipalities, well above early-2026 projections",
+  "UNICEF Latin America and Caribbean: Humanitarian Situation Report No. 1, El Niño (11 Jun to 18 Sep 2026)","https://www.unicef.org/media/184596/file/UNICEF-Latin-America-and-Caribbean-Region-Humanitarian-Situation-Report-No.1-(El-Ni%C3%B1o-Multi-Country-Preparedness-and-Response),18-September-2026.pdf",
+  "An estimated 209,965 children under five across 70 climate-vulnerable municipalities",Q),
+ ("CDC-I12","2026-09-28","UNICEF","Honduras: acute malnutrition caseloads in drought-affected municipalities","nutrition needs","nutrition-needs","Honduras, three municipalities",
+  "Three municipalities report more acute malnutrition than in previous years (around 5% global acute malnutrition)",
+  "UNICEF Latin America and Caribbean: Humanitarian Situation Report No. 1, El Niño (11 Jun to 18 Sep 2026)","https://www.unicef.org/media/184596/file/UNICEF-Latin-America-and-Caribbean-Region-Humanitarian-Situation-Report-No.1-(El-Ni%C3%B1o-Multi-Country-Preparedness-and-Response),18-September-2026.pdf",
+  "three municipalities declared an increased caseload of acute malnutrition compared to previous years",Q),
+]
+ALL_ITEMS = ITEMS + ITEMS_HTI + ITEMS_NGA + ITEMS_CDC
 
 # What each decision's document cites (manual, from info_cited and trigger_detail in the catalog)
 CITED = {
@@ -206,6 +256,14 @@ CITED = {
  "HTI-24LS-26": {"HTI-I03": "cited"},
  "HTI-24LS-36": {"HTI-I03": "cited"},
  "NGA-MF24-02": {"NGA-I01": "cited generically"},
+ "CDC-DR26-01": {"CDC-I01": "cited"},
+ "CDC-DR26-02": {"CDC-I01": "cited"},
+ "CDC-DR26-04": {"CDC-I03": "cited"},
+ "CDC-DR26-05": {"CDC-I03": "cited"},
+ "CDC-DR26-06": {"CDC-I03": "cited"},
+ "CDC-DR26-07": {"CDC-I03": "cited", "CDC-I04": "cited"},
+ "CDC-DR26-16": {"CDC-I06": "cited generically"},
+ "CDC-DR26-21": {"CDC-I05": "cited generically"},
 }
 NUTRITION_TOPICS = {"nutrition-baseline", "nutrition-supply", "nutrition-needs"}
 
@@ -242,7 +300,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["info_id","case","issued","issuer","product","info_type","topic","area","reading","source_title","source_url","passage","passage_status"])
         for it in ALL_ITEMS:
-            w.writerow([it[0], {"HTI": "Haiti", "PHL": "Philippines", "NGA": "Nigeria"}[it[0][:3]]] + list(it[1:]))
+            w.writerow([it[0], {"HTI": "Haiti", "PHL": "Philippines", "NGA": "Nigeria", "CDC": "Dry Corridor"}[it[0][:3]]] + list(it[1:]))
     links = []
     for d in decs:
         e = d["entry_id"]; ds = d["decision_date"]

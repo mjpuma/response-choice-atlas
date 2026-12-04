@@ -469,3 +469,105 @@ NGA-MF24-27,NGA-I01,"available, not cited"
 NGA-MF24-27,NGA-I06,timing unclear
 NGA-MF24-27,NGA-I07,timing unclear
 NGA-MF24-27,NGA-I09,timing unclear
+CDC-DR26-01,CDC-I01,cited
+CDC-DR26-02,CDC-I01,cited
+CDC-DR26-03,CDC-I01,"available, not cited"
+CDC-DR26-03,CDC-I02,arrived after
+CDC-DR26-03,CDC-I08,arrived after
+CDC-DR26-03,CDC-I11,arrived after
+CDC-DR26-03,CDC-I12,arrived after
+CDC-DR26-04,CDC-I01,"available, not cited"
+CDC-DR26-04,CDC-I03,cited
+CDC-DR26-04,CDC-I04,timing unclear
+CDC-DR26-05,CDC-I01,"available, not cited"
+CDC-DR26-05,CDC-I02,"available, not cited"
+CDC-DR26-05,CDC-I03,cited
+CDC-DR26-05,CDC-I04,timing unclear
+CDC-DR26-05,CDC-I08,arrived after
+CDC-DR26-05,CDC-I11,arrived after
+CDC-DR26-05,CDC-I12,arrived after
+CDC-DR26-06,CDC-I01,"available, not cited"
+CDC-DR26-06,CDC-I03,cited
+CDC-DR26-06,CDC-I04,timing unclear
+CDC-DR26-07,CDC-I01,"available, not cited"
+CDC-DR26-07,CDC-I03,cited
+CDC-DR26-07,CDC-I04,cited
+CDC-DR26-08,CDC-I01,"available, not cited"
+CDC-DR26-08,CDC-I03,"available, not cited"
+CDC-DR26-08,CDC-I04,"available, not cited"
+CDC-DR26-09,CDC-I01,"available, not cited"
+CDC-DR26-10,CDC-I01,"available, not cited"
+CDC-DR26-10,CDC-I03,"available, not cited"
+CDC-DR26-10,CDC-I04,"available, not cited"
+CDC-DR26-11,CDC-I01,"available, not cited"
+CDC-DR26-11,CDC-I03,"available, not cited"
+CDC-DR26-11,CDC-I04,"available, not cited"
+CDC-DR26-11,CDC-I05,timing unclear
+CDC-DR26-12,CDC-I01,"available, not cited"
+CDC-DR26-12,CDC-I03,"available, not cited"
+CDC-DR26-12,CDC-I04,"available, not cited"
+CDC-DR26-12,CDC-I05,"available, not cited"
+CDC-DR26-12,CDC-I06,"available, not cited"
+CDC-DR26-12,CDC-I07,"available, not cited"
+CDC-DR26-13,CDC-I01,"available, not cited"
+CDC-DR26-13,CDC-I03,"available, not cited"
+CDC-DR26-13,CDC-I04,"available, not cited"
+CDC-DR26-13,CDC-I05,"available, not cited"
+CDC-DR26-14,CDC-I01,"available, not cited"
+CDC-DR26-14,CDC-I03,timing unclear
+CDC-DR26-14,CDC-I04,timing unclear
+CDC-DR26-15,CDC-I01,"available, not cited"
+CDC-DR26-15,CDC-I02,"available, not cited"
+CDC-DR26-15,CDC-I03,timing unclear
+CDC-DR26-15,CDC-I04,timing unclear
+CDC-DR26-15,CDC-I08,arrived after
+CDC-DR26-15,CDC-I11,arrived after
+CDC-DR26-15,CDC-I12,arrived after
+CDC-DR26-16,CDC-I01,"available, not cited"
+CDC-DR26-16,CDC-I03,"available, not cited"
+CDC-DR26-16,CDC-I04,"available, not cited"
+CDC-DR26-16,CDC-I05,"available, not cited"
+CDC-DR26-16,CDC-I06,cited generically
+CDC-DR26-16,CDC-I07,"available, not cited"
+CDC-DR26-17,CDC-I05,"available, not cited"
+CDC-DR26-17,CDC-I06,"available, not cited"
+CDC-DR26-18,CDC-I05,"available, not cited"
+CDC-DR26-18,CDC-I06,"available, not cited"
+CDC-DR26-18,CDC-I09,"available, not cited"
+CDC-DR26-18,CDC-I10,"same day, order unknown"
+CDC-DR26-19,CDC-I02,"available, not cited"
+CDC-DR26-19,CDC-I05,"available, not cited"
+CDC-DR26-19,CDC-I06,"available, not cited"
+CDC-DR26-19,CDC-I08,"available, not cited"
+CDC-DR26-19,CDC-I09,"available, not cited"
+CDC-DR26-19,CDC-I10,"same day, order unknown"
+CDC-DR26-19,CDC-I11,arrived after
+CDC-DR26-19,CDC-I12,arrived after
+CDC-DR26-20,CDC-I05,"available, not cited"
+CDC-DR26-20,CDC-I06,"available, not cited"
+CDC-DR26-20,CDC-I09,timing unclear
+CDC-DR26-20,CDC-I10,timing unclear
+CDC-DR26-21,CDC-I02,"available, not cited"
+CDC-DR26-21,CDC-I05,cited generically
+CDC-DR26-21,CDC-I06,"available, not cited"
+CDC-DR26-21,CDC-I08,"available, not cited"
+CDC-DR26-21,CDC-I09,"available, not cited"
+CDC-DR26-21,CDC-I10,"available, not cited"
+CDC-DR26-21,CDC-I11,timing unclear
+CDC-DR26-21,CDC-I12,arrived after
+CDC-DR26-22,CDC-I02,"available, not cited"
+CDC-DR26-22,CDC-I05,"available, not cited"
+CDC-DR26-22,CDC-I06,"available, not cited"
+CDC-DR26-22,CDC-I08,"available, not cited"
+CDC-DR26-22,CDC-I09,"available, not cited"
+CDC-DR26-22,CDC-I10,"available, not cited"
+CDC-DR26-22,CDC-I11,"available, not cited"
+CDC-DR26-22,CDC-I12,"available, not cited"
+CDC-DR26-23,CDC-I02,"available, not cited"
+CDC-DR26-23,CDC-I05,"available, not cited"
+CDC-DR26-23,CDC-I06,"available, not cited"
+CDC-DR26-23,CDC-I08,"available, not cited"
+CDC-DR26-23,CDC-I09,"available, not cited"
+CDC-DR26-23,CDC-I10,"available, not cited"
+CDC-DR26-23,CDC-I11,timing unclear
+CDC-DR26-23,CDC-I12,"same day, order unknown"
