@@ -190,7 +190,7 @@ addEventListener('scroll',()=>{if(Date.now()-gJust>400)gtip.style.display='none'
 document.getElementById('gloss').innerHTML=Object.entries(GLOSS).sort((a,b)=>a[0].localeCompare(b[0],'en',{sensitivity:'base'})).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 let D=null,cur=null,zoomT=d3.zoomIdentity,picked=null;
 const show={act:true,need:true,pts:true,cities:true,roads:true,ports:true};
-const PWURL=id=>`https://portwatch.imf.org/pages/ports/${id}`;
+const PWURL=id=>`https://portwatch.imf.org/pages/${id}`;
 // [name, lon, lat, tier]: tier 1 always shown, tier 2 once zoomed in. Locations approximate.
 const CITIES={haiti:[['Port-au-Prince',-72.338,18.540,1],['Cap-Haïtien',-72.198,19.759,1],['Gonaïves',-72.689,19.447,1],['Les Cayes',-73.750,18.193,1],
  ['Jérémie',-74.114,18.650,2],['Jacmel',-72.535,18.234,2],['Hinche',-72.004,19.143,2],['Port-de-Paix',-72.830,19.940,2],['Saint-Marc',-72.700,19.117,2],['Miragoâne',-73.090,18.446,2]],
