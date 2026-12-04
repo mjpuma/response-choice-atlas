@@ -236,22 +236,22 @@ ITEMS_CDC = [
   "three municipalities declared an increased caseload of acute malnutrition compared to previous years",Q),
 ]
 ITEMS_YEM = [
- ("YEM-I01","2017-09","Yemen Nutrition Cluster (cited by Save the Children)","Nutrition Cluster monthly update, September 2017","nutrition needs","nutrition-baseline","Yemen",
-  "About half of children with severe acute malnutrition being reached by treatment programmes",
+ ("YEM-I01","2017-11-15","Save the Children (no source named)","Estimate of children needing treatment for severe acute malnutrition in 2017","nutrition needs","nutrition-needs","Yemen",
+  "Almost 400,000 children need treatment for severe acute malnutrition this year; half will likely go without it",
   "Save the Children US: Yemen, hunger and disease could kill at least 50,000 children this year (15 Nov 2017)","https://savethechildren.org/us/charity-stories/yemen-aid-block",
-  "",S),
+  "Save the Children is warning half of these children will likely go without treatment.",Q),
  ("YEM-I02","2017-10","FEWS NET","Yemen Food Security Outlook, October 2017 to May 2018","food security outlook","food-security","Yemen",
   "In a worst case where access to Al Hudaydah and Salif is significantly limited for a long period, Famine (IPC Phase 5) is likely",
   "FEWS NET: Yemen Food Security Outlook, October 2017","https://fews.net/middle-east-and-asia/yemen/food-security-outlook/october-2017",
   "particularly to Al Hudaydah and Salif, is significantly limited over a prolonged period",Q),
  ("YEM-I03","2017-11-07","OCHA","Geneva press briefing on the closure","impact report","impact","Yemen",
   "Humanitarian flights on hold; ships told to leave Al Hudaydah and Saleef; fuel prices up to 60% higher overnight, cooking gas up to 100%",
-  "UN News: 'Catastrophic' humanitarian blockade in Yemen putting millions at risk, UN warns (7 Nov 2017)","https://webarchive.archive.unhcr.org/20230527022942oe_/https://www.refworld.org/docid/5a0b0a534.html",
+  "UN News: 'Catastrophic' humanitarian blockade in Yemen putting millions at risk, UN warns (7 Nov 2017)","https://news.un.org/en/story/2017/11/570122",
   "fuel prices jumping up to 60 per cent overnight",Q),
  ("YEM-I04","2017-11-11","OCHA (reported by ACAPS)","Situation figures, 11 November","impact report","food-security","Yemen",
   "WFP holds about 200,000 tonnes of food stocks in the country; trucked water in Sanaa up 133% since the closure",
   "ACAPS: Yemen, sea, air and land embargo, short note (15 Nov 2017)","https://www.acaps.org/sites/acaps/files/slides/files/20171115_acaps_short_note_yemen_sea_air_and_land_embargo_0.pdf",
-  "the price of trucked water in Sana'a has increased by 133% since the blockade began",Q),
+  "the price of trucked water in Sana’a has increased by 133% since the blockade began",Q),
  ("YEM-I05","2017-11-15","WFP (VAM)","Yemen Market Watch, issue 18 (October and first half of November 2017)","market monitoring","food-security","Yemen",
   "Fuel prices doubled and food prices up 20 to 80% on the pre-crisis level in the first half of November",
   "WFP: Yemen market monitoring bulletin, issue 18","https://docs.wfp.org/api/documents/WFP-0000039566/download",
@@ -273,7 +273,7 @@ ITEMS_SSD = [
  ("SSD-I01","2023-11-06","WFP","Projection of child malnutrition in 2024","nutrition needs","nutrition-baseline","South Sudan",
   "More than 1.6 million children under five at risk of malnutrition in 2024, mainly because of flooding",
   "Africanews: South Sudan, 1.6 million children at risk of malnutrition in 2024, UN (6 Nov 2023)","https://www.africanews.com/2023/11/06/south-sudan-16-million-children-at-risk-of-malnutrition-in-2024-un/",
-  "",S),
+  "More than 1.6 million children under the age of five are expected to suffer from malnutrition in 2024",Q),
  ("SSD-I02","2024-06","REACH","Alert: forecasted floods threaten to accelerate public health crisis","flood outlook","hazard","South Sudan",
   "Another major flood likely in the second half of 2024; planning scenario of more than three million people affected",
   "REACH: South Sudan major flooding alert (June 2024)","https://repository.impact-initiatives.org/document/impact/15019c08/REACH-South-Sudan_Major-Flooding-Alert_June-2024-1.pdf",
@@ -293,11 +293,11 @@ ITEMS_SSD = [
  ("SSD-I06","2024-09-12","OCHA","Floods Snapshot, 12 September","impact report","impact","South Sudan",
   "735,000 people affected and 65,000 displaced in 38 counties and Abyei",
   "OCHA: South Sudan Floods Snapshot (as of 12 September 2024)","https://reliefweb.int/report/south-sudan/south-sudan-floods-snapshot-12-september-2024",
-  "",S),
+  "Approximately 65,000 people have been displaced by the floods.",Q),
  ("SSD-I07","2024-10-28","Ministry of Health (reported by UNICEF)","Cholera outbreak declared in Renk","outbreak declaration","impact","Upper Nile",
-  "Cholera declared in Renk County, the main entry point from Sudan",
+  "Cholera outbreak declared in Renk County, Upper Nile State",
   "UNICEF South Sudan Humanitarian Situation Report No. 10 (1 to 31 Oct 2024)","https://reliefweb.int/report/south-sudan/unicef-south-sudan-humanitarian-situation-report-no-10-1-31-october-2024",
-  "",S),
+  "On 28 October, the Ministry of Health officially declared a cholera outbreak in Renk county, Upper Nile State.",Q),
  ("SSD-I08","2024-10-31","OCHA","Humanitarian Snapshot, October 2024","impact report","impact","South Sudan",
   "About 1.4 million people affected by floods",
   "OCHA: South Sudan Humanitarian Snapshot (October 2024)","https://reliefweb.int/report/south-sudan/south-sudan-humanitarian-snapshot-october-2024",
@@ -329,6 +329,7 @@ CITED = {
  "HTI-24LS-36": {"HTI-I03": "cited"},
  "NGA-MF24-02": {"NGA-I01": "cited generically"},
  "SSD-FL24-03": {"SSD-I04": "cited"},
+ "SSD-FL24-05": {"SSD-I03": "cited generically"},
  "YEM-BL17-08": {"YEM-I07": "cited"},
  "YEM-BL17-05": {"YEM-I01": "cited"},
  "CDC-DR26-01": {"CDC-I01": "cited"},
@@ -438,11 +439,12 @@ def main():
             j["acled_hti"] = [{"w": r["week_start"], "n": int(r["events"]), "f": int(r["fatalities"])} for r in csv.DictReader(f)]
     except FileNotFoundError:
         pass
-    try:
-        with open("data/acled_borno_weekly.csv") as f:
-            j["acled_nga"] = [{"w": r["week_start"], "n": int(r["events"]), "f": int(r["fatalities"])} for r in csv.DictReader(f)]
-    except FileNotFoundError:
-        pass
+    for key, fn in (("acled_nga", "acled_borno_weekly.csv"), ("acled_yem", "acled_yemen_weekly.csv"), ("acled_ssd", "acled_ssd_weekly.csv")):
+        try:
+            with open(f"data/{fn}") as f:
+                j[key] = [{"w": r["week_start"], "n": int(r["events"]), "f": int(r["fatalities"])} for r in csv.DictReader(f)]
+        except FileNotFoundError:
+            pass
     j["links"] = [{"e": e, "i": i, "r": r} for e, i, r in links]
     json.dump(j, open("site/mapdata.json", "w"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter

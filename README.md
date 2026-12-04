@@ -38,10 +38,10 @@ Public documents record what organizations decided. They do not record what peop
 - In the Dry Corridor, 16 of 23 decisions came before Honduras's emergency declaration, and nutrition was written into the pre-agreed plans: Honduras's framework sets US$400,000 for malnutrition screening, therapeutic food and complementary food, and says why (weak capacity to detect and manage malnutrition). It is the only case where a trigger led to nutrition. No decision document cites the malnutrition surveillance data.
 - In the Dry Corridor, two Honduran ACT Alliance members (OCDIH and CASM) funded cash for communities they say received no other help: the first decision in the catalog taken from local organizations' own document.
 - In Yemen, no decision came before the closure, which followed a missile fired at Riyadh by two days. Six of 13 decisions are public statements. What broke was the pipeline: nutrition supplies stuck in Aden, a WFP wheat vessel held offshore for three weeks, the first UN flight to Sanaa after 19 days.
-- In South Sudan, six of 13 decisions came before OCHA's first flood update, most of them dry-season pre-positioning. Pre-positioning fell short (WFP's audit: 40% of stock undelivered by June), WFP doubled airdrops at an added US$30 million, and the US$10 million CERF flood allocation funded no nutrition project.
-- In the typhoon, conflict and flood cases, forecast and pre-agreed triggers led to cash, shelter and livelihood protection, never to nutrition. Nine of the 26 nutrition decisions across all cases state no reason.
+- In South Sudan, six of 13 decisions came before OCHA's first flood update, most of them dry-season pre-positioning. Pre-positioning fell short (WFP's audit: 40% of stock undelivered by June), WFP says it doubled airdrop deliveries in the lean season at an added US$30 million, and the US$10 million CERF flood allocation funded no nutrition project.
+- In the typhoon, conflict and flood cases, forecast and pre-agreed triggers led to cash, shelter, livelihood protection, plans and funding, never to nutrition. Nine of the 26 nutrition decisions across all cases state no reason.
 
-Haiti and Philippines passages were checked against their sources on 3 December 2026; six were corrected to the source’s exact wording and one was re-sourced to the organization’s own statement. Nigeria, Dry Corridor, Yemen and South Sudan passages were taken with a web reader on 4 December 2026 and are marked as not yet checked line by line.
+Haiti and Philippines passages were checked against their sources on 3 December 2026; six were corrected to the source’s exact wording and one was re-sourced to the organization’s own statement. Yemen and South Sudan passages were checked against their sources on 4 December 2026: one passage was corrected, one decision re-sourced, and one checked only against a search-engine excerpt because the PDF would not open (each row says which). Information items were checked the same day; four that had been summarized now carry exact quotes, one reading was corrected (the Renk cholera declaration) and one attribution was corrected (Save the Children's estimate of untreated children names no source). Nigeria and Dry Corridor passages were taken with a web reader on 4 December 2026 and are marked as not yet checked line by line.
 
 ## Decisions, mentions and event IDs
 
@@ -64,6 +64,8 @@ First results: 6 of the 12 pre-landfall decisions cite a forecast, warning or tr
 
 Haiti conflict context: `scripts/build_acled.py` writes weekly and monthly counts of ACLED political violence events (`data/acled_haiti_weekly.csv`, `data/acled_haiti_monthly.csv`) from an export kept in `data_raw/` (git-ignored; ACLED's terms do not allow sharing event data). The counts are from ACLED as downloaded on 3 December 2026, not as decision-makers saw it: 84% of the January to June 2024 events were added or last edited after 2024. FEWS NET, citing ACLED in March 2024, counted 76 violent events in January 2024; today's file holds 141 political violence events for that month.
 
+Borno, Yemen and South Sudan conflict context: weekly counts from ACLED exports downloaded on 4 December 2026 and processed on a local machine (`scripts/build_acled_nga.py`, `scripts/build_acled_yem_ssd.py`). Yemen covers the whole country, 16 October to 10 December 2017; South Sudan covers Jonglei, Unity, Northern Bahr el Ghazal and Warrap, 13 May to 15 December 2024. Every Yemen event in the window and 94% of the South Sudan events were added or last edited after the event year, so these are not the counts anyone could see at the time.
+
 Other sources checked for Haiti: the IFRC GO appeals list (confirms DREF MDRHT021, started 13 May 2024, CHF 686,691, 11,670 people); IATI activity locations (451 activities in Haiti active in March to June 2024, seven reported by NGOs, none by the NGOs in the Haiti catalog); and a CERF project list that ends in 2017 and so adds nothing for 2024.
 
 ## Layout
@@ -75,6 +77,7 @@ scripts/build_catalog.py   source of truth for the catalog rows; writes data/cat
 scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
 scripts/build_acled.py     weekly Haiti conflict counts from a local ACLED export
 scripts/build_acled_nga.py weekly and monthly Borno conflict counts; run locally on the ACLED export, which stays off the repo
+scripts/build_acled_yem_ssd.py weekly conflict counts for Yemen and South Sudan's four flood-hit states; run locally, as above
 scripts/build_info.py      information items and decision links (all three cases); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/osm_main_roads.py  reduces the HOT road exports for Nigeria, Guatemala and Honduras to main roads; run locally on the downloads
@@ -143,10 +146,10 @@ Both repositories are exploratory research outputs, not operational guidance. Th
 - Access negotiations in conflict settings are deliberately unpublished.
 - The Haiti need layer marks only areas named as IPC Phase 4 concentrations in March 2024 reporting. It is not the IPC map.
 - City locations are approximate.
-- Yemen and South Sudan roads are Natural Earth main roads. The South Sudan hatched layer marks the states OCHA named as hardest hit, not a flood extent. Yemen has no need layer.
+- The South Sudan hatched layer marks the states OCHA named as hardest hit, not a flood extent. Yemen has no need layer.
 - Dry Corridor: El Salvador (in the same framework) and Nicaragua are not coded or mapped. The hatched layer marks the municipalities named in the pre-agreed plans; it is not a map of the Dry Corridor or of need.
-- Nigeria, Guatemala and Honduras roads are OpenStreetMap main roads, reduced from the HOT exports on a local machine with `scripts/osm_main_roads.py`; the full exports (360 MB for Nigeria) are not stored in the repo. The Nigeria need layer marks Maiduguri and Jere (flooded) and outlines Borno, Adamawa and Yobe (the lean-season nutrition crisis area); it is not a map of need.
+- Nigeria, Guatemala, Honduras, Yemen and South Sudan roads are OpenStreetMap main roads, reduced from the HOT exports on a local machine with `scripts/osm_main_roads.py`; the full exports (360 MB for Nigeria) are not stored in the repo. OpenStreetMap coverage is uneven: South Sudan has few roads tagged as trunk, so primary roads are drawn bold there. The Nigeria need layer marks Maiduguri and Jere (flooded) and outlines Borno, Adamawa and Yobe (the lean-season nutrition crisis area); it is not a map of need.
 
 ## Data sources
 
-Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria, Guatemala and Honduras roads: © OpenStreetMap contributors (ODbL), via HOT’s Roads (OpenStreetMap Export) datasets on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads). Globe: Natural Earth 1:110m countries (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.
+Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria, Guatemala, Honduras, Yemen and South Sudan roads: © OpenStreetMap contributors (ODbL), via HOT’s Roads (OpenStreetMap Export) datasets on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads, hotosm_yem_roads, hotosm_ssd_roads). Globe: Natural Earth 1:110m countries (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.

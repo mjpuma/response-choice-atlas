@@ -12,7 +12,7 @@ https://data.humdata.org/dataset/ba335933-0f5f-4785-b6d3-1f9546af923f and unzip
 into boundaries/. National routes (RN*) and other primary roads are drawn as
 national; departmental routes (RD*) and secondary roads as departmental.
 """
-import json
+import glob, json
 import os
 import urllib.request
 
@@ -87,11 +87,14 @@ def phl_osm():
 
 NE_STATES = ["Borno", "Yobe", "Adamawa", "Gombe", "Bauchi", "Taraba"]
 
-OSM3 = "boundaries/osm_main_roads_nga_gtm_hnd.geojson"
+OSM_FILES = sorted(glob.glob("boundaries/osm_main_roads_*.geojson"))
+
+def has_osm(code):
+    return any(f"_{code.lower()}" in os.path.basename(f) for f in OSM_FILES)
 
 def osm3(area, codes, country):
     """Main roads from the HOT OpenStreetMap exports, reduced by scripts/osm_main_roads.py and clipped to the case area."""
-    g = gpd.read_file(OSM3)
+    g = pd.concat([gpd.read_file(f) for f in OSM_FILES])
     g = g[g.osm_country.isin(codes) & g.intersects(area)].copy()
     g["geometry"] = g.geometry.intersection(area)
     out = []
@@ -107,20 +110,22 @@ def nga_ne():
     """Northeast Nigeria: OpenStreetMap main roads (see osm3); Natural Earth 10m roads if that file is missing."""
     a1 = gpd.read_file("boundaries/NGA-ADM1.geojson")
     area = a1[a1.shapeName.isin(NE_STATES)].union_all().buffer(0.05)
-    return osm3(area, ["NGA"], "NGA") if os.path.exists(OSM3) else ne_roads(area, "NGA")
+    return osm3(area, ["NGA"], "NGA") if has_osm("NGA") else ne_roads(area, "NGA")
 
 def cdc_ne():
     """Guatemala and Honduras (Dry Corridor case): OpenStreetMap main roads, as for Nigeria."""
     area = pd.concat([gpd.read_file(f"boundaries/{c}-ADM1.geojson") for c in ("GTM", "HND")]).union_all().buffer(0.02)
-    return osm3(area, ["GTM", "HND"], "CDC") if os.path.exists(OSM3) else ne_roads(area, "CDC")
+    return osm3(area, ["GTM", "HND"], "CDC") if has_osm("GTM") else ne_roads(area, "CDC")
 
 def yem_ne():
-    """Yemen: Natural Earth 10m main roads (no OpenStreetMap extract processed yet)."""
-    return ne_roads(gpd.read_file("boundaries/YEM-ADM1.geojson").union_all().buffer(0.02), "YEM")
+    """Yemen: OpenStreetMap main roads (see osm3); Natural Earth 10m roads if no extract is present."""
+    area = gpd.read_file("boundaries/YEM-ADM1.geojson").union_all().buffer(0.02)
+    return osm3(area, ["YEM"], "YEM") if has_osm("YEM") else ne_roads(area, "YEM")
 
 def ssd_ne():
-    """South Sudan: Natural Earth 10m main roads (no OpenStreetMap extract processed yet)."""
-    return ne_roads(gpd.read_file("boundaries/SSD-ADM1.geojson").union_all().buffer(0.02), "SSD")
+    """South Sudan: OpenStreetMap main roads (see osm3); Natural Earth 10m roads if no extract is present."""
+    area = gpd.read_file("boundaries/SSD-ADM1.geojson").union_all().buffer(0.02)
+    return osm3(area, ["SSD"], "SSD") if has_osm("SSD") else ne_roads(area, "SSD")
 
 def ne_roads(area, country):
     if not os.path.exists(NE_PATH):

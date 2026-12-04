@@ -1,26 +1,33 @@
-"""Reduce the HOT OpenStreetMap road exports for Nigeria, Guatemala and Honduras to main roads.
+"""Reduce the HOT OpenStreetMap road exports to main roads, one output file per run.
 
 Run where the downloads are (it reads the zips without unpacking them):
-    python3 scripts/osm_main_roads.py ~/Downloads
+    python3 scripts/osm_main_roads.py ~/Downloads nga gtm hnd
+    python3 scripts/osm_main_roads.py ~/Downloads yem ssd
 Needs geopandas and pyogrio. Inputs, from HDX (OpenStreetMap contributors, ODbL):
-    hotosm_nga_roads_osm_shp.zip, hotosm_gtm_roads_osm_shp.zip, hotosm_hnd_roads_osm_shp.zip
-Output: osm_main_roads_nga_gtm_hnd.geojson (about 1 MB) in the same folder. Copy it into
-boundaries/ and run scripts/build_roads.py, which clips it to each case's area.
+    hotosm_<iso3>_roads_osm_shp.zip for each country named
+Output: osm_main_roads_<codes>.geojson in the same folder (about 1 MB at most). Copy it into
+boundaries/ and run scripts/build_roads.py, which reads every boundaries/osm_main_roads_*.geojson
+and clips it to each case's area.
 
-Nigeria: motorway and trunk (federal roads) as national, primary (state roads) as departmental.
-Guatemala and Honduras: motorway, trunk and primary as national, secondary as departmental.
+Nigeria and Yemen: motorway and trunk as national, primary as departmental.
+Guatemala, Honduras and South Sudan: motorway, trunk and primary as national, secondary as
+departmental (South Sudan has very few trunk segments in OpenStreetMap).
 """
 import json, sys, pyogrio, shapely
 from shapely.geometry import mapping
 from shapely.ops import linemerge
 DL = sys.argv[1]
+CODES = sys.argv[2:] or ["nga", "gtm", "hnd"]
 SPEC = {  # country: (bbox, national classes, departmental classes)
  "nga": ((8.4, 6.3, 14.8, 14.0), ["motorway","motorway_link","trunk","trunk_link"], ["primary","primary_link"]),
  "gtm": ((-92.4, 13.6, -88.1, 18.0), ["motorway","motorway_link","trunk","trunk_link","primary","primary_link"], ["secondary","secondary_link"]),
  "hnd": ((-89.4, 12.9, -83.1, 16.6), ["motorway","motorway_link","trunk","trunk_link","primary","primary_link"], ["secondary","secondary_link"]),
+ "yem": ((41.5, 12.0, 54.8, 19.1), ["motorway","motorway_link","trunk","trunk_link"], ["primary","primary_link"]),
+ "ssd": ((23.4, 3.4, 36.0, 12.3), ["motorway","motorway_link","trunk","trunk_link","primary","primary_link"], ["secondary","secondary_link"]),
 }
 out = []
-for c, (bbox, nat, dep) in SPEC.items():
+for c in CODES:
+    bbox, nat, dep = SPEC[c]
     allc = nat + dep
     g = pyogrio.read_dataframe(f"zip://{DL}/hotosm_{c}_roads_osm_shp.zip!roads_lines.shp", columns=["highway"], bbox=bbox,
                                where="highway IN (" + ",".join(f"'{h}'" for h in allc) + ")")
@@ -36,5 +43,5 @@ for c, (bbox, nat, dep) in SPEC.items():
                         "geometry": json.loads(json.dumps(mapping(shapely.set_precision(part, 0.0001))))})
             n += 1
         print(c, cls, n, flush=True)
-json.dump({"type": "FeatureCollection", "features": out}, open(f"{DL}/osm_main_roads_nga_gtm_hnd.geojson", "w"), separators=(",", ":"))
+json.dump({"type": "FeatureCollection", "features": out}, open(f"{DL}/osm_main_roads_{'_'.join(CODES)}.geojson", "w"), separators=(",", ":"))
 print("done")
