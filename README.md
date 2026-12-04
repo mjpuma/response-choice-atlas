@@ -152,4 +152,6 @@ Both repositories are exploratory research outputs, not operational guidance. Th
 
 ## Data sources
 
+Ports: [IMF PortWatch](https://portwatch.imf.org/) ports database (port IDs, names and locations), queried from its public API on 4 December 2026 and stored in `data/portwatch_ports.csv`. The Haiti, Philippines, Dry Corridor and Yemen maps show these ports, and each links to its PortWatch page with daily port calls and trade estimates. Those series start in 2019, so they cannot show the 2017 Yemen blockade. Nigeria's map area and South Sudan have no seaports.
+
 Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria, Guatemala, Honduras, Yemen and South Sudan roads: © OpenStreetMap contributors (ODbL), via HOT’s Roads (OpenStreetMap Export) datasets on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads, hotosm_yem_roads, hotosm_ssd_roads). Globe: Natural Earth 1:110m countries (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.
