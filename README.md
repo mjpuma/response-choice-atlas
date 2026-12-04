@@ -69,6 +69,7 @@ scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
 scripts/build_acled.py     weekly Haiti conflict counts from a local ACLED export
 scripts/build_info.py      information items and decision links (all three cases); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
+scripts/build_world.py     world outline for the front-page globe (Natural Earth 1:110m); writes site/world.json
 scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
 site/index.html            map and timeline page (d3), reads site/mapdata.json
@@ -125,4 +126,4 @@ cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
 
 ## Data sources
 
-Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria roads: Natural Earth 10m roads (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.
+Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria roads: Natural Earth 10m roads (public domain). Globe: Natural Earth 1:110m countries (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.

@@ -51,7 +51,16 @@ abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;text-dec
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 @media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.mapbox{min-height:440px}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.mapbox{min-height:360px}}
-.hd{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:32px;align-items:center}.hd img{width:168px;height:168px;border-radius:50%;display:block}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:32px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:34px;height:34px;border-radius:50%;display:block}
+.globe{margin:0;width:210px}.globe svg{display:block;width:210px;height:210px;cursor:grab;touch-action:none;overflow:visible}.globe svg:active{cursor:grabbing}
+.globe figcaption{font-size:12px;line-height:1.35;color:var(--mute);text-align:center;margin-top:6px}
+.g-sea{fill:var(--sea)}.g-rim{fill:none;stroke:var(--ink);stroke-width:1.5}.g-grat{fill:none;stroke:var(--ink);stroke-opacity:.08;stroke-width:.6}
+.g-land{fill:var(--land);stroke:var(--mute);stroke-opacity:.6;stroke-width:.35}
+.g-case{fill:var(--mag);fill-opacity:.4;stroke:var(--mag);stroke-width:.7;cursor:pointer}.g-case.on,.g-case:hover{fill-opacity:.85}
+.g-hit{fill:transparent}.g-pt{fill:var(--mag);stroke:var(--bg);stroke-width:1.5}#globe a.on .g-pt{fill:var(--ink)}
+.g-lab{font-size:11px;font-weight:650;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+#globe a:focus-visible{outline:none}#globe a:focus-visible .g-pt{stroke:var(--mag);stroke-width:3}
 .brand{font-weight:800;font-size:15px;color:var(--brown);margin:0 0 10px;letter-spacing:.01em}.brand a{color:inherit;text-decoration:none}
 .mx{display:grid;grid-template-columns:170px repeat(10,minmax(92px,1fr));min-width:1130px;font-size:14px}
 .mx .h{font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px 8px;align-self:end;line-height:1.25}
@@ -61,16 +70,16 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .dot:focus-visible{outline:3px solid var(--mag);outline-offset:1px}
 tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 .about p{max-width:70ch}.links a{white-space:nowrap}
-@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr)}.hd img{display:none}}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr);gap:18px}.globe{width:170px;justify-self:center}.globe svg{width:170px;height:170px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="band"><div class="wrap hd"><div>
-<p class="brand">Response Choice Atlas</p>
+<p class="brand"><img src="emblem.webp" alt="" width="34" height="34">Response Choice Atlas</p>
 <span class="tag">Exploratory pilot · analysis in progress · not operational</span>
 <h1>Where early action happened, it was cash and shelter. Nutrition came after the shock.</h1>
 <p class="lede">88 decisions documented in public sources: Haiti during the armed-group offensive of March to June 2024, Super Typhoon Fung-wong (Uwan) in the Philippines, November 2025, and the Maiduguri flood in northeast Nigeria after the Alau Dam failed in September 2024. Each one records what was chosen, where, when, and what the document says drove it.</p>
 <nav class="switch" aria-label="Case"><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a><a href="#nigeria" id="t-nigeria">Nigeria, Maiduguri flood 2024</a><a href="#about" id="t-about">About and data</a></nav>
-</div><img src="emblem.webp" alt="" width="168" height="168"></div></header>
+</div><figure class="globe"><svg id="globe" role="group" aria-label="Globe: select a highlighted country to open its case"></svg><figcaption>Drag to turn. Select a country to open its case.</figcaption></figure></div></header>
 
 <section class="sheet" aria-label="Map">
 <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Map of documented decisions"></svg><div class="tip" id="tip"></div></div>
@@ -292,7 +301,7 @@ function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':h===
  document.getElementById('find').innerHTML=CASES[k].find.map(s=>`<li>${s}</li>`).join('');
  document.getElementById('gaps').innerHTML=CASES[k].gaps.map(s=>`<li>${esc(s)}</li>`).join('');
  document.getElementById('tl-title').textContent=`${CASES[k].name}: decisions against the shock`;
- table(k);draw();drawTL();glossify(document.body)}
+ table(k);draw();drawTL();glossify(document.body);gFocus(k,true)}
 document.getElementById('key').addEventListener('change',e=>{if(Date.now()-gJust<400){e.target.checked=!e.target.checked;return}const l=e.target.dataset.l;if(l){show[l]=e.target.checked;draw()}});
 window.addEventListener('hashchange',setCase);
 const roM=new ResizeObserver(()=>draw()),roT=new ResizeObserver(()=>drawTL());roM.observe(document.getElementById('mapbox'));roT.observe(tlbox);
@@ -306,6 +315,29 @@ function matrix(){const m=document.getElementById('mx');let h='<div class="h"></
 document.getElementById('mx').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;
  const go=()=>{const tr=document.getElementById('r-'+b.dataset.id);if(!tr)return;tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('hl');setTimeout(()=>tr.classList.remove('hl'),2400)};
  if(cur!==b.dataset.case){location.hash='#'+b.dataset.case;setTimeout(go,80)}else go()});
+// Front-page globe: one highlighted country and marker per case; more cases only need an entry here.
+const GLOBE={HTI:'haiti',PHL:'philippines',NGA:'nigeria'},GPT={haiti:[-72.4,18.9],philippines:[121.8,12.6],nigeria:[13.16,11.85]};
+let gFocus=()=>{};
+fetch('world.json').then(r=>r.json()).then(W=>{
+ const S=210,svg=d3.select('#globe').attr('viewBox',`0 0 ${S} ${S}`),proj=d3.geoOrthographic().scale(S/2-2).translate([S/2,S/2]).precision(.4),p=d3.geoPath(proj);
+ const sea=svg.append('path').datum({type:'Sphere'}).attr('class','g-sea'),gr=svg.append('path').datum(d3.geoGraticule10()).attr('class','g-grat');
+ const land=svg.append('g').selectAll('path').data(W.features).join('path').attr('class',d=>GLOBE[d.id]?'g-case':'g-land').on('click',(e,d)=>{if(GLOBE[d.id])location.hash=GLOBE[d.id]});
+ land.filter(d=>GLOBE[d.id]).append('title').text(d=>document.getElementById('t-'+GLOBE[d.id]).textContent);
+ const rim=svg.append('path').datum({type:'Sphere'}).attr('class','g-rim');
+ const mk=svg.append('g').selectAll('a').data(Object.keys(GPT)).join('a').attr('href',k=>'#'+k).attr('aria-label',k=>document.getElementById('t-'+k).textContent);
+ mk.append('circle').attr('r',11).attr('class','g-hit');mk.append('circle').attr('r',4.5).attr('class','g-pt');
+ const lab=mk.append('text').attr('class','g-lab').attr('dy','0.35em').text(k=>CASES[k].name);
+ const redraw=()=>{sea.attr('d',p);gr.attr('d',p);land.attr('d',p).classed('on',d=>GLOBE[d.id]===cur);rim.attr('d',p);
+  const c=proj.invert([S/2,S/2]);
+  mk.attr('display',k=>d3.geoDistance(GPT[k],c)<1.4?null:'none').classed('on',k=>k===cur).attr('transform',k=>`translate(${proj(GPT[k])})`);
+  mk.select('.g-pt').attr('r',k=>k===cur?6:4.5);
+  lab.each(function(k){const x=proj(GPT[k])[0],left=x>S*0.62;d3.select(this).attr('x',left?-9:9).attr('text-anchor',left?'end':'start')})};
+ svg.call(d3.drag().on('start',()=>svg.interrupt()).on('drag',e=>{const r=proj.rotate();proj.rotate([r[0]+e.dx*.5,Math.max(-70,Math.min(70,r[1]-e.dy*.5)),0]);redraw()}));
+ gFocus=(k,anim)=>{if(!GPT[k])return;const r=proj.rotate();let lon=-GPT[k][0];while(lon-r[0]>180)lon-=360;while(lon-r[0]<-180)lon+=360;
+  const t=[lon,-GPT[k][1]*.6,0],i=d3.interpolate(r,t);
+  if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){proj.rotate(t);redraw();return}
+  svg.transition().duration(1100).ease(d3.easeCubicInOut).tween('turn',()=>s=>{proj.rotate(i(s));redraw()})};
+ gFocus(cur||'haiti',false)}).catch(()=>{document.querySelector('.globe').hidden=true});
 fetch('mapdata.json').then(r=>r.json()).then(j=>{D=j;setCase();matrix()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
 }</script>
 </body></html>
