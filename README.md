@@ -18,10 +18,11 @@ Public documents record what organizations decided. They do not record what peop
 | --- | --- | --- |
 | Haiti | March to June 2024 | Armed-group offensive from 29 February: airport and port closed, roads cut. Conflict is the shock. |
 | Philippines | Super Typhoon Fung-wong (Uwan), November 2025 | A forecastable hazard with several anticipatory action instruments triggered before landfall. |
+| Nigeria | Maiduguri flood, September to December 2024 | The Alau Dam failed on the night of 9 to 10 September during the lean season, flooding the hub of the northeast response inside a protracted conflict. |
 
 ## Pilot results so far
 
-61 decisions coded from 45 public documents (36 Haiti, 25 Philippines). The first 28 came from a first pass; the rest from a deeper search on 3 December 2026 (agency situation reports, Red Cross DREF records, cluster minutes, NGO statements, one learning brief).
+88 decisions coded from public documents (36 Haiti, 25 Philippines, 27 Nigeria). The first 28 came from a first pass; Haiti and the Philippines were deepened on 3 December 2026 (agency situation reports, Red Cross DREF records, cluster minutes, NGO statements, one learning brief); Nigeria was added on 4 December 2026.
 
 - In the Philippines, 12 of 25 decisions came before landfall, all cash, shelter or livelihood protection. No nutrition decision came before landfall; the nearest is a nutrition-in-emergencies training in June 2025.
 - In Haiti, four organizations paused or stopped work because of the violence (GOAL, Mercy Corps, Concern, CRS). Pauses are rarely published, so this is probably a floor.
@@ -29,9 +30,11 @@ Public documents record what organizations decided. They do not record what peop
 - Cash choices in the Philippines come with stated reasons: UNICEF's cash-first policy and DSWD's view that relief packs do not cover all needs. Modality choices in Haiti mostly do not.
 - Only cluster minutes and one NGO statement record options that were weighed. Agency reports record what was done.
 - No decision recorded by a GNDR member in its own document was found in either case. Local groups (IDEJEN, PDRRN, Catholic dioceses) appear through partners or news.
-- Forecast and pre-agreed triggers led to cash, shelter and livelihood protection, never to nutrition. Four of the ten nutrition decisions state no reason.
+- In Nigeria, only two decisions came before the flood and neither was for Maiduguri (UNICEF's regional pre-positioning; the Red Cross early action protocol for riverine floods in Adamawa and Nasarawa). The flood hit the supply chain itself: three warehouses with nutrition commodities, 13 supplementary feeding sites and the State Cold Store. Responses rerouted around it (an RUTF airlift to Dikwa, vaccine resupply within about nine days, a locally made supplementary food).
+- In Nigeria, one of 27 decision documents cites any of the information available beforehand (a WFP release mentions the March Cadre Harmonisé); none cites the flood outlook, MSF's admission data or the August SMART survey.
+- Forecast and pre-agreed triggers led to cash, shelter and livelihood protection, never to nutrition. Nine of the 16 nutrition decisions state no reason.
 
-Every passage was checked against its source on 3 December 2026; six were corrected to the source’s exact wording and one was re-sourced to the organization’s own statement.
+Haiti and Philippines passages were checked against their sources on 3 December 2026; six were corrected to the source’s exact wording and one was re-sourced to the organization’s own statement. Nigeria passages were taken with a web reader on 4 December 2026 and are marked as not yet checked line by line.
 
 ## Decisions, mentions and event IDs
 
@@ -47,7 +50,7 @@ One decision is often reported by several documents (an agency's own brief, an O
 
 The catalog records what each document says drove a decision, which is often nothing. A second layer records the information that existed at the time, so the two can be compared.
 
-- `data/info_items.csv`: 30 dated information products. For Fung-wong (Uwan), 23: PAGASA bulletins and signals, trigger readings by WFP, OCHA/CERF and the Red Cross, evacuation and impact reports, the 2023 nutrition survey baseline, and nutrition supply and needs reports, and Typhoon Kalmaegi as a prior shock. For Haiti, 7: IOM displacement counts (March and June), FEWS NET's outlooks and May update, the IPC food insecurity update of 22 March and the first IPC acute malnutrition analysis. Each has its issue date (and time where known), issuer, reading, source and, where the wording was readable, an exact quote; otherwise it is marked as summarized.
+- `data/info_items.csv`: 40 dated information products. For Fung-wong (Uwan), 23: PAGASA bulletins and signals, trigger readings by WFP, OCHA/CERF and the Red Cross, evacuation and impact reports, the 2023 nutrition survey baseline, and nutrition supply and needs reports, and Typhoon Kalmaegi as a prior shock. For Haiti, 7: IOM displacement counts (March and June), FEWS NET's outlooks and May update, the IPC food insecurity update of 22 March and the first IPC acute malnutrition analysis. For Nigeria, 10: the March Cadre Harmonisé, the national flood outlook (16 April), MSF admission data, the August SMART survey, the state's assurance about the dam (5 September), OCHA, IOM and UNICEF impact reports, and the cholera declaration. Each has its issue date (and time where known), issuer, reading, source and, where the wording was readable, an exact quote; otherwise it is marked as summarized.
 - `data/decision_info.csv`: one row per decision and information item, coded `cited`, `cited generically`, `available, not cited`, `same day, order unknown`, `timing unclear` (decision dated only to a month) or `arrived after`. Which items are relevant to which decision is set by fixed rules in `scripts/build_info.py` (forecasts for pre-landfall decisions, impact reports for later ones, nutrition information for nutrition and consumption decisions; in Haiti, displacement counts for every decision and food security analysis for every decision except logistics). `arrived after` is kept only for nutrition information.
 
 First results: 6 of the 12 pre-landfall decisions cite a forecast, warning or trigger. The 2023 nutrition baseline (Bicol with the third-highest child wasting rate, 8.4%) was available to 13 decisions and cited by none. In Haiti, 7 of 36 decisions cite one of the items, six of them the IPC and all six in news releases; none cites FEWS NET or conflict data. Croix-des-Bouquets, Critical (Phase 4) in the IPC malnutrition analysis and with no planned food aid according to FEWS NET, is named by no decision. Available is not the same as used: only interviews or after-action reviews can show what people actually looked at.
@@ -64,7 +67,7 @@ data/coverage_log.csv      per organization: documents searched, used, and what 
 scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
 scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
 scripts/build_acled.py     weekly Haiti conflict counts from a local ACLED export
-scripts/build_info.py      information items and decision links (both cases); run after build_mapdata.py
+scripts/build_info.py      information items and decision links (all three cases); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
@@ -118,7 +121,8 @@ cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
 - Access negotiations in conflict settings are deliberately unpublished.
 - The Haiti need layer marks only areas named as IPC Phase 4 concentrations in March 2024 reporting. It is not the IPC map.
 - City locations are approximate.
+- Nigeria roads are Natural Earth main roads only; OpenStreetMap roads could not be downloaded from the build environment. The Nigeria need layer marks Maiduguri and Jere (flooded) and outlines Borno, Adamawa and Yobe (the lean-season nutrition crisis area); it is not a map of need.
 
 ## Data sources
 
-Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Decision sources are listed per row in `data/catalog_pilot.csv`.
+Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria roads: Natural Earth 10m roads (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.

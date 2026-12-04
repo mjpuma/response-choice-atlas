@@ -143,7 +143,49 @@ ITEMS_HTI = [
   "FEWS NET: Haiti Food Security Outlook June 2024 to January 2025","https://fews.net/latin-america-and-caribbean/haiti/food-security-outlook/june-2024",
   "the rate of severe acute malnutrition is set at 2.13 percent",Q),
 ]
-ALL_ITEMS = ITEMS + ITEMS_HTI
+ITEMS_NGA = [
+ ("NGA-I01","2024-03","Cadre Harmonisé (Government of Nigeria with partners)","Cadre Harmonisé analysis, March 2024","food security analysis","food-security","national",
+  "About 32 million people facing acute hunger across Nigeria, with the lean season ahead",
+  "WFP: WFP and Borno Government provide hot meals to people displaced by worst floods in 30 years (12 Sep 2024), citing the March 2024 Cadre Harmonisé","https://www.wfp.org/news/wfp-and-borno-government-provide-hot-meals-people-displaced-worst-floods-30-years-northeast",
+  "",S),
+ ("NGA-I02","2024-04-16","NIHSA (Federal Ministry of Water Resources and Sanitation)","Annual Flood Outlook 2024","flood outlook","hazard","national; Borno named",
+  "148 local government areas in 31 states at high flood risk from April to November; Borno among the high-risk states",
+  "Federal Ministry of Information: FG unveils 2024 Annual Flood Outlook","https://fmino.gov.ng/fg-unveils-2024-annual-flood-outlook-afo/",
+  "identified 148 local government areas spanning 31 states in Nigeria as high flood risk areas",Q),
+ ("NGA-I03","2024-07","MSF","Malnutrition admissions in northern Nigeria","nutrition needs","nutrition-needs","Maiduguri",
+  "MSF's Maiduguri inpatient centre admitted 1,250 severely malnourished children with complications in April 2024, double April 2023",
+  "MSF: Nigeria: significant spikes in numbers of malnourished children require urgent action","https://msfsouthasia.org/nigeria-significant-spikes-in-numbers-of-malnourished-children-require-urgent-action",
+  "admitted 1,250 severely malnourished children with complications to the inpatient therapeutic feeding centre",Q),
+ ("NGA-I04","2024-08","Nutrition sector (SMART survey)","Northeast Nigeria nutrition SMART survey, August 2024","nutrition baseline","nutrition-baseline","Maiduguri and Jere",
+  "Almost a quarter of children under five in Maiduguri and Jere acutely malnourished: the worst nutrition crisis there in nearly 15 years",
+  "OCHA Flash Update 3, Maiduguri (MMC) and Jere floods (18 Sep 2024), reporting the August survey","https://reliefweb.int/report/nigeria/nigeria-floods-maiduguri-mmc-and-jere-floods-flash-update-3-18-september-2024",
+  "Almost a quarter of children under five are acutely malnourished",Q),
+ ("NGA-I05","2024-09-05","Borno State Government","Inspection of the Alau Dam by the Secretary to the State Government","official assurance","hazard","Maiduguri",
+  "After residents' warnings about the full reservoir, officials inspected the dam and said Maiduguri was safe, four days before it failed",
+  "Sahara Reporters: Governor Zulum ignored flood warnings (12 Sep 2024)","https://saharareporters.com/2024/09/12/governor-zulum-ignored-flood-warnings-borno-govts-false-assurance-leaves-30-dead-1",
+  "inspected the Alau Dam on September 5 and assured the public that Maiduguri was safe",Q),
+ ("NGA-I06","2024-09-10","OCHA","Flash Update 1: Maiduguri and Jere floods","impact report","impact","Maiduguri and Jere",
+  "More than 239,000 people affected; about 50,000 evacuated to Bakasi camp; the flood came at the height of a food and nutrition crisis",
+  "OCHA Flash Update 1, Maiduguri (MMC) and Jere floods (10 Sep 2024)","https://reliefweb.int/report/nigeria/nigeria-floods-maiduguri-mmc-and-jere-floods-flash-update-1-10-september-2024",
+  "More than 239,000 people are affected following severe flash flooding",Q),
+ ("NGA-I07","2024-09-13","IOM DTM","Flood situation report, Borno State","impact report","impact","Borno; Maiduguri worst affected",
+  "Affected people counted by local government area; Maiduguri Metropolitan Council the worst affected",
+  "IOM DTM: Nigeria flood situation report, Borno State (13 Sep 2024)","https://logcluster.org/sites/default/files/public/2024-09/borno-flood-situation-report-13-september-2024final.pdf",
+  "Maiduguri Metropolitan Council (M.M.C.) recorded the highest number of affected individuals",Q),
+ ("NGA-I08","2024-09-18","OCHA","Flash Update 3: Maiduguri and Jere floods","nutrition supply","nutrition-supply","Maiduguri and Jere",
+  "Three warehouses holding nutrition commodities flooded; 13 supplementary feeding sites (70%) suspended; 44,000 children under five, 7,700 with severe acute malnutrition, need urgent help",
+  "OCHA Flash Update 3, Maiduguri (MMC) and Jere floods (18 Sep 2024)","https://reliefweb.int/report/nigeria/nigeria-floods-maiduguri-mmc-and-jere-floods-flash-update-3-18-september-2024",
+  "Three warehouses were also affected by the floods with nutrition commodities.",Q),
+ ("NGA-I09","2024-09-23","UNICEF","Situation report, Maiduguri flood response (10 to 23 Sep)","impact report","impact","Maiduguri",
+  "State Cold Store flooded and 1.1 million vaccines destroyed; 4 of 10 hospitals treating severe malnutrition affected",
+  "UNICEF Nigeria Situation Report, Maiduguri Flood Response, 10 to 23 Sep 2024","https://reliefweb.int/report/nigeria/unicef-nigeria-situation-report-maiduguri-flood-response-10-sep-23-sep-2024",
+  "the flooding of the Cold Store resulted in the destruction of 1.1m vaccines",Q),
+ ("NGA-I10","2024-10-04","Borno State authorities (reported by OCHA)","Cholera outbreak declared in Borno","impact report","impact","Borno",
+  "Cholera declared in Borno on 4 October, after outbreaks in Adamawa (21 September) and Yobe (26 September)",
+  "OCHA Nigeria Situation Report (7 Oct 2024)","https://reliefweb.int/report/nigeria/nigeria-situation-report-7-oct-2024",
+  "Cholera outbreak declared in Borno on 4 October",Q),
+]
+ALL_ITEMS = ITEMS + ITEMS_HTI + ITEMS_NGA
 
 # What each decision's document cites (manual, from info_cited and trigger_detail in the catalog)
 CITED = {
@@ -163,6 +205,7 @@ CITED = {
  "HTI-24LS-18": {"HTI-I01": "cited generically"},
  "HTI-24LS-26": {"HTI-I03": "cited"},
  "HTI-24LS-36": {"HTI-I03": "cited"},
+ "NGA-MF24-02": {"NGA-I01": "cited generically"},
 }
 NUTRITION_TOPICS = {"nutrition-baseline", "nutrition-supply", "nutrition-needs"}
 
@@ -199,7 +242,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["info_id","case","issued","issuer","product","info_type","topic","area","reading","source_title","source_url","passage","passage_status"])
         for it in ALL_ITEMS:
-            w.writerow([it[0], "Haiti" if it[0].startswith("HTI") else "Philippines"] + list(it[1:]))
+            w.writerow([it[0], {"HTI": "Haiti", "PHL": "Philippines", "NGA": "Nigeria"}[it[0][:3]]] + list(it[1:]))
     links = []
     for d in decs:
         e = d["entry_id"]; ds = d["decision_date"]

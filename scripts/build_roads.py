@@ -84,8 +84,35 @@ def phl_osm():
                         "geometry": mapping(part)})
     return out
 
+NE_STATES = ["Borno", "Yobe", "Adamawa", "Gombe", "Bauchi", "Taraba"]
+
+def nga_ne():
+    """Northeast Nigeria: Natural Earth 10m roads (main roads only). OpenStreetMap
+    exports could not be downloaded here; replace with the HOT export when available."""
+    if not os.path.exists(NE_PATH):
+        os.makedirs("boundaries", exist_ok=True)
+        urllib.request.urlretrieve(NE_URL, NE_PATH)
+    r = gpd.read_file(NE_PATH)
+    a1 = gpd.read_file("boundaries/NGA-ADM1.geojson")
+    area = a1[a1.shapeName.isin(NE_STATES)].union_all().buffer(0.05)
+    s = r[r.intersects(area)].copy()
+    s["geometry"] = s.geometry.intersection(area)
+    out = []
+    for cls, mask, tol in (("national", (s["type"] == "Major Highway") | (s["scalerank"] <= 4), 0.003),
+                           ("departmental", (s["type"] != "Major Highway") & (s["scalerank"] > 4) & (s["scalerank"] <= 7), 0.004)):
+        if not mask.any():
+            continue
+        merged = linemerge(shapely.set_precision(s[mask].geometry.union_all(), 0.002)).simplify(tol)
+        for part in getattr(merged, "geoms", [merged]):
+            if part.geom_type != "LineString" or part.length < 0.02:
+                continue
+            out.append({"type": "Feature", "properties": {"country": "NGA", "ref": None, "class": cls, "schematic": False},
+                        "geometry": mapping(part)})
+    return out
+
 def main():
     feats = []
+    feats += nga_ne()
     # Schematic Haiti routes are switched off: not accurate enough. Set to True only for a rough sketch.
     for ref, pts in (HAITI.items() if INCLUDE_SCHEMATIC_HAITI else []):
         feats.append({"type": "Feature", "properties": {"country": "HTI", "ref": ref, "schematic": True,

@@ -110,6 +110,24 @@ phl = {
     "points": [{"n": "Fung-wong landfall, Dinalungan, Aurora, 9 Nov 2025", "lon": 121.84, "lat": 16.17, "k": "landfall"}],
 }
 
+NE_STATES = ["Borno", "Yobe", "Adamawa", "Gombe", "Bauchi", "Taraba"]
+BAY = {"Borno", "Adamawa", "Yobe"}
+FLOODED = {"Maiduguri", "Jere"}
+nga1 = load("NGA", "ADM1", 0.01)
+_ne = gpd.read_file("boundaries/NGA-ADM1.geojson")
+_ne = _ne[_ne.shapeName.isin(NE_STATES)].union_all()
+nga2 = load("NGA", "ADM2", 0.003)
+nga2 = nga2[nga2.geometry.representative_point().within(_ne)]
+nga = {
+    "adm1": feats(nga1, "NGA", "ADM1", lambda n: {"bay": n in BAY}),
+    "adm2": feats(nga2, "NGA", "ADM2", lambda n: {"flood": n in FLOODED}),
+    "fit": [f for f in feats(nga1, "NGA", "ADM1") if f["properties"]["n"] in NE_STATES],
+    "points": [
+        {"n": "Alau Dam (failed on the night of 9 to 10 September 2024)", "lon": 13.285, "lat": 11.724, "k": "conflict"},
+        {"n": "Dikwa: therapeutic food airlifted on 27 September after the road flooded", "lon": 13.917, "lat": 12.036, "k": "entry"},
+    ],
+}
+
 cols = ["entry_id", "case", "org_name", "org_type", "decision_type", "response_option", "modality",
         "nutrition_link", "scale", "decision_date", "date_precision", "phase", "trigger_type", "trigger_detail",
         "info_cited", "constraints", "conflict_event", "alternatives_named", "geo", "geo_precision",
@@ -122,7 +140,19 @@ phl["borders"] = inner_borders(phl1)
 phl["cerf_line"] = outline(phl1[phl1.shapeName.isin(CERF)], 0.01, 0.03)
 hti["roads"] = [f for f in roads if f["properties"]["country"] == "HTI"]
 phl["roads"] = [f for f in roads if f["properties"]["country"] == "PHL"]
-data = {"HTI": rnd(hti), "PHL": rnd(phl), "rows": df[cols].fillna("").to_dict("records")}
+# neighbouring countries drawn as plain land, so they do not read as sea
+_ctx = []
+for c, name in (("NER", "Niger"), ("TCD", "Chad"), ("CMR", "Cameroon"), ("BEN", "Benin")):
+    g = gpd.read_file(f"boundaries/{c}-ADM0.geojson")[["geometry"]]
+    g["geometry"] = g.geometry.simplify(0.01, preserve_topology=True).apply(d3wind)
+    for geom in g.geometry.dropna():
+        _ctx.append({"type": "Feature", "properties": {"n": name},
+                     "geometry": json.loads(gpd.GeoSeries([geom]).to_json())["features"][0]["geometry"]})
+nga["ctx"] = _ctx
+nga["borders"] = inner_borders(nga1)
+nga["bay_line"] = outline(nga1[nga1.shapeName.isin(BAY)], 0.01, 0.03)
+nga["roads"] = [f for f in roads if f["properties"]["country"] == "NGA"]
+data = {"HTI": rnd(hti), "PHL": rnd(phl), "NGA": rnd(nga), "rows": df[cols].fillna("").to_dict("records")}
 mentions = pd.read_csv("data/mentions.csv").fillna("")
 data["mentions"] = mentions[["mention_id", "decision_id", "preferred", "match", "publisher", "reporter_type",
                              "source_title", "source_url", "source_date", "passage", "reports"]].to_dict("records")
