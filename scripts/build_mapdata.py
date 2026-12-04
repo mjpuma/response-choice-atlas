@@ -138,6 +138,29 @@ cdc = {
     "points": [],
 }
 
+def ctx_of(codes):
+    out = []
+    for c, name in codes:
+        g = gpd.read_file(f"boundaries/{c}-ADM0.geojson")[["geometry"]]
+        g["geometry"] = g.geometry.simplify(0.01, preserve_topology=True).apply(d3wind)
+        for geom in g.geometry.dropna():
+            out.append({"type": "Feature", "properties": {"n": name},
+                        "geometry": json.loads(gpd.GeoSeries([geom]).to_json())["features"][0]["geometry"]})
+    return out
+
+yem1, yem2 = load("YEM", "ADM1", 0.006), load("YEM", "ADM2", 0.005)
+yem = {"adm1": feats(yem1, "YEM", "ADM1"), "adm2": feats(yem2, "YEM", "ADM2"),
+       "points": [
+           {"n": "Al Hudaydah port (closed 6 to 23 Nov, then aid only)", "k": "conflict", "lon": 42.94, "lat": 14.80},
+           {"n": "Saleef port (closed 6 to 23 Nov)", "k": "conflict", "lon": 42.68, "lat": 15.31},
+           {"n": "Sanaa airport (UN flights from 25 Nov)", "k": "conflict", "lon": 44.22, "lat": 15.48},
+           {"n": "Aden port (reopened 12 Nov)", "k": "entry", "lon": 44.98, "lat": 12.80},
+       ]}
+SSD_HIT = {"Jonglei", "Unity", "Northern Bahr el Ghazal", "Warrap"}
+ssd1, ssd2 = load("SSD", "ADM1", 0.006), load("SSD", "ADM2", 0.004)
+ssd = {"adm1": feats(ssd1, "SSD", "ADM1", lambda n: {"hit": n in SSD_HIT}), "adm2": feats(ssd2, "SSD", "ADM2"),
+       "points": [{"n": "Renk (cholera declared 28 Oct)", "k": "entry", "lon": 32.78, "lat": 11.75}]}
+
 cols = ["entry_id", "case", "org_name", "org_type", "decision_type", "response_option", "modality",
         "nutrition_link", "scale", "decision_date", "date_precision", "phase", "trigger_type", "trigger_detail",
         "info_cited", "constraints", "conflict_event", "alternatives_named", "geo", "geo_precision",
@@ -172,7 +195,13 @@ for c, name in (("SLV", "El Salvador"), ("NIC", "Nicaragua"), ("MEX", "Mexico"),
 cdc["ctx"] = _ctx
 cdc["borders"] = inner_borders(pd.concat([gtm1, hnd1], ignore_index=True))
 cdc["roads"] = [f for f in roads if f["properties"]["country"] == "CDC"]
-data = {"HTI": rnd(hti), "PHL": rnd(phl), "NGA": rnd(nga), "CDC": rnd(cdc), "rows": df[cols].fillna("").to_dict("records")}
+yem["ctx"] = ctx_of((("SAU", "Saudi Arabia"), ("OMN", "Oman"), ("ERI", "Eritrea"), ("DJI", "Djibouti"), ("SOM", "Somalia")))
+yem["borders"] = inner_borders(yem1)
+yem["roads"] = [f for f in roads if f["properties"]["country"] == "YEM"]
+ssd["ctx"] = ctx_of((("SDN", "Sudan"), ("ETH", "Ethiopia"), ("KEN", "Kenya"), ("UGA", "Uganda"), ("COD", "DR Congo"), ("CAF", "Central African Republic")))
+ssd["borders"] = inner_borders(ssd1)
+ssd["roads"] = [f for f in roads if f["properties"]["country"] == "SSD"]
+data = {"HTI": rnd(hti), "PHL": rnd(phl), "NGA": rnd(nga), "CDC": rnd(cdc), "YEM": rnd(yem), "SSD": rnd(ssd), "rows": df[cols].fillna("").to_dict("records")}
 mentions = pd.read_csv("data/mentions.csv").fillna("")
 data["mentions"] = mentions[["mention_id", "decision_id", "preferred", "match", "publisher", "reporter_type",
                              "source_title", "source_url", "source_date", "passage", "reports"]].to_dict("records")

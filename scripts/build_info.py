@@ -235,7 +235,79 @@ ITEMS_CDC = [
   "UNICEF Latin America and Caribbean: Humanitarian Situation Report No. 1, El Niño (11 Jun to 18 Sep 2026)","https://www.unicef.org/media/184596/file/UNICEF-Latin-America-and-Caribbean-Region-Humanitarian-Situation-Report-No.1-(El-Ni%C3%B1o-Multi-Country-Preparedness-and-Response),18-September-2026.pdf",
   "three municipalities declared an increased caseload of acute malnutrition compared to previous years",Q),
 ]
-ALL_ITEMS = ITEMS + ITEMS_HTI + ITEMS_NGA + ITEMS_CDC
+ITEMS_YEM = [
+ ("YEM-I01","2017-09","Yemen Nutrition Cluster (cited by Save the Children)","Nutrition Cluster monthly update, September 2017","nutrition needs","nutrition-baseline","Yemen",
+  "About half of children with severe acute malnutrition being reached by treatment programmes",
+  "Save the Children US: Yemen, hunger and disease could kill at least 50,000 children this year (15 Nov 2017)","https://savethechildren.org/us/charity-stories/yemen-aid-block",
+  "",S),
+ ("YEM-I02","2017-10","FEWS NET","Yemen Food Security Outlook, October 2017 to May 2018","food security outlook","food-security","Yemen",
+  "In a worst case where access to Al Hudaydah and Salif is significantly limited for a long period, Famine (IPC Phase 5) is likely",
+  "FEWS NET: Yemen Food Security Outlook, October 2017","https://fews.net/middle-east-and-asia/yemen/food-security-outlook/october-2017",
+  "particularly to Al Hudaydah and Salif, is significantly limited over a prolonged period",Q),
+ ("YEM-I03","2017-11-07","OCHA","Geneva press briefing on the closure","impact report","impact","Yemen",
+  "Humanitarian flights on hold; ships told to leave Al Hudaydah and Saleef; fuel prices up to 60% higher overnight, cooking gas up to 100%",
+  "UN News: 'Catastrophic' humanitarian blockade in Yemen putting millions at risk, UN warns (7 Nov 2017)","https://webarchive.archive.unhcr.org/20230527022942oe_/https://www.refworld.org/docid/5a0b0a534.html",
+  "fuel prices jumping up to 60 per cent overnight",Q),
+ ("YEM-I04","2017-11-11","OCHA (reported by ACAPS)","Situation figures, 11 November","impact report","food-security","Yemen",
+  "WFP holds about 200,000 tonnes of food stocks in the country; trucked water in Sanaa up 133% since the closure",
+  "ACAPS: Yemen, sea, air and land embargo, short note (15 Nov 2017)","https://www.acaps.org/sites/acaps/files/slides/files/20171115_acaps_short_note_yemen_sea_air_and_land_embargo_0.pdf",
+  "the price of trucked water in Sana'a has increased by 133% since the blockade began",Q),
+ ("YEM-I05","2017-11-15","WFP (VAM)","Yemen Market Watch, issue 18 (October and first half of November 2017)","market monitoring","food-security","Yemen",
+  "Fuel prices doubled and food prices up 20 to 80% on the pre-crisis level in the first half of November",
+  "WFP: Yemen market monitoring bulletin, issue 18","https://docs.wfp.org/api/documents/WFP-0000039566/download",
+  "",S),
+ ("YEM-I06","2017-11-20","OCHA","Yemen Humanitarian Bulletin, Issue 29","impact report","impact","Yemen",
+  "Nearly half a million tonnes of food and fuel on 29 vessels kept out by 15 November; 150,000 malnourished children could die if new supplies fail to arrive",
+  "OCHA: Yemen Humanitarian Bulletin, Issue 29 (20 Nov 2017)","https://reliefweb.int/report/yemen/yemen-humanitarian-bulletin-issue-29-20-november-2017-enar",
+  "the blockade had prevented almost half a million MT of food and fuel on 29 vessels from reaching Yemen",Q),
+ ("YEM-I07","2017-11-20","FEWS NET","Food Security Alert, 20 November 2017","food security alert","food-security","Yemen",
+  "Famine likely in many areas within three to four months if the blockade continues, even with Aden open",
+  "UN News: Yemen's Sana'a airport opens after blockade (27 Nov 2017), citing OCHA","https://news.un.org/en/story/2017/11/637412-yemens-sanaa-airport-opens-after-blockade-unicef-says-vaccine-delivery-cannot",
+  "many areas of Yemen are likely to experience famine within three to four months",Q),
+ ("YEM-I08","2017-11-24","Save the Children","Estimate of new severe acute malnutrition cases","nutrition needs","nutrition-needs","Yemen",
+  "About 20,000 new cases of severe acute malnutrition among children under five each month",
+  "Save the Children UK: Yemen, 600 new cases of starving children every day (24 Nov 2017)","https://www.savethechildren.org.uk/news/media-centre/press-releases/yemen--600-new-cases-of-starving-children-every-day",
+  "an estimated 20,000 new cases of severely malnourished children aged under-5 every month",Q),
+]
+ITEMS_SSD = [
+ ("SSD-I01","2023-11-06","WFP","Projection of child malnutrition in 2024","nutrition needs","nutrition-baseline","South Sudan",
+  "More than 1.6 million children under five at risk of malnutrition in 2024, mainly because of flooding",
+  "Africanews: South Sudan, 1.6 million children at risk of malnutrition in 2024, UN (6 Nov 2023)","https://www.africanews.com/2023/11/06/south-sudan-16-million-children-at-risk-of-malnutrition-in-2024-un/",
+  "",S),
+ ("SSD-I02","2024-06","REACH","Alert: forecasted floods threaten to accelerate public health crisis","flood outlook","hazard","South Sudan",
+  "Another major flood likely in the second half of 2024; planning scenario of more than three million people affected",
+  "REACH: South Sudan major flooding alert (June 2024)","https://repository.impact-initiatives.org/document/impact/15019c08/REACH-South-Sudan_Major-Flooding-Alert_June-2024-1.pdf",
+  "Another major flood event is likely to occur in South Sudan over the second half of 2024",Q),
+ ("SSD-I03","2024-06","WFP (citing Uganda and Nile basin data)","Flood outlook in the June country brief","flood outlook","hazard","South Sudan",
+  "Record Lake Victoria levels forced Uganda to release dam water, raising Nile flow; up to 3.3 million people could be affected",
+  "WFP South Sudan Country Brief, June 2024","https://docs.wfp.org/api/documents/WFP-0000160578/download",
+  "Record water levels in Lake Victoria have necessitated the Ugandan Government to release water in dams",Q),
+ ("SSD-I04","2024-07-09","FEWS NET","Flood analysis and risk of famine, June 2024 to January 2025","food security alert","food-security","South Sudan",
+  "Massive floods will contribute to a risk of famine; flooded area could exceed 65,000 square kilometres",
+  "Save the Children: South Sudan on the brink of famine as it braces for worst floods in 60 years (10 Jul 2024)","https://www.savethechildren.org/us/about-us/media-and-news/2024-press-releases/south-sudan-brink-famine-it-braces-worst-floods-60",
+  "",S),
+ ("SSD-I05","2024-08-29","OCHA","Flooding Situation Flash Update No. 1","impact report","impact","South Sudan",
+  "472,000 people affected in 26 of 78 counties",
+  "OCHA: South Sudan Flooding Situation Flash Update No. 1 (29 Aug 2024)","https://reliefweb.int/report/south-sudan/south-sudan-flooding-situation-flash-update-no-1-29-august-2024",
+  "As of 29 August, floods have affected 472,000 people across 26 of South Sudan's 78 counties.",Q),
+ ("SSD-I06","2024-09-12","OCHA","Floods Snapshot, 12 September","impact report","impact","South Sudan",
+  "735,000 people affected and 65,000 displaced in 38 counties and Abyei",
+  "OCHA: South Sudan Floods Snapshot (as of 12 September 2024)","https://reliefweb.int/report/south-sudan/south-sudan-floods-snapshot-12-september-2024",
+  "",S),
+ ("SSD-I07","2024-10-28","Ministry of Health (reported by UNICEF)","Cholera outbreak declared in Renk","outbreak declaration","impact","Upper Nile",
+  "Cholera declared in Renk County, the main entry point from Sudan",
+  "UNICEF South Sudan Humanitarian Situation Report No. 10 (1 to 31 Oct 2024)","https://reliefweb.int/report/south-sudan/unicef-south-sudan-humanitarian-situation-report-no-10-1-31-october-2024",
+  "",S),
+ ("SSD-I08","2024-10-31","OCHA","Humanitarian Snapshot, October 2024","impact report","impact","South Sudan",
+  "About 1.4 million people affected by floods",
+  "OCHA: South Sudan Humanitarian Snapshot (October 2024)","https://reliefweb.int/report/south-sudan/south-sudan-humanitarian-snapshot-october-2024",
+  "about 1.4 million flood-affected people across the country",Q),
+ ("SSD-I09","2024-11-21","Save the Children (citing IPC)","Projection of acute malnutrition to mid-2025","nutrition needs","nutrition-needs","South Sudan",
+  "Children facing acute malnutrition likely to rise by nearly 30% by mid-2025",
+  "Save the Children: South Sudan, conflict and flooding fuels food crisis with 30% more children to face malnutrition (21 Nov 2024)","https://www.savethechildren.net/news/south-sudan-conflict-and-flooding-fuels-food-crisis-30-more-children-face-malnutrition",
+  "The number of children facing acute malnutrition in South Sudan is likely to rise by nearly 30% by mid-2025",Q),
+]
+ALL_ITEMS = ITEMS + ITEMS_HTI + ITEMS_NGA + ITEMS_CDC + ITEMS_YEM + ITEMS_SSD
 
 # What each decision's document cites (manual, from info_cited and trigger_detail in the catalog)
 CITED = {
@@ -256,6 +328,9 @@ CITED = {
  "HTI-24LS-26": {"HTI-I03": "cited"},
  "HTI-24LS-36": {"HTI-I03": "cited"},
  "NGA-MF24-02": {"NGA-I01": "cited generically"},
+ "SSD-FL24-03": {"SSD-I04": "cited"},
+ "YEM-BL17-08": {"YEM-I07": "cited"},
+ "YEM-BL17-05": {"YEM-I01": "cited"},
  "CDC-DR26-01": {"CDC-I01": "cited"},
  "CDC-DR26-02": {"CDC-I01": "cited"},
  "CDC-DR26-04": {"CDC-I03": "cited"},
@@ -300,7 +375,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["info_id","case","issued","issuer","product","info_type","topic","area","reading","source_title","source_url","passage","passage_status"])
         for it in ALL_ITEMS:
-            w.writerow([it[0], {"HTI": "Haiti", "PHL": "Philippines", "NGA": "Nigeria", "CDC": "Dry Corridor"}[it[0][:3]]] + list(it[1:]))
+            w.writerow([it[0], {"HTI": "Haiti", "PHL": "Philippines", "NGA": "Nigeria", "CDC": "Dry Corridor", "YEM": "Yemen", "SSD": "South Sudan"}[it[0][:3]]] + list(it[1:]))
     links = []
     for d in decs:
         e = d["entry_id"]; ds = d["decision_date"]

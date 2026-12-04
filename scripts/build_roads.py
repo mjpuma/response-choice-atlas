@@ -114,6 +114,14 @@ def cdc_ne():
     area = pd.concat([gpd.read_file(f"boundaries/{c}-ADM1.geojson") for c in ("GTM", "HND")]).union_all().buffer(0.02)
     return osm3(area, ["GTM", "HND"], "CDC") if os.path.exists(OSM3) else ne_roads(area, "CDC")
 
+def yem_ne():
+    """Yemen: Natural Earth 10m main roads (no OpenStreetMap extract processed yet)."""
+    return ne_roads(gpd.read_file("boundaries/YEM-ADM1.geojson").union_all().buffer(0.02), "YEM")
+
+def ssd_ne():
+    """South Sudan: Natural Earth 10m main roads (no OpenStreetMap extract processed yet)."""
+    return ne_roads(gpd.read_file("boundaries/SSD-ADM1.geojson").union_all().buffer(0.02), "SSD")
+
 def ne_roads(area, country):
     if not os.path.exists(NE_PATH):
         os.makedirs("boundaries", exist_ok=True)
@@ -138,6 +146,8 @@ def main():
     feats = []
     feats += nga_ne()
     feats += cdc_ne()
+    feats += yem_ne()
+    feats += ssd_ne()
     # Schematic Haiti routes are switched off: not accurate enough. Set to True only for a rough sketch.
     for ref, pts in (HAITI.items() if INCLUDE_SCHEMATIC_HAITI else []):
         feats.append({"type": "Feature", "properties": {"country": "HTI", "ref": ref, "schematic": True,
