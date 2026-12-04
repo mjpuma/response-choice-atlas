@@ -87,16 +87,32 @@ def phl_osm():
 
 NE_STATES = ["Borno", "Yobe", "Adamawa", "Gombe", "Bauchi", "Taraba"]
 
+OSM3 = "boundaries/osm_main_roads_nga_gtm_hnd.geojson"
+
+def osm3(area, codes, country):
+    """Main roads from the HOT OpenStreetMap exports, reduced by scripts/osm_main_roads.py and clipped to the case area."""
+    g = gpd.read_file(OSM3)
+    g = g[g.osm_country.isin(codes) & g.intersects(area)].copy()
+    g["geometry"] = g.geometry.intersection(area)
+    out = []
+    for cls, sub in g.groupby("class"):
+        merged = linemerge(shapely.set_precision(sub.geometry.union_all(), 0.001)).simplify(0.002 if cls == "national" else 0.003)
+        for part in getattr(merged, "geoms", [merged]):
+            if part.geom_type == "LineString" and part.length >= (0.01 if cls == "national" else 0.03):
+                out.append({"type": "Feature", "properties": {"country": country, "ref": None, "class": cls, "schematic": False},
+                            "geometry": mapping(part)})
+    return out
+
 def nga_ne():
-    """Northeast Nigeria: Natural Earth 10m roads (main roads only). OpenStreetMap
-    exports could not be downloaded here; replace with the HOT export when available."""
+    """Northeast Nigeria: OpenStreetMap main roads (see osm3); Natural Earth 10m roads if that file is missing."""
     a1 = gpd.read_file("boundaries/NGA-ADM1.geojson")
-    return ne_roads(a1[a1.shapeName.isin(NE_STATES)].union_all().buffer(0.05), "NGA")
+    area = a1[a1.shapeName.isin(NE_STATES)].union_all().buffer(0.05)
+    return osm3(area, ["NGA"], "NGA") if os.path.exists(OSM3) else ne_roads(area, "NGA")
 
 def cdc_ne():
-    """Guatemala and Honduras (Dry Corridor case): Natural Earth 10m main roads, as for Nigeria."""
+    """Guatemala and Honduras (Dry Corridor case): OpenStreetMap main roads, as for Nigeria."""
     area = pd.concat([gpd.read_file(f"boundaries/{c}-ADM1.geojson") for c in ("GTM", "HND")]).union_all().buffer(0.02)
-    return ne_roads(area, "CDC")
+    return osm3(area, ["GTM", "HND"], "CDC") if os.path.exists(OSM3) else ne_roads(area, "CDC")
 
 def ne_roads(area, country):
     if not os.path.exists(NE_PATH):
