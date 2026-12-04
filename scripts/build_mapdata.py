@@ -1,6 +1,5 @@
 """Prepare simplified geometries and decision data for the map page."""
 import json
-import re
 import geopandas as gpd
 import pandas as pd
 from shapely.geometry.polygon import orient
@@ -203,22 +202,11 @@ ssd["ctx"] = ctx_of((("SDN", "Sudan"), ("ETH", "Ethiopia"), ("KEN", "Kenya"), ("
 ssd["borders"] = inner_borders(ssd1)
 ssd["roads"] = [f for f in roads if f["properties"]["country"] == "SSD"]
 # IMF PortWatch ports (port IDs, port-page IDs, names, coordinates), retrieved 4 Dec 2026 from the PortWatch ports
-# database API; see data/portwatch_ports.csv. A case point within about 10 km of a PortWatch port is
-# linked to it (port points only, nearest within about 13 km) instead of drawing a second marker.
+# database API; see data/portwatch_ports.csv. Every port gets its own marker; the page nudges markers apart.
 pw = pd.read_csv("data/portwatch_ports.csv")
 for case, isos in ((hti, ["HTI"]), (phl, ["PHL"]), (cdc, ["GTM", "HND"]), (yem, ["YEM"])):
-    sub, used = pw[pw.iso3.isin(isos)], set()
-    for q in case.get("points", []):
-        n = q["n"].lower()
-        if not re.search(r"\bport\b", n):
-            continue
-        d = ((sub.lon - q["lon"]) ** 2 + (sub.lat - q["lat"]) ** 2) ** 0.5
-        if len(d) and d.min() < 0.12:
-            r = sub.loc[d.idxmin()]
-            q["pw"], q["pwn"] = r.pageid, r.portname
-            used.add(r.portid)
     case["ports"] = [{"id": r.pageid, "n": r.portname, "lon": round(r.lon, 4), "lat": round(r.lat, 4)}
-                     for r in sub.itertuples() if r.portid not in used]
+                     for r in pw[pw.iso3.isin(isos)].itertuples()]
 data = {"HTI": rnd(hti), "PHL": rnd(phl), "NGA": rnd(nga), "CDC": rnd(cdc), "YEM": rnd(yem), "SSD": rnd(ssd), "rows": df[cols].fillna("").to_dict("records")}
 mentions = pd.read_csv("data/mentions.csv").fillna("")
 data["mentions"] = mentions[["mention_id", "decision_id", "preferred", "match", "publisher", "reporter_type",
