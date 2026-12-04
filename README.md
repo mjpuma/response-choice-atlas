@@ -70,6 +70,7 @@ data/coverage_log.csv      per organization: documents searched, used, and what 
 scripts/build_catalog.py   source of truth for the catalog rows; writes data/catalog_pilot.csv
 scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
 scripts/build_acled.py     weekly Haiti conflict counts from a local ACLED export
+scripts/build_acled_nga.py weekly and monthly Borno conflict counts; run locally on the ACLED export, which stays off the repo
 scripts/build_info.py      information items and decision links (all three cases); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/osm_main_roads.py  reduces the HOT road exports for Nigeria, Guatemala and Honduras to main roads; run locally on the downloads

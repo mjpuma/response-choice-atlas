@@ -363,6 +363,11 @@ def main():
             j["acled_hti"] = [{"w": r["week_start"], "n": int(r["events"]), "f": int(r["fatalities"])} for r in csv.DictReader(f)]
     except FileNotFoundError:
         pass
+    try:
+        with open("data/acled_borno_weekly.csv") as f:
+            j["acled_nga"] = [{"w": r["week_start"], "n": int(r["events"]), "f": int(r["fatalities"])} for r in csv.DictReader(f)]
+    except FileNotFoundError:
+        pass
     j["links"] = [{"e": e, "i": i, "r": r} for e, i, r in links]
     json.dump(j, open("site/mapdata.json", "w"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
