@@ -72,6 +72,7 @@ scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
 scripts/build_acled.py     weekly Haiti conflict counts from a local ACLED export
 scripts/build_info.py      information items and decision links (all three cases); run after build_mapdata.py
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
+scripts/osm_main_roads.py  reduces the HOT road exports for Nigeria, Guatemala and Honduras to main roads; run locally on the downloads
 scripts/build_world.py     world outline for the front-page globe (Natural Earth 1:110m); writes site/world.json
 scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson
 scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
@@ -126,8 +127,8 @@ cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
 - The Haiti need layer marks only areas named as IPC Phase 4 concentrations in March 2024 reporting. It is not the IPC map.
 - City locations are approximate.
 - Dry Corridor: El Salvador (in the same framework) and Nicaragua are not coded or mapped. The hatched layer marks the municipalities named in the pre-agreed plans; it is not a map of the Dry Corridor or of need.
-- Nigeria and Dry Corridor roads are Natural Earth main roads only; OpenStreetMap roads could not be downloaded from the build environment. The Nigeria need layer marks Maiduguri and Jere (flooded) and outlines Borno, Adamawa and Yobe (the lean-season nutrition crisis area); it is not a map of need.
+- Nigeria, Guatemala and Honduras roads are OpenStreetMap main roads, reduced from the HOT exports on a local machine with `scripts/osm_main_roads.py`; the full exports (360 MB for Nigeria) are not stored in the repo. The Nigeria need layer marks Maiduguri and Jere (flooded) and outlines Borno, Adamawa and Yobe (the lean-season nutrition crisis area); it is not a map of need.
 
 ## Data sources
 
-Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria and Dry Corridor roads: Natural Earth 10m roads (public domain). Globe: Natural Earth 1:110m countries (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.
+Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria, Guatemala and Honduras roads: © OpenStreetMap contributors (ODbL), via HOT’s Roads (OpenStreetMap Export) datasets on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads). Globe: Natural Earth 1:110m countries (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.
