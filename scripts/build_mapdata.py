@@ -5,10 +5,16 @@ import pandas as pd
 from shapely.geometry.polygon import orient
 from shapely.geometry import MultiPolygon, Polygon
 
+import os
 import shapely
 
+# DETAIL scales every simplification tolerance (1 = the original outline map; 0.3 keeps more coastline detail so the
+# boundaries sit closer to the street basemap). Use it with boundaries downloaded at full detail (FULL=1 get_boundaries.sh).
+DETAIL = float(os.environ.get("DETAIL", "1"))
+PREC = 0.001 if DETAIL >= 1 else 0.0002
+
 def d3wind(g):
-    g = shapely.set_precision(g, 0.001)
+    g = shapely.set_precision(g, PREC)
     parts = [g] if isinstance(g, Polygon) else list(getattr(g, "geoms", []))
     parts = [orient(p, sign=-1.0) for p in parts if isinstance(p, Polygon) and p.area > 2e-5]
     if not parts:
@@ -21,7 +27,7 @@ def load(c, l, tol, keep=None):
     g = gpd.read_file(f"boundaries/{c}-{l}.geojson")[["shapeName", "geometry"]]
     if keep is not None:
         g = g[g.shapeName.isin(keep)]
-    g["geometry"] = g.geometry.simplify(tol, preserve_topology=True).apply(d3wind)
+    g["geometry"] = g.geometry.simplify(tol * DETAIL, preserve_topology=True).apply(d3wind)
     return g[g.geometry.notna()]
 
 
@@ -77,7 +83,7 @@ def feats(g, c, lvl, extra=None):
 
 def rnd(o):
     if isinstance(o, float):
-        return round(o, 3)
+        return round(o, 3 if DETAIL >= 1 else 4)
     if isinstance(o, list):
         return [rnd(x) for x in o]
     if isinstance(o, dict):
@@ -213,6 +219,6 @@ data["mentions"] = mentions[["mention_id", "decision_id", "preferred", "match", 
                              "source_title", "source_url", "source_date", "passage", "reports"]].to_dict("records")
 data["shocks"] = pd.read_csv("data/shocks.csv").fillna("").to_dict("records")
 s = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-open("site/mapdata.json", "w").write(s)
+open("data/mapdata.json", "w").write(s)  # build_info.py adds the information layer and splits it into site/data/
 print(len(s) // 1024, "KB")
 print({k: len(v) for k, v in counts.items()})

@@ -78,13 +78,15 @@ scripts/dedupe_rule.py     fixed rule that flags possible duplicate decisions
 scripts/build_acled.py     weekly Haiti conflict counts from a local ACLED export
 scripts/build_acled_nga.py weekly and monthly Borno conflict counts; run locally on the ACLED export, which stays off the repo
 scripts/build_acled_yem_ssd.py weekly conflict counts for Yemen and South Sudan's four flood-hit states; run locally, as above
-scripts/build_info.py      information items and decision links (all three cases); run after build_mapdata.py
+scripts/build_info.py      information items and decision links; run after build_mapdata.py; splits the map data into site/data/
 scripts/get_boundaries.sh  downloads admin boundaries (geoBoundaries gbOpen) into boundaries/
 scripts/osm_main_roads.py  reduces the HOT road exports for Nigeria, Guatemala and Honduras to main roads; run locally on the downloads
 scripts/build_world.py     world outline for the front-page globe (Natural Earth 1:110m); writes site/world.json
 scripts/build_roads.py     main roads from OpenStreetMap (HDX extracts for Haiti and the Philippines); writes data/roads.geojson
-scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes site/mapdata.json
-site/index.html            map and timeline page (d3), reads site/mapdata.json
+scripts/build_mapdata.py   simplifies boundaries and joins decisions; writes data/mapdata.json (DETAIL=0.3 keeps more coastline detail)
+site/index.html            map and timeline page: MapLibre GL street basemap with the atlas layers on top, d3 for the timeline and globe
+site/data/                 common.json (decisions, sources, information items) and one geometry file per case, so a phone loads only the case it opens
+site/vendor/               MapLibre GL JS 5.24.1, d3 7.9.0 and the right-to-left text plugin, served with the page (licenses alongside)
 assets/                    logo (ResponseChoiceAtlas.png, and a lighter ResponseChoiceAtlas.webp for the web)
 ```
 
@@ -108,6 +110,7 @@ python scripts/build_roads.py
 python scripts/build_mapdata.py
 python scripts/build_info.py
 cd site && python -m http.server 8000   # open http://localhost:8000/#haiti
+# finer boundaries for the street map: FULL=1 bash scripts/get_boundaries.sh, then DETAIL=0.3 python scripts/build_mapdata.py and python scripts/build_info.py
 ```
 
 ## Schema (main fields)
@@ -153,5 +156,7 @@ Both repositories are exploratory research outputs, not operational guidance. Th
 ## Data sources
 
 Ports: [IMF PortWatch](https://portwatch.imf.org/) ports database (port IDs, port-page IDs, names and locations), queried from its public API on 4 December 2026 and stored in `data/portwatch_ports.csv`. The Haiti, Philippines, Dry Corridor and Yemen maps show these ports, and each links to its PortWatch page with daily port calls and trade estimates. Those series start in 2019, so they cannot show the 2017 Yemen blockade. Nigeria's map area and South Sudan have no seaports.
+
+Basemap: [OpenFreeMap](https://openfreemap.org) vector tiles (no key needed), built from [OpenMapTiles](https://openmaptiles.org) and © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Place names are shown as OpenStreetMap records them locally (French for Haiti, Spanish for Guatemala and Honduras, Arabic with English below for Yemen). Each visitor's browser requests these tiles from OpenFreeMap. If they cannot load, the page shows the outline map drawn from the boundaries below.
 
 Boundaries: [geoBoundaries](https://www.geoboundaries.org/) gbOpen (CC BY 4.0). Haiti roads: © OpenStreetMap contributors (ODbL), via the HDX dataset “Haiti - Roads and Road Codes”. Philippine roads: © OpenStreetMap contributors (ODbL), via HOT’s “Philippines Roads (OpenStreetMap Export)” on HDX. Nigeria, Guatemala, Honduras, Yemen and South Sudan roads: © OpenStreetMap contributors (ODbL), via HOT’s Roads (OpenStreetMap Export) datasets on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads, hotosm_yem_roads, hotosm_ssd_roads). Globe: Natural Earth 1:110m countries (public domain). Decision sources are listed per row in `data/catalog_pilot.csv`.

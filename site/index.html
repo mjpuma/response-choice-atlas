@@ -10,7 +10,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Response Choice Atlas logo: a globe and compass over a landscape with a signpost, market stall, cattle and grain">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a survey sheet for program staff and donors; plain, exact, calm.
@@ -30,7 +30,9 @@ h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
 .switch a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
 .switch a[aria-current=true]{background:var(--ink);color:var(--bg)}.switch a:focus-visible,button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-.mkl{display:flex;flex-direction:column;gap:6px}.mkl>span{display:flex;align-items:center;gap:9px}.mkl svg{flex:none;width:22px}.mapbox{position:relative;background:var(--sea);min-height:560px}#map path,#map circle{vector-effect:non-scaling-stroke}.mapbox svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.mkl{display:flex;flex-direction:column;gap:6px}.mkl>span{display:flex;align-items:center;gap:9px}.mkl svg{flex:none;width:22px}.mapbox{position:relative;background:var(--sea);min-height:560px}#map path,#map circle{vector-effect:non-scaling-stroke}.mapbox>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#gl{position:absolute;inset:0}.pwm{pointer-events:auto;cursor:pointer}
+.basenote{position:absolute;top:8px;left:8px;margin:0;font-size:12px;background:var(--land);color:var(--mute);padding:3px 8px;border-radius:4px;opacity:.92}
+.maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-scale{border-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--land) 85%,transparent);font:700 12px Overpass,system-ui,sans-serif}
 .legend{padding:20px;border-left:1.5px solid var(--ink);display:flex;flex-direction:column;gap:16px;background:var(--bg)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.kpis b{display:block;font-size:30px;line-height:1;font-weight:800}.kpis span{font-size:13px;color:var(--mute)}
 .key{display:grid;gap:7px;font-size:14px}.key label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:28px}
@@ -83,7 +85,7 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 </div><figure class="globe"><svg id="globe" role="group" aria-label="Globe: select a highlighted country to open its case"></svg><figcaption>Drag to turn. Select a dot to open its case.</figcaption></figure></div></header>
 
 <section class="sheet" aria-label="Map">
-<div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Map of documented decisions"></svg><div class="tip" id="tip"></div><div class="pwcard" id="pwcard"></div></div>
+<div class="mapbox" id="mapbox"><div id="gl" role="img" aria-label="Map of documented decisions"></div><svg id="map" aria-hidden="false"></svg><p class="basenote" id="basenote" hidden>Street map unavailable here; showing the outline map.</p><div class="tip" id="tip"></div><div class="pwcard" id="pwcard"></div></div>
 <aside class="legend">
 <div class="kpis" id="kpis"></div>
 <div class="key" id="key"></div>
@@ -151,10 +153,10 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 </div></section>
 
 <footer class="band" style="padding-top:0"><div class="wrap note">
-<p>Ports: IMF PortWatch ports database (port IDs, names and locations; AIS vessel data via the UN Global Platform), retrieved 4 December 2026; each port links to its PortWatch page. Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Nigeria context: Maiduguri and Jere, about 40% flooded (hatched), and Borno, Adamawa and Yobe, the states in the lean-season nutrition crisis (outline). Point and city locations are approximate. Dry Corridor context: municipalities named in the 2025 and 2026 pre-agreed anticipatory action plans (hatched): Jocotán and Camotán (2025) and San Luis Jilotepeque and San Pedro Pinula (2026) in Guatemala; Texiguat, Vado Ancho, Curarén, Alubarén and Reitoca in Honduras. Nigeria, Guatemala, Honduras, Yemen and South Sudan roads: © OpenStreetMap contributors (ODbL), via the HOT exports on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads, hotosm_yem_roads, hotosm_ssd_roads), main roads only. Companion model: <a href="https://github.com/mjpuma/TherapeuticProvisioning">TherapeuticProvisioning</a>, which uses five of these cases as settings. Roads: © OpenStreetMap contributors (ODbL), via HDX “Haiti - Roads and Road Codes” and HOT’s “Philippines Roads (OpenStreetMap Export)”. Conflict events: ACLED (Armed Conflict Location &amp; Event Data), www.acleddata.com, downloaded 3 and 4 December 2026; weekly counts only. Disaster impact figures: EM-DAT, UCLouvain / CRED, Brussels, accessed 3 December 2026, www.emdat.be. Updated 3 December 2026.</p>
+<p>Ports: IMF PortWatch ports database (port IDs, names and locations; AIS vessel data via the UN Global Platform), retrieved 4 December 2026; each port links to its PortWatch page. Basemap: OpenFreeMap, built from OpenMapTiles; map data © OpenStreetMap contributors (ODbL); place names as OpenStreetMap records them locally. Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Nigeria context: Maiduguri and Jere, about 40% flooded (hatched), and Borno, Adamawa and Yobe, the states in the lean-season nutrition crisis (outline). Point and city locations are approximate. Dry Corridor context: municipalities named in the 2025 and 2026 pre-agreed anticipatory action plans (hatched): Jocotán and Camotán (2025) and San Luis Jilotepeque and San Pedro Pinula (2026) in Guatemala; Texiguat, Vado Ancho, Curarén, Alubarén and Reitoca in Honduras. Nigeria, Guatemala, Honduras, Yemen and South Sudan roads: © OpenStreetMap contributors (ODbL), via the HOT exports on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads, hotosm_yem_roads, hotosm_ssd_roads), main roads only. Companion model: <a href="https://github.com/mjpuma/TherapeuticProvisioning">TherapeuticProvisioning</a>, which uses five of these cases as settings. Roads: © OpenStreetMap contributors (ODbL), via HDX “Haiti - Roads and Road Codes” and HOT’s “Philippines Roads (OpenStreetMap Export)”. Conflict events: ACLED (Armed Conflict Location &amp; Event Data), www.acleddata.com, downloaded 3 and 4 December 2026; weekly counts only. Disaster impact figures: EM-DAT, UCLouvain / CRED, Brussels, accessed 3 December 2026, www.emdat.be. Updated 3 December 2026.</p>
 </div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="vendor/d3.min.js"></script><script src="vendor/maplibre-gl.js"></script>
 <script>{
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CASES={haiti:{code:'HTI',name:'Haiti',shock:'2024-02-29',shockLabel:'Offensive begins 29 Feb',dom:['2024-02-20','2024-07-05'],
@@ -189,8 +191,8 @@ let gJust=0;document.addEventListener('click',e=>{const a=e.target.closest('abbr
  gtip.style.left=Math.max(12,Math.min(r.left,vw-w-12))+'px';const h=gtip.offsetHeight;gtip.style.top=(r.bottom+6+h>innerHeight-8?Math.max(8,r.top-h-6):r.bottom+6)+'px'},true);
 addEventListener('scroll',()=>{if(Date.now()-gJust>400)gtip.style.display='none'},{passive:true});
 document.getElementById('gloss').innerHTML=Object.entries(GLOSS).sort((a,b)=>a[0].localeCompare(b[0],'en',{sensitivity:'base'})).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-let D=null,cur=null,zoomT=d3.zoomIdentity,picked=null;
-const show={act:true,need:true,pts:true,cities:true,roads:true,ports:true};
+let D=null,cur=null,picked=null;
+const show={act:true,need:true,pts:true,cities:true,roads:true,ports:true,detail:false};
 const PWURL=id=>`https://portwatch.imf.org/pages/${id}`;
 // [name, lon, lat, tier]: tier 1 always shown, tier 2 once zoomed in. Locations approximate.
 const CITIES={haiti:[['Port-au-Prince',-72.338,18.540,1],['Cap-Haïtien',-72.198,19.759,1],['Gonaïves',-72.689,19.447,1],['Les Cayes',-73.750,18.193,1],
@@ -205,7 +207,7 @@ const CITIES={haiti:[['Port-au-Prince',-72.338,18.540,1],['Cap-Haïtien',-72.198
   ['Quetzaltenango',-91.518,14.845,2],['Cobán',-90.370,15.470,2],['Huehuetenango',-91.471,15.319,2],['Jocotán',-89.389,14.819,2],['Danlí',-86.574,14.031,2],['Santa Rosa de Copán',-88.779,14.767,2],['Gracias',-88.582,14.590,2],['Yuscarán',-86.851,13.944,2]],
  philippines:[['Manila',120.984,14.599,1],['Cebu City',123.885,10.316,1],['Davao City',125.609,7.066,1],['Tuguegarao',121.727,17.613,1],
  ['Baler',121.562,15.759,2],['Ilagan',121.889,17.148,2],['Legazpi',123.734,13.139,2],['Virac',124.234,13.581,2],['Tacloban',125.004,11.244,2],['Iloilo City',122.562,10.720,2],['Cagayan de Oro',124.647,8.482,2],['Zamboanga',122.079,6.921,2]]};
-const map=d3.select('#map'),tip=document.getElementById('tip'),pwcard=document.getElementById('pwcard');
+const tip=document.getElementById('tip'),pwcard=document.getElementById('pwcard');
 document.getElementById('mapbox').addEventListener('click',e=>{const m=e.target.closest('.pwm');if(e.target.closest('#pwcard')&&!e.target.closest('button'))return;if(!m){pwcard.style.display='none';return}
  e.stopPropagation();const box=document.getElementById('mapbox').getBoundingClientRect(),r=m.getBoundingClientRect();
  pwcard.innerHTML=`<button aria-label="Close">×</button><b>${esc(m.dataset.pwn)}</b><br><span style="color:var(--mute)">Daily port calls and trade estimates from AIS ship tracking, since 2019</span><br><a class="go" href="${PWURL(m.dataset.pw)}" target="_blank" rel="noopener">Open in IMF PortWatch ↗</a>`;
@@ -223,67 +225,115 @@ function keyHTML(k){const need=k==='haiti'?'Named IPC Phase 4 concentration area
  ${k==='drycorridor'?'':`<label><input type="checkbox" data-l="pts" ${show.pts?'checked':''}>`}${k==='drycorridor'?'':k==='haiti'?`<span class="mkl"><span>${markSVG('conflict')}Blocked or closed: Martissant road, port, airport</span><span>${markSVG('entry')}Alternative entry: Cap-Haïtien</span></span>`:k==='nigeria'?`<span class="mkl"><span>${markSVG('conflict')}Alau Dam failure</span><span>${markSVG('entry')}Dikwa: therapeutic food airlifted</span></span>`:k==='yemen'?`<span class="mkl"><span>${markSVG('conflict')}Closed from 6 November: Al Hudaydah and Saleef ports, Sanaa airport</span><span>${markSVG('entry')}Reopened 12 November: Aden</span></span>`:k==='southsudan'?`<span class="mkl"><span>${markSVG('entry')}Renk: entry point from Sudan; cholera declared 28 October</span></span>`:`<span class="mkl"><span>${markSVG('landfall')}Landfall point</span></span>`}${k==='drycorridor'?'':'</label>'}
  ${(D[CASES[k].code].ports||[]).length?`<label><input type="checkbox" data-l="ports" ${show.ports?'checked':''}><span class="mkl"><span>${markSVG('port')}<span>Ports in IMF PortWatch: tap a blue anchor for daily port calls since 2019${k==='yemen'?' (not the 2017 blockade)':''}</span></span></span></label>`:''}
  ${(D[CASES[k].code].roads||[]).length?`<label><input type="checkbox" data-l="roads" ${show.roads?'checked':''}><span class="sw" style="border:0;height:4px;background:var(--road);border-radius:2px"></span>${k==='haiti'?'National routes (bold) and departmental roads':k==='nigeria'?'Federal trunk roads (bold) and state primary roads':k==='drycorridor'?'Trunk and primary roads (bold), secondary roads':k==='yemen'?'Trunk roads (bold) and primary roads':k==='southsudan'?'Trunk and primary roads (bold), secondary roads':'Trunk roads and expressways (bold), primary roads'}</label>`:''}
- <label><input type="checkbox" data-l="cities" ${show.cities?'checked':''}><span class="sw" style="border:0;width:22px;font-size:12px;font-weight:700;line-height:14px;text-align:center">Aa</span>Main cities (more appear as you zoom in)</label>`}
-function draw(){if(!D)return;const k=cur,C=CASES[k],G=D[C.code],box=document.getElementById('mapbox');
- const W=box.clientWidth,H=box.clientHeight;map.attr('viewBox',`0 0 ${W} ${H}`);
- const base=G.fit||G.adm1,fit={type:'FeatureCollection',features:base};
- const pr=d3.geoMercator().fitExtent([[18,18],[W-18,H-18]],fit),path=d3.geoPath(pr);
+ <label><input type="checkbox" data-l="cities" ${show.cities?'checked':''}><span class="sw" style="border:0;width:22px;font-size:12px;font-weight:700;line-height:14px;text-align:center">Aa</span>${glMode==='ofm'?'Route numbers (place names come from the street map)':'Main cities (more appear as you zoom in)'}</label>
+ ${glMode==='ofm'?`<label><input type="checkbox" data-l="detail" ${show.detail?'checked':''}><span class="sw" style="background:linear-gradient(135deg,#cfe6c4 0 50%,#e8e2d6 50%)"></span>More map detail (land cover, buildings)</label>`:''}`}
+// Basemap: MapLibre GL with OpenFreeMap vector tiles (OpenStreetMap data, no key). Place names are shown as OSM records them
+// locally (French for Haiti, Spanish for the Dry Corridor, Arabic with English below for Yemen). If the tiles cannot load,
+// the map falls back to the plain outline map drawn from the atlas's own boundaries. Decision, need, road and border layers
+// are MapLibre layers under the basemap's place names; markers, port anchors and road shields are an SVG overlay.
+// A later step can add per-case Protomaps (PMTiles) files as a fallback between the two.
+const OFM='https://tiles.openfreemap.org/styles/';
+let gl=null,glMode='none',tileOK=false,glCase=null,userMoved=false,lastStyle='';
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const isDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const styleURL=()=>OFM+(show.detail?'liberty':isDark()?'dark':'positron');
+const plainStyle=()=>({version:8,sources:{},layers:[{id:'sea',type:'background',paint:{'background-color':css('--sea')}}]});
+const LBL=['case',['all',['has','name:nonlatin'],['has','name_en'],['!=',['get','name'],['get','name_en']]],
+ ['format',['get','name'],{},'\n',{},['get','name_en'],{'font-scale':.82}],['coalesce',['get','name'],['get','name:latin'],['get','name_en']]];
+function localize(){if(glMode!=='ofm')return;for(const l of gl.getStyle().layers){if(l.type!=='symbol')continue;const tf=JSON.stringify(gl.getLayoutProperty(l.id,'text-field')||'');
+ if(/name/.test(tf)&&!/housenumber|"ref"/.test(tf))gl.setLayoutProperty(l.id,'text-field',LBL)}}
+function patterns(){const mk=(id,fn)=>{if(gl.hasImage(id))gl.removeImage(id);const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.strokeStyle=x.fillStyle=css('--brown');fn(x);gl.addImage(id,x.getImageData(0,0,16,16),{pixelRatio:2})};
+ mk('rca-hatch',x=>{x.lineWidth=3;x.beginPath();for(const o of [-16,0,16]){x.moveTo(o,16);x.lineTo(o+16,0)}x.stroke()});
+ mk('rca-dots',x=>{x.beginPath();x.arc(7,7,2.6,0,7);x.fill()})}
+function baseFail(){if(glMode!=='ofm'||tileOK)return;glMode='plain';lastStyle='plain';gl.setStyle(plainStyle());document.getElementById('basenote').hidden=false}
+function initGL(){if(!window.maplibregl)return;
+ try{maplibregl.setRTLTextPlugin('vendor/mapbox-gl-rtl-text.js',true)}catch(e){}
+ glMode='ofm';lastStyle=styleURL();
+ try{gl=new maplibregl.Map({container:'gl',style:lastStyle,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,maxPitch:0,renderWorldCopies:false,fadeDuration:0})}catch(e){glMode='none';document.getElementById('pick').innerHTML='<p class="note">This browser cannot draw the map (WebGL is off). The timeline and table below still work.</p>';return}
+ gl.touchZoomRotate.disableRotation();gl.keyboard.disableRotation();
+ gl.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+ gl.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+ setTimeout(baseFail,9000);
+ gl.on('data',e=>{if(e.dataType==='source'&&e.tile&&!String(e.sourceId).startsWith('rca-'))tileOK=true});
+ gl.on('error',e=>{if(!tileOK&&glMode==='ofm'&&!String(e.sourceId||'').startsWith('rca-'))setTimeout(baseFail,1500)});
+ gl.on('style.load',()=>{localize();patterns();glCase=null;if(D&&cur)keyKey();draw()});
+ gl.on('move',overlay);gl.on('movestart',e=>{pwcard.style.display='none';if(e.originalEvent)userMoved=true});
+ gl.on('mousemove','rca-act',e=>{const f=actF[e.features[0].properties._i];if(!f)return;const r=box().getBoundingClientRect();gl.getCanvas().style.cursor='pointer';
+  tip.textContent=`${f.properties.n}: ${f.properties.ids.length} decision${f.properties.ids.length>1?'s':''}`;tip.style.left=Math.min(e.point.x+12,r.width-270)+'px';tip.style.top=(e.point.y+12)+'px';tip.style.opacity=1});
+ gl.on('mouseleave','rca-act',()=>{tip.style.opacity=0;gl.getCanvas().style.cursor=''});
+ gl.on('click','rca-act',e=>{const f=actF[e.features[0].properties._i];if(!f)return;picked=f;pick(f);gl.setFilter('rca-picked',['==',['get','_i'],e.features[0].properties._i])});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle)}
+window.__atlas=()=>({glMode,gl});
+function restyle(){if(glMode!=='ofm'){if(gl&&glMode==='plain'){gl.setStyle(plainStyle())}return}const u=styleURL();if(u!==lastStyle){lastStyle=u;gl.setStyle(u)}}
+const box=()=>document.getElementById('mapbox');
+let actF=[],G=null;
+function bounds(G){const b=d3.geoBounds({type:'FeatureCollection',features:G.fit||G.adm1});return [[b[0][0],b[0][1]],[b[1][0],b[1][1]]]}
+const fc=(fs,extra)=>({type:'FeatureCollection',features:fs.map((f,i)=>({type:'Feature',geometry:f.geometry,properties:extra?extra(f,i):{}}))});
+function draw(){if(!D||!gl||!D[CASES[cur].code])return;const k=cur;G=D[CASES[k].code];
+ if(!gl.isStyleLoaded()){gl.once('idle',draw);return}
+ for(const l of [...gl.getStyle().layers])if(l.id.startsWith('rca-'))gl.removeLayer(l.id);
+ for(const s of Object.keys(gl.getStyle().sources))if(s.startsWith('rca-'))gl.removeSource(s);
+ const plain=glMode!=='ofm',before=plain?undefined:gl.getStyle().layers.find(l=>l.type==='symbol')?.id;
+ const add=(id,data,layer)=>{gl.addSource(id,{type:'geojson',data,tolerance:.2});gl.addLayer({id,source:id,...layer},before)};
+ if(glCase!==k){glCase=k;userMoved=false;const bb=bounds(G),cam=gl.cameraForBounds(bb,{padding:18});
+  const z0=cam?cam.zoom:4,dx=(bb[1][0]-bb[0][0])*.6+1,dy=(bb[1][1]-bb[0][1])*.6+1;
+  gl.setMaxBounds(null);gl.setMinZoom(Math.max(0,z0-1));gl.setMaxZoom(plain?z0+3.6:17);gl.jumpTo(cam||{center:[0,0],zoom:2});gl.fitZoom=z0;
+  gl.setMaxBounds([[bb[0][0]-dx,bb[0][1]-dy],[bb[1][0]+dx,bb[1][1]+dy]])}
+ // on the street map, shading fades as you zoom in so streets and names read through it
+ const fade=v=>plain?v:['interpolate',['linear'],['zoom'],gl.fitZoom+1,v,gl.fitZoom+5,typeof v==='number'?v*.4:['*',.4,v]];
  const all=[...(G.adm3||[]),...(G.adm2||[]),...G.adm1].filter(f=>f.properties.ids.length);
  const mx=d3.max(all,f=>f.properties.ids.length)||1,op=d3.scaleLinear([1,mx],[.3,.85]);
- map.html(`<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--brown)" stroke-width="2"/></pattern><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="var(--brown)"/></pattern></defs><g id="z"></g>`);
- const z=map.select('#z');
- z.append('g').attr('pointer-events','none').selectAll('path').data(G.ctx||[]).join('path').attr('d',path).attr('fill','var(--land)').attr('stroke','var(--mute)').attr('stroke-width',.8).attr('vector-effect','non-scaling-stroke');
- z.append('g').selectAll('path').data(G.adm1).join('path').attr('d',path).attr('fill','var(--land)').attr('stroke','none');
- z.append('g').selectAll('path').data(k==='haiti'?G.adm3:G.adm2).join('path').attr('d',path).attr('fill','var(--land)').attr('stroke','var(--rule)').attr('stroke-width',.6);
+ if(plain){add('rca-ctx',fc(G.ctx||[]),{type:'fill',paint:{'fill-color':css('--land'),'fill-outline-color':css('--mute')}});
+  add('rca-land',fc(G.adm1),{type:'fill',paint:{'fill-color':css('--land')}})}
+ add('rca-sub',fc(k==='haiti'?G.adm3:G.adm2),{type:'line',paint:{'line-color':css(plain?'--rule':'--mute'),'line-width':.6,'line-opacity':plain?1:.45}});
  const needF=k==='haiti'?[...G.adm3.filter(f=>f.properties.ipc),...G.adm1.filter(f=>f.properties.ipc)]:k==='nigeria'?G.adm2.filter(f=>f.properties.flood):k==='drycorridor'?G.adm2.filter(f=>f.properties.aa):k==='yemen'?[]:k==='southsudan'?G.adm1.filter(f=>f.properties.hit):G.adm1.filter(f=>f.properties.kal);
- if(show.need){z.append('g').selectAll('path').data(needF).join('path').attr('d',path).attr('fill',k==='philippines'?'url(#dots)':'url(#hatch)').attr('opacity',.55).attr('pointer-events','none');
-}
- if(show.act){const order=[...G.adm1,...(G.adm2||[]),...(G.adm3||[])].filter(f=>f.properties.ids.length);
-  z.append('g').selectAll('path').data(order).join('path').attr('d',path).attr('fill','var(--mag)').attr('fill-opacity',f=>op(f.properties.ids.length)*(f.properties.lvl==='ADM1'?.6:1))
-   .attr('stroke',f=>f===picked?'var(--ink)':'#fff').attr('stroke-width',f=>f===picked?2.5:.8).style('cursor','pointer')
-   .on('mousemove',(e,f)=>{const r=box.getBoundingClientRect();tip.textContent=`${f.properties.n}: ${f.properties.ids.length} decision${f.properties.ids.length>1?'s':''}`;tip.style.left=Math.min(e.clientX-r.left+12,W-270)+'px';tip.style.top=(e.clientY-r.top+12)+'px';tip.style.opacity=1})
-   .on('mouseleave',()=>tip.style.opacity=0).on('click',(e,f)=>{picked=f;pick(f);draw()})}
- if(show.roads&&G.roads){const R=G.roads.filter(f=>f.geometry),rd=(fs,w,c)=>z.append('g').attr('pointer-events','none').selectAll('path').data(fs).join('path').attr('d',path).attr('fill','none').attr('stroke',c).attr('stroke-width',w).attr('vector-effect','non-scaling-stroke').attr('stroke-linecap','round').attr('stroke-linejoin','round');
-  const dep=R.filter(f=>f.properties.class==='departmental'),nat=R.filter(f=>f.properties.class!=='departmental');
-  rd(dep,1,'var(--road)').attr('opacity',.5);rd(nat,3.8,'var(--land)').attr('opacity',.85);rd(nat,k==='haiti'?2.1:1.8,'var(--road)')}
- z.append('g').selectAll('path').data(G.borders||[]).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--brown)').attr('stroke-width',1.1).attr('stroke-linejoin','round').attr('pointer-events','none');
- if(show.need&&(k==='nigeria'||k==='philippines'))z.append('g').selectAll('path').data(k==='nigeria'?(G.bay_line||[]):(G.cerf_line||[])).join('path').attr('d',path).attr('fill','none').attr('stroke','var(--teal)').attr('stroke-width',2).attr('stroke-linejoin','round').attr('pointer-events','none');
- const mg=map.append('g'),cg=map.append('g').attr('pointer-events','none'),sg=map.append('g').attr('pointer-events','none');
- function placeScale(t){const a=pr.invert(t.invert([W/2-50,H/2])),b=pr.invert(t.invert([W/2+50,H/2])),kpp=d3.geoDistance(a,b)*6371/100;
-  const max=kpp*110,e=10**Math.floor(Math.log10(max)),nice=[5,2,1].map(m=>m*e).find(v=>v<=max),L=nice/kpp,x=14,y=H-16;
-  sg.html(`<rect x="${x-6}" y="${y-22}" width="${L+12+46}" height="30" rx="4" fill="var(--land)" opacity=".85"/><path d="M${x},${y-5}V${y}H${(x+L).toFixed(1)}V${y-5}" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M${(x+L/2).toFixed(1)},${y-3}V${y}" stroke="var(--ink)" stroke-width="1.5"/><text x="${(x+L+6).toFixed(1)}" y="${y+1}" font-size="12" font-weight="700" fill="var(--ink)">${nice>=1?nice:nice*1000} ${nice>=1?'km':'m'}</text>`)}
- function placeMarks(t){const xy=d=>{const [px,py]=pr([d.lon,d.lat]);return [t.applyX(px),t.applyY(py)]};
-  const P=show.pts?G.points:[],fixed=P.map(xy);
-  const A=(show.ports?(G.ports||[]):[]).map(d=>{const [x,y]=xy(d);return {d,x0:x,y0:y,x,y}});
-  // nudge port anchors off the case markers and off each other, so every port stays visible and tappable
-  const R=19;for(let it=0;it<40;it++){let moved=false;
-   for(const a of A){for(const [fx,fy] of fixed){let dx=a.x-fx,dy=a.y-fy,dd=Math.hypot(dx,dy);if(dd<R){if(dd<.5){dx=-.6;dy=-.8;dd=1}const k=(R-dd)/dd;a.x+=dx*k;a.y+=dy*k;moved=true}}}
-   for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j];let dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd<R){if(dd<.5){dx=.8;dy=-.6;dd=1}const k=(R-dd)/dd/2;a.x-=dx*k;a.y-=dy*k;b.x+=dx*k;b.y+=dy*k;moved=true}}
-   if(!moved)break}
-  const pts=P.map((d,i)=>`<g transform="translate(${fixed[i][0].toFixed(1)},${fixed[i][1].toFixed(1)})">${markPath(d.k)}<title>${esc(d.n)}</title></g>`);
-  const prt=A.map(a=>{const off=Math.hypot(a.x-a.x0,a.y-a.y0)>3;return (off?`<path d="M${a.x0.toFixed(1)},${a.y0.toFixed(1)}L${a.x.toFixed(1)},${a.y.toFixed(1)}" stroke="var(--pw)" stroke-width="1.3" fill="none"/><circle cx="${a.x0.toFixed(1)}" cy="${a.y0.toFixed(1)}" r="2.2" fill="var(--pw)"/>`:'')+
-   `<g class="pwm" data-pw="${a.d.id}" data-pwn="${esc(a.d.n)}" transform="translate(${a.x.toFixed(1)},${a.y.toFixed(1)})">${markPath('port')}<title>${esc(a.d.n)}: open in IMF PortWatch</title></g>`});
-  mg.html(pts.join('')+prt.join(''))}
- const over=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
- function placeCities(t){
-  const maxTier=t.k>=1.8?2:1,placed=[[0,H-46,190,46]],marks=[...(show.pts?G.points:[]),...(show.ports?(G.ports||[]):[])].map(d=>{const [x,y]=pr([d.lon,d.lat]);return [t.applyX(x)-10,t.applyY(y)-10,20,20]});
-  const cities=show.cities?CITIES[k]:[],shields=show.roads?(G.roads||[]).filter(f=>f.properties.shield):[];
-  const items=[...cities.filter(c=>c[3]===1).map(c=>({c})),...shields.map(f=>({f})),...cities.filter(c=>c[3]===2&&maxTier>=2).map(c=>({c}))];
-  const fits=b=>!(b[0]<2||b[0]+b[2]>W-2||b[1]<2||b[1]+b[3]>H-2)&&!placed.some(q=>over(q,b))&&!marks.some(m=>over(m,b));
-  let out='';
-  for(const it of items){
-   if(it.f){const [lon,lat]=it.f.properties.shield,[px,py]=pr([lon,lat]),x=t.applyX(px),y=t.applyY(py),b=[x-16,y-10,32,20];
-    if(!fits(b))continue;placed.push(b);
-    out+=`<rect x="${(x-16).toFixed(1)}" y="${(y-10).toFixed(1)}" width="32" height="20" rx="5" fill="var(--road)" stroke="var(--land)" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${esc(it.f.properties.ref)}</text>`;continue}
-   const [n,lon,lat,tier]=it.c,[px,py]=pr([lon,lat]),x=t.applyX(px),y=t.applyY(py);if(x<4||y<4||x>W-4||y>H-4)continue;
-   const fs=tier===1?13:12,w=n.length*fs*.58+6,h=fs+4;
-   const opts=[[x+6,y-h/2,'start'],[x-6-w,y-h/2,'end'],[x-w/2,y-h-5,'middle'],[x-w/2,y+5,'middle'],[x+16,y-h-8,'start'],[x-16-w,y-h-8,'end'],[x+16,y+8,'start'],[x-16-w,y+8,'end'],[x-w/2,y-h-20,'middle'],[x-w/2,y+20,'middle']];
-   let ok=null;for(const o of opts){const b=[o[0],o[1],w,h];if(fits(b)){ok=o;placed.push(b);break}}
-   out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tier===1?3.2:2.5}" fill="var(--ink)" stroke="var(--land)" stroke-width="1.2"/>`;
-   if(ok){const tx=ok[2]==='start'?ok[0]+2:ok[2]==='end'?ok[0]+w-2:ok[0]+w/2;
-    out+=`<text x="${tx.toFixed(1)}" y="${(ok[1]+h-4).toFixed(1)}" text-anchor="${ok[2]}" font-size="${fs}" font-weight="${tier===1?700:500}" fill="var(--ink)" stroke="var(--land)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(n)}</text>`}}
-  cg.html(out)}
- const zm=d3.zoom().scaleExtent([1,10]).on('zoom',e=>{const t=e.transform;pwcard.style.display='none';zoomT=t;z.attr('transform',t);map.select('#hatch').attr('patternTransform',`scale(${1/t.k}) rotate(45)`);map.select('#dots').attr('patternTransform',`scale(${1/t.k})`);placeMarks(t);placeCities(t);placeScale(t)});map.call(zm).call(zm.transform,zoomT)}
+ actF=show.act?[...G.adm1,...(G.adm2||[]),...(G.adm3||[])].filter(f=>f.properties.ids.length):[];
+ const aop=plain?1:.85,pi=actF.indexOf(picked);
+ add('rca-act',fc(actF,(f,i)=>({_i:i,op:op(f.properties.ids.length)*(f.properties.lvl==='ADM1'?.6:1)*aop})),{type:'fill',paint:{'fill-color':'#d6127e','fill-opacity':fade(['get','op'])}});
+ gl.addLayer({id:'rca-actline',source:'rca-act',type:'line',paint:{'line-color':'#fff','line-width':.8,'line-opacity':plain?1:.8}},before);
+ if(show.need&&needF.length)add('rca-need',fc(needF),{type:'fill',paint:{'fill-pattern':k==='philippines'?'rca-dots':'rca-hatch','fill-opacity':fade(.6)}});
+ if(show.roads&&G.roads){const R=G.roads.filter(f=>f.geometry),dep=R.filter(f=>f.properties.class==='departmental'),nat=R.filter(f=>f.properties.class!=='departmental');
+  const ln={'line-cap':'round','line-join':'round'};
+  add('rca-dep',fc(dep),{type:'line',layout:ln,paint:{'line-color':css('--road'),'line-width':1,'line-opacity':.5}});
+  add('rca-nat',fc(nat),{type:'line',layout:ln,paint:{'line-color':css('--land'),'line-width':3.8,'line-opacity':.85}});
+  gl.addLayer({id:'rca-natc',source:'rca-nat',type:'line',layout:ln,paint:{'line-color':css('--road'),'line-width':k==='haiti'?2.1:1.8}},before)}
+ add('rca-borders',fc(G.borders||[]),{type:'line',layout:{'line-join':'round'},paint:{'line-color':css('--brown'),'line-width':1.1}});
+ if(show.need&&(k==='nigeria'||k==='philippines'))add('rca-teal',fc(k==='nigeria'?(G.bay_line||[]):(G.cerf_line||[])),{type:'line',layout:{'line-join':'round'},paint:{'line-color':css('--teal'),'line-width':2}});
+ gl.addLayer({id:'rca-picked',source:'rca-act',type:'line',filter:['==',['get','_i'],pi],paint:{'line-color':css('--ink'),'line-width':2.5}},before);
+ overlay()}
+function refit(){if(!gl||!G)return;gl.resize();if(!userMoved){const cam=gl.cameraForBounds(bounds(G),{padding:18});if(cam){gl.fitZoom=cam.zoom;gl.setMinZoom(Math.max(0,cam.zoom-1));gl.jumpTo(cam)}}overlay()}
+const over=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+function overlay(){if(!gl||!G)return;const k=cur,W=box().clientWidth,H=box().clientHeight,map=document.getElementById('map');map.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const xy=d=>{const p=gl.project([d.lon,d.lat]);return [p.x,p.y]};
+ const P=show.pts?G.points:[],fixed=P.map(xy);
+ const A=(show.ports?(G.ports||[]):[]).map(d=>{const [x,y]=xy(d);return {d,x0:x,y0:y,x,y}});
+ // nudge port anchors off the case markers and off each other, so every port stays visible and tappable
+ const R=19;for(let it=0;it<40;it++){let moved=false;
+  for(const a of A){for(const [fx,fy] of fixed){let dx=a.x-fx,dy=a.y-fy,dd=Math.hypot(dx,dy);if(dd<R){if(dd<.5){dx=-.6;dy=-.8;dd=1}const s=(R-dd)/dd;a.x+=dx*s;a.y+=dy*s;moved=true}}}
+  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j];let dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd<R){if(dd<.5){dx=.8;dy=-.6;dd=1}const s=(R-dd)/dd/2;a.x-=dx*s;a.y-=dy*s;b.x+=dx*s;b.y+=dy*s;moved=true}}
+  if(!moved)break}
+ const pts=P.map((d,i)=>`<g transform="translate(${fixed[i][0].toFixed(1)},${fixed[i][1].toFixed(1)})">${markPath(d.k)}<title>${esc(d.n)}</title></g>`);
+ const prt=A.map(a=>{const off=Math.hypot(a.x-a.x0,a.y-a.y0)>3;return (off?`<path d="M${a.x0.toFixed(1)},${a.y0.toFixed(1)}L${a.x.toFixed(1)},${a.y.toFixed(1)}" stroke="var(--pw)" stroke-width="1.3" fill="none"/><circle cx="${a.x0.toFixed(1)}" cy="${a.y0.toFixed(1)}" r="2.2" fill="var(--pw)"/>`:'')+
+  `<g class="pwm" data-pw="${a.d.id}" data-pwn="${esc(a.d.n)}" transform="translate(${a.x.toFixed(1)},${a.y.toFixed(1)})">${markPath('port')}<title>${esc(a.d.n)}: open in IMF PortWatch</title></g>`});
+ // labels: the street map carries its own place names; the outline fallback uses the hand-placed list
+ const tier2=gl.getZoom()>=(gl.fitZoom||0)+.85,placed=[[0,H-40,160,40],[W-40,0,40,80],[W-30,H-30,30,30]],marks=[...P,...(show.ports?(G.ports||[]):[])].map(d=>{const [x,y]=xy(d);return [x-10,y-10,20,20]});
+ const cities=show.cities&&glMode!=='ofm'?CITIES[k]:[],shields=show.roads?(G.roads||[]).filter(f=>f.properties.shield):[];
+ const items=[...cities.filter(c=>c[3]===1).map(c=>({c})),...shields.map(f=>({f})),...cities.filter(c=>c[3]===2&&tier2).map(c=>({c}))];
+ const fits=b=>!(b[0]<2||b[0]+b[2]>W-2||b[1]<2||b[1]+b[3]>H-2)&&!placed.some(q=>over(q,b))&&!marks.some(m=>over(m,b));
+ let out='';
+ for(const it of items){
+  if(it.f){const [x,y]=xy({lon:it.f.properties.shield[0],lat:it.f.properties.shield[1]}),b=[x-16,y-10,32,20];
+   if(!fits(b))continue;placed.push(b);
+   out+=`<rect x="${(x-16).toFixed(1)}" y="${(y-10).toFixed(1)}" width="32" height="20" rx="5" fill="var(--road)" stroke="var(--land)" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${esc(it.f.properties.ref)}</text>`;continue}
+  const [n,lon,lat,tier]=it.c,[x,y]=xy({lon,lat});if(x<4||y<4||x>W-4||y>H-4)continue;
+  const fs=tier===1?13:12,w=n.length*fs*.58+6,h=fs+4;
+  const opts=[[x+6,y-h/2,'start'],[x-6-w,y-h/2,'end'],[x-w/2,y-h-5,'middle'],[x-w/2,y+5,'middle'],[x+16,y-h-8,'start'],[x-16-w,y-h-8,'end'],[x+16,y+8,'start'],[x-16-w,y+8,'end'],[x-w/2,y-h-20,'middle'],[x-w/2,y+20,'middle']];
+  let ok=null;for(const o of opts){const b=[o[0],o[1],w,h];if(fits(b)){ok=o;placed.push(b);break}}
+  out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tier===1?3.2:2.5}" fill="var(--ink)" stroke="var(--land)" stroke-width="1.2"/>`;
+  if(ok){const tx=ok[2]==='start'?ok[0]+2:ok[2]==='end'?ok[0]+w-2:ok[0]+w/2;
+   out+=`<text x="${tx.toFixed(1)}" y="${(ok[1]+h-4).toFixed(1)}" text-anchor="${ok[2]}" font-size="${fs}" font-weight="${tier===1?700:500}" fill="var(--ink)" stroke="var(--land)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(n)}</text>`}}
+ map.innerHTML=out+pts.join('')+prt.join('')}
 function pick(f){const ids=new Set(f.properties.ids),r=D.rows.filter(x=>ids.has(x.entry_id));
  document.getElementById('pick').innerHTML=`<h3>${esc(f.properties.n)}</h3><ul>${r.map(x=>`<li><b>${esc(x.org_name)}</b>, ${esc(x.decision_date)}: ${esc(x.response_option)}${x.reconstruction_flag==='yes'?' <span class="flag">flagged</span>':''}</li>`).join('')}</ul>`;glossify(document.getElementById('pick'))}
 function parse(s){if(s.includes('/')){const [a,b]=s.split('/');return [parse(a)[0],parse(b)[1]]}
@@ -330,17 +380,20 @@ function srcCell(d){const ms=(D.mentions||[]).filter(m=>m.decision_id===d.entry_
  return main+`<details><summary>${ms.length} reports from ${new Set(ms.map(m=>m.publisher)).size} source${new Set(ms.map(m=>m.publisher)).size>1?'s':''}</summary><ul class="il">${ms.map(m=>`<li><span class="rel ${m.preferred?'cited':''}">${m.preferred?'shown':esc(m.reporter_type)}</span> ${esc(m.publisher)}${m.match==='possible'?' (possibly the same)':''}: <a href="${esc(m.source_url)}">${esc(m.source_title)}</a>. “${esc(m.passage)}”${m.reports?` <span class="note">(${esc(m.reports)})</span>`:''}</li>`).join('')}</ul></details>`+con+rel}
 function table(k){const r=rowsFor(k).slice().sort((a,b)=>parse(a.decision_date)[0]-parse(b.decision_date)[0]);
  document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr id="r-${esc(d.entry_id)}"><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td class="ic">${infoCell(d)}</td><td>${srcCell(d)}</td></tr>`).join('')}
-function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':h==='#nigeria'?'nigeria':h==='#drycorridor'?'drycorridor':h==='#yemen'?'yemen':h==='#southsudan'?'southsudan':(h==='#haiti'||!cur)?'haiti':cur;if(k!==cur){cur=k;zoomT=d3.zoomIdentity;picked=null;
+function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':h==='#nigeria'?'nigeria':h==='#drycorridor'?'drycorridor':h==='#yemen'?'yemen':h==='#southsudan'?'southsudan':(h==='#haiti'||!cur)?'haiti':cur;if(k!==cur){cur=k;picked=null;
  document.getElementById('pick').innerHTML='<p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p>'}
  for(const c of ['haiti','philippines','nigeria','drycorridor','yemen','southsudan'])document.getElementById('t-'+c).setAttribute('aria-current',c===k);
- kpis(k);document.getElementById('key').innerHTML=keyHTML(k);for(const l of document.querySelectorAll('#key label'))for(const n of [...l.childNodes])if(n.nodeType===3&&n.nodeValue.trim()){const sp=document.createElement('span');n.replaceWith(sp);sp.append(n)}
+ kpis(k);loadCase(k).then(()=>{if(cur!==k)return;keyKey();draw()});
  document.getElementById('find').innerHTML=CASES[k].find.map(s=>`<li>${s}</li>`).join('');
  document.getElementById('gaps').innerHTML=CASES[k].gaps.map(s=>`<li>${esc(s)}</li>`).join('');
  document.getElementById('tl-title').textContent=`${CASES[k].name}: decisions against the shock`;
- table(k);draw();drawTL();glossify(document.body);gFocus(k,true)}
-document.getElementById('key').addEventListener('change',e=>{if(Date.now()-gJust<400){e.target.checked=!e.target.checked;return}const l=e.target.dataset.l;if(l){show[l]=e.target.checked;draw()}});
+ table(k);drawTL();glossify(document.body);gFocus(k,true)}
+document.getElementById('key').addEventListener('change',e=>{if(Date.now()-gJust<400){e.target.checked=!e.target.checked;return}const l=e.target.dataset.l;if(l){show[l]=e.target.checked;l==='detail'?restyle():draw()}});
+function keyKey(){const k=cur;if(!D[CASES[k].code])return;document.getElementById('key').innerHTML=keyHTML(k);for(const l of document.querySelectorAll('#key label'))for(const n of [...l.childNodes])if(n.nodeType===3&&n.nodeValue.trim()){const sp=document.createElement('span');n.replaceWith(sp);sp.append(n)}}
+const caseLoads={};
+function loadCase(k){const c=CASES[k].code;if(D[c])return Promise.resolve();return caseLoads[c]??=fetch(`data/${c}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{D[c]=j}).catch(()=>{delete caseLoads[c];document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'})}
 window.addEventListener('hashchange',setCase);
-const roM=new ResizeObserver(()=>draw()),roT=new ResizeObserver(()=>drawTL());roM.observe(document.getElementById('mapbox'));roT.observe(tlbox);
+const roM=new ResizeObserver(()=>refit()),roT=new ResizeObserver(()=>drawTL());roM.observe(document.getElementById('mapbox'));roT.observe(tlbox);
 const DRV=['Forecast or pre-agreed trigger','Preparedness before any forecast','Assessment','Security shock','Hazard impact','Stock or pipeline','Request from partner or government','Cluster or sector guidance','Organizational policy','None stated'];
 const CH=['Cash or voucher','Food in kind','Nutrition','Livelihood protection','Shelter and evacuation','WASH and relief items','Logistics and access','Funding allocation','Suspended or paused','Policy and preparedness','Mixed or unspecified'];
 const CASEKEY={Haiti:'haiti',Philippines:'philippines',Nigeria:'nigeria','Dry Corridor':'drycorridor',Yemen:'yemen','South Sudan':'southsudan'};
@@ -376,6 +429,6 @@ fetch('world.json').then(r=>r.json()).then(W=>{
   if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){proj.rotate(t);redraw();return}
   svg.transition().duration(1100).ease(d3.easeCubicInOut).tween('turn',()=>s=>{proj.rotate(i(s));redraw()})};
  gFocus(cur||'haiti',false)}).catch(()=>{document.querySelector('.globe').hidden=true});
-fetch('mapdata.json').then(r=>r.json()).then(j=>{D=j;setCase();matrix()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
+initGL();fetch('data/common.json').then(r=>r.json()).then(j=>{D=j;setCase();matrix()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
 }</script>
 </body></html>

@@ -3,7 +3,8 @@ and the armed-group offensive in Haiti (March to June 2024).
 
 Writes data/info_items.csv (dated information products) and data/decision_info.csv
 (one row per decision-information pair, with a relation code), then adds both to
-site/mapdata.json. Run after build_catalog.py and build_mapdata.py.
+data/mapdata.json, then splits it into site/data/ (common.json plus one file per case, so a
+phone loads only the case it opens). Run after build_catalog.py and build_mapdata.py.
 
 Relation codes
   cited                  the decision's document names this item (or its exact reading)
@@ -431,7 +432,7 @@ def main():
     with open("data/decision_info.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["entry_id","info_id","relation"]); w.writerows(links)
     # add to site data
-    j = json.load(open("site/mapdata.json"))
+    j = json.load(open("data/mapdata.json"))
     keys = ["id","issued","issuer","product","type","topic","area","reading","title","url","passage","pstatus"]
     j["info"] = [dict(zip(keys, it)) for it in ALL_ITEMS]
     try:
@@ -446,7 +447,13 @@ def main():
         except FileNotFoundError:
             pass
     j["links"] = [{"e": e, "i": i, "r": r} for e, i, r in links]
-    json.dump(j, open("site/mapdata.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(j, open("data/mapdata.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    import os
+    os.makedirs("site/data", exist_ok=True)
+    cases = ("HTI", "PHL", "NGA", "CDC", "YEM", "SSD")
+    for c in cases:
+        json.dump(j[c], open(f"site/data/{c}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({k: v for k, v in j.items() if k not in cases}, open("site/data/common.json", "w"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
     print(len(ALL_ITEMS), "items;", len(links), "links;", Counter(r for _, _, r in links))
 
