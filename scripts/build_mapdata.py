@@ -1,5 +1,7 @@
 """Prepare simplified geometries and decision data for the map page."""
 import json
+import os
+os.environ.setdefault("OGR_GEOJSON_MAX_OBJ_SIZE", "0")  # full-detail Philippine files are over GDAL's default 200 MB object limit
 import geopandas as gpd
 import pandas as pd
 from shapely.geometry.polygon import orient
