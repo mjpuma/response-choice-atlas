@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Response Choice Atlas</title>
-<meta name="description" content="What humanitarian responders chose, where, and why: a catalog and map of food security and nutrition decisions in Haiti (2024) and the Philippines (2025), built from public documents.">
+<meta name="description" content="What humanitarian responders chose, where, and why: a catalog and map of food security and nutrition decisions in six crises (Haiti, the Philippines, Nigeria, Guatemala and Honduras, Yemen, South Sudan), built from public documents.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Response Choice Atlas">
-<meta property="og:description" content="What humanitarian responders chose, where, and why. Food security and nutrition decisions in Haiti (2024) and the Philippines (2025), mapped from public documents. Exploratory pilot.">
+<meta property="og:description" content="What humanitarian responders chose, where, and why. Food security and nutrition decisions in six crises, mapped from public documents. Exploratory pilot.">
 <meta property="og:url" content="https://mjpuma.github.io/response-choice-atlas/">
 <meta property="og:image" content="https://mjpuma.github.io/response-choice-atlas/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,syst
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
 h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
-.lede{max-width:70ch;margin:0;color:var(--mute)}.tag{display:inline-block;border:1.5px solid var(--brown);color:var(--brown);border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-bottom:14px}
+.sub{font-size:clamp(18px,2vw,22px);line-height:1.35;max-width:46ch;margin:0 0 14px;font-weight:600;text-wrap:balance}.lede{max-width:70ch;margin:0;color:var(--mute)}.tag{display:inline-block;border:1.5px solid var(--brown);color:var(--brown);border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-bottom:14px}
 .switch{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
 .switch a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
 .switch a[aria-current=true]{background:var(--ink);color:var(--bg)}.switch a:focus-visible,button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
@@ -77,9 +77,10 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="band"><div class="wrap hd"><div>
-<p class="brand"><img src="emblem.webp" alt="" width="34" height="34">Response Choice Atlas</p>
+<p class="brand"><img src="emblem.webp" alt="" width="34" height="34">Rethinking Early Warning</p>
 <span class="tag">Exploratory pilot · analysis in progress · not operational</span>
-<h1>Early action was mostly cash and shelter. Only the Dry Corridor drought plans included nutrition.</h1>
+<h1>Response Choice Atlas</h1>
+<p class="sub">How humanitarian organizations chose food security and nutrition responses in six crises, coded from public documents.</p>
 <p class="lede">137 decisions documented in public sources: Haiti during the armed-group offensive of March to June 2024, Super Typhoon Fung-wong (Uwan) in the Philippines, November 2025, the Maiduguri flood in northeast Nigeria after the Alau Dam failed in September 2024, the 2026 drought in the Dry Corridor of Guatemala and Honduras, the November 2017 blockade of Yemen’s ports, and the 2024 floods in South Sudan. Each one records what was chosen, where, when, and what the document says drove it.</p>
 <nav class="switch" aria-label="Case"><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a><a href="#nigeria" id="t-nigeria">Nigeria, Maiduguri flood 2024</a><a href="#drycorridor" id="t-drycorridor">Guatemala and Honduras, drought 2026</a><a href="#yemen" id="t-yemen">Yemen, port blockade 2017</a><a href="#southsudan" id="t-southsudan">South Sudan, floods 2024</a><a href="#about" id="t-about">About and data</a></nav>
 </div><figure class="globe"><svg id="globe" role="group" aria-label="Globe: select a highlighted country to open its case"></svg><figcaption>Drag to turn. Select a dot to open its case.</figcaption></figure></div></header>
