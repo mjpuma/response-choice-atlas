@@ -61,7 +61,7 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .g-sea{fill:var(--sea)}.g-rim{fill:none;stroke:var(--ink);stroke-width:1.5}.g-grat{fill:none;stroke:var(--ink);stroke-opacity:.08;stroke-width:.6}
 .g-land{fill:var(--land);stroke:var(--mute);stroke-opacity:.6;stroke-width:.35}
 .g-case{fill:var(--mag);fill-opacity:.4;stroke:var(--mag);stroke-width:.7;cursor:pointer}.g-case.on,.g-case:hover{fill-opacity:.85}
-.globe figcaption svg{width:9px;height:9px;display:inline;cursor:default}.g-chk path{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}.g-chk g{cursor:help}.g-hit{fill:transparent}.g-pt{fill:var(--mag);stroke:var(--bg);stroke-width:2}#globe a.on .g-pt{fill:var(--ink)}#globe a:hover .g-pt{stroke:var(--ink)}
+.globe figcaption svg{width:9px;height:9px;display:inline;cursor:default}.g-chk path{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}.g-chk [role=button]{cursor:pointer}.g-chk [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) path{fill:var(--ink);stroke:var(--bg);stroke-width:2}.g-chk [role=button]:focus-visible{outline:none}.globe-selection{display:block;margin-top:8px;color:var(--ink);font-size:13px}.globe-selection:not(:empty){padding:7px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--land)}.g-hit{fill:transparent}.g-pt{fill:var(--mag);stroke:var(--bg);stroke-width:2}#globe a.on .g-pt{fill:var(--ink)}#globe a:hover .g-pt{stroke:var(--ink)}
 .g-lab{font-size:11px;font-weight:650;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 #globe a:focus-visible{outline:none}#globe a:focus-visible .g-pt{stroke:var(--mag);stroke-width:3}
 .brand{font-weight:800;font-size:15px;color:var(--brown);margin:0 0 10px;letter-spacing:.01em}.brand a{color:inherit;text-decoration:none}
@@ -83,7 +83,7 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 <p class="sub">How humanitarian organizations chose food security and nutrition responses in six crises, coded from public documents.</p>
 <p class="lede">137 decisions documented in public sources: Haiti during the armed-group offensive of March to June 2024, Super Typhoon Fung-wong (Uwan) in the Philippines, November 2025, the Maiduguri flood in northeast Nigeria after the Alau Dam failed in September 2024, the 2026 drought in the Dry Corridor of Guatemala and Honduras, the November 2017 blockade of Yemen’s ports, and the 2024 floods in South Sudan. Each one records what was chosen, where, when, and what the document says drove it.</p>
 <nav class="switch" aria-label="Case"><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a><a href="#nigeria" id="t-nigeria">Nigeria, Maiduguri flood 2024</a><a href="#drycorridor" id="t-drycorridor">Guatemala and Honduras, drought 2026</a><a href="#yemen" id="t-yemen">Yemen, port blockade 2017</a><a href="#southsudan" id="t-southsudan">South Sudan, floods 2024</a><a href="#about" id="t-about">About and data</a></nav>
-</div><figure class="globe"><svg id="globe" role="group" aria-label="Globe: select a highlighted country to open its case"></svg><figcaption>Drag to rotate. Select a round marker to open its case.<br><svg width="9" height="9" viewBox="-4.5 -4.5 9 9" aria-hidden="true" style="vertical-align:-1px"><path d="M0,-3.4L3.4,0L0,3.4L-3.4,0Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/></svg> Diamonds mark the 14 food trade chokepoints named by <a href="https://www.chathamhouse.org/2017/06/chokepoints-and-vulnerabilities-global-food-trade">Chatham House (2017)</a>.</figcaption></figure></div></header>
+</div><figure class="globe"><svg id="globe" role="group" aria-label="Globe of atlas cases and food trade chokepoints"></svg><figcaption>Drag to rotate. Select a round marker to open its case.<br><svg width="9" height="9" viewBox="-4.5 -4.5 9 9" aria-hidden="true" style="vertical-align:-1px"><path d="M0,-3.4L3.4,0L0,3.4L-3.4,0Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/></svg> Select a diamond to identify one of the 14 food trade chokepoints named by <a href="https://www.chathamhouse.org/2017/06/chokepoints-and-vulnerabilities-global-food-trade">Chatham House (2017)</a>.<span id="globe-selection" class="globe-selection" role="status" aria-atomic="true"></span></figcaption></figure></div></header>
 
 <section class="sheet" id="case-map" tabindex="-1" aria-label="Case map">
 <div class="mapbox" id="mapbox"><div id="gl" role="img" aria-label="Map of documented decisions"></div><svg id="map" aria-hidden="false"></svg><p class="basenote" id="basenote" hidden>Street map unavailable here; showing the outline map.</p><div class="tip" id="tip"></div><div class="pwcard" id="pwcard"></div></div>
@@ -466,14 +466,42 @@ fetch('world.json').then(r=>r.json()).then(W=>{
  const land=svg.append('g').selectAll('path').data(W.features).join('path').attr('class',d=>GLOBE[d.id]?'g-case':'g-land').on('click',(e,d)=>{if(GLOBE[d.id])openCase(GLOBE[d.id])});
  land.filter(d=>GLOBE[d.id]).append('title').text(d=>document.getElementById('t-'+GLOBE[d.id]).textContent);
  const rim=svg.append('path').datum({type:'Sphere'}).attr('class','g-rim');
- const ck=svg.append('g').attr('class','g-chk').selectAll('g').data(CHK).join('g');
- ck.append('title').text(d=>`${d[0]}: ${d[1]} chokepoint in global food trade (Chatham House, 2017)`);
- ck.append('circle').attr('r',7).attr('fill','transparent');ck.append('path').attr('d','M0,-3.4L3.4,0L0,3.4L-3.4,0Z');
- const mk=svg.append('g').selectAll('a').data(Object.keys(GPT)).join('a').attr('href',k=>'#'+k).attr('aria-label',k=>document.getElementById('t-'+k).textContent);
- mk.on('click',(e,k)=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();openCase(k);
+ const caseLayer=svg.append('g');
+ const ck=svg.append('g').attr('class','g-chk').selectAll('g').data(CHK).join('g')
+  .attr('role','button').attr('tabindex',0).attr('aria-pressed','false')
+  .attr('aria-label',d=>d[0]+', '+d[1]+' trade chokepoint');
+ const selection=document.getElementById('globe-selection');
+ const showChokepoint=d=>{
+  ck.attr('aria-pressed',p=>p===d?'true':'false');
+  const name=document.createElement('strong');name.textContent=d[0];
+  selection.replaceChildren(name,document.createTextNode(' · '+d[1][0].toUpperCase()+d[1].slice(1)+' food trade chokepoint'));
+  selection.scrollIntoView({block:'nearest',behavior:'instant'});
+ };
+ ck.on('keydown',(e,d)=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();showChokepoint(d)}
  });
+ ck.append('title').text(d=>`${d[0]}: ${d[1]} chokepoint in global food trade (Chatham House, 2017)`);
+ ck.append('circle').attr('r',16).attr('class','g-hit');
+ ck.append('path').attr('d','M0,-5L5,0L0,5L-5,0Z');
+ const mk=caseLayer.selectAll('a').data(Object.keys(GPT)).join('a').attr('href',k=>'#'+k).attr('aria-label',k=>document.getElementById('t-'+k).textContent);
+ // Resolve overlapping touch targets by distance to the visible glyph, not SVG stacking order.
+ const active=()=>[...mk.nodes(),...ck.nodes()].filter(n=>n.getAttribute('display')!=='none');
+ svg.on('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  let marker=e.target.closest('#globe a,#globe [role="button"]');
+  if(e.detail>0&&marker){
+   const [x,y]=d3.pointer(e,svg.node());
+   let nearest=Infinity;
+   for(const n of active()){
+    const isCase=n.localName==='a',d=n.__data__,[mx,my]=proj(isCase?GPT[d]:[d[2],d[3]]);
+    const dist=Math.hypot(x-mx,y-my);
+    if(dist<=(isCase?20:16)&&dist<nearest){nearest=dist;marker=n}
+   }
+  }
+  if(!marker)return;
+  e.preventDefault();
+  if(marker.localName==='a')openCase(marker.__data__);else showChokepoint(marker.__data__);
+ },true);
  mk.append('title').text(k=>document.getElementById('t-'+k).textContent);
  mk.append('circle').attr('r',20).attr('class','g-hit');
  mk.append('circle').attr('r',6).attr('class','g-pt');
@@ -485,8 +513,8 @@ fetch('world.json').then(r=>r.json()).then(W=>{
   mk.select('.g-pt').attr('r',k=>k===cur?8:6);
   lab.attr('display',k=>k===cur?null:'none');
   lab.each(function(k){const x=proj(GPT[k])[0],left=k==='drycorridor'||(k!=='haiti'&&x>S*0.62);d3.select(this).attr('x',left?-12:12).attr('text-anchor',left?'end':'start')})};
- // Don't let the drag handler compete with a click/tap on a case marker.
- svg.call(d3.drag().filter(e=>!e.ctrlKey&&!e.button&&!e.target.closest('a')).clickDistance(5).on('start',()=>svg.interrupt()).on('drag',e=>{const r=proj.rotate();proj.rotate([r[0]+e.dx*.5,Math.max(-70,Math.min(70,r[1]-e.dy*.5)),0]);redraw()}));
+ // Start rotation on the globe surface, not on an interactive marker.
+ svg.call(d3.drag().filter(e=>!e.ctrlKey&&!e.button&&!e.target.closest('a,[role=button]')).clickDistance(5).on('start',()=>svg.interrupt()).on('drag',e=>{const r=proj.rotate();proj.rotate([r[0]+e.dx*.5,Math.max(-70,Math.min(70,r[1]-e.dy*.5)),0]);redraw()}));
  gFocus=(k,anim)=>{if(!GPT[k])return;const r=proj.rotate();let lon=-GPT[k][0];while(lon-r[0]>180)lon-=360;while(lon-r[0]<-180)lon+=360;
   const t=[lon,-GPT[k][1]*.6,0],i=d3.interpolate(r,t);
   if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){proj.rotate(t);redraw();return}
