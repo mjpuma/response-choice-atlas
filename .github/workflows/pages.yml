@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -27,5 +28,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          name: github-pages-${{ github.run_attempt }}
+      - name: Wait for Pages artifact to appear
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          for attempt in {1..10}; do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '.total_count'); then
+              if [ "$count" = 1 ]; then exit 0; fi
+            fi
+            sleep 3
+          done
+          echo "Pages artifact not visible after 30 seconds." >&2
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
