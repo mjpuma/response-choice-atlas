@@ -4,6 +4,8 @@
 
 A catalog and map of how humanitarian organizations choose food security and nutrition responses in a crisis: which program they picked, under what conditions, and what the documents say drove the choice.
 
+**What we mean by a decision.** One organization's choice, recorded in a public document, about how to respond to a specific crisis. Most of the organizations are UN agencies, NGOs, the Red Cross and Red Crescent, governments and pooled funds; a few are donors, coordination bodies or, in Yemen, a party to the conflict. Choices made by affected households are not included. Most decisions (84 of 137) are about the type of program: what help to give, such as treating or preventing malnutrition, cash or vouchers, food, support for livestock and other livelihoods, shelter, or water and sanitation, and for whom, where and when. The other 53 are choices that make programs possible or stop them: releasing or moving funds, rerouting supplies, negotiating access, preparing plans, and suspending work. The split follows `choice_group` in `data/catalog_pilot.csv`.
+
 **Status: ANALYSIS IN PROGRESS.** This is an exploratory pilot for Rethinking Early Warning (REW). Nothing here is operational.
 
 ## Why
