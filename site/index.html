@@ -86,16 +86,17 @@ footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
 @media(max-width:900px){.hd,.eg,.not{grid-template-columns:minmax(0,1fr)}.globe{width:min(100%,380px);justify-self:center}.cases,.finds{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.steps li+li{border-left:0;border-top:1.5px solid var(--ink)}}
 @media(max-width:600px){.cases,.finds{grid-template-columns:minmax(0,1fr)}.card dl{grid-template-columns:minmax(0,1fr);gap:2px}.card dd{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.cases a{transition:none}}
+.hook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;max-width:62ch;margin:18px 0 0;padding:14px 16px;border-left:4px solid var(--mag);background:var(--card);border-radius:0 8px 8px 0;font-size:16px;line-height:1.45}.hook .big{font-size:36px;font-weight:800;line-height:1;color:var(--mag);white-space:nowrap}.finds.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
+@media(max-width:600px){.hook{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-
 <header class="band"><div class="wrap hd"><div>
 <p class="brand"><img src="emblem.webp" alt="" width="34" height="34">Rethinking Early Warning</p>
 <span class="tag">Exploratory pilot · not operational</span>
 <h1>Response Choice Atlas</h1>
-<p class="kicker">Six crises · 137 documented decisions</p>
-<p class="q">When a warning arrives, what do humanitarian organizations actually decide to do, and why?</p>
-<p class="lede">Early warning systems are good at saying what is happening: a typhoon is coming, a drought is forecast, malnutrition is rising. They say much less about what a given organization should do next, or when. Rethinking Early Warning starts from that second question. This atlas collects the evidence: what organizations chose in six recent crises, what they knew at the time, and what their own documents say drove the choice.</p>
-<div class="cta"><a class="btn primary" href="#cases">Choose a crisis</a><a class="btn" href="#example">What counts as a decision</a></div>
+<p class="q">When a crisis warning arrives, what do aid organizations actually do?</p>
+<p class="lede">We traced 137 decisions by aid organizations in six recent food crises, using the documents they published: what they chose, what they knew at the time, and what they said drove the choice.</p>
+<p class="hook"><span class="big">4 of 26</span>Forecasts and early-action plans prompted 26 of those decisions. Only 4 were about malnutrition, all in Guatemala and Honduras, where malnutrition screening was written into the plan in advance.</p>
+<div class="cta"><a class="btn primary" href="#cases">Choose a crisis</a><a class="btn" href="#example">See one decision</a></div>
 </div>
 <figure class="globe"><svg id="globe" role="group" aria-label="Globe showing the six crises. Each marker opens that crisis in the atlas."></svg><figcaption>Select a marker to open that crisis. Drag to turn the globe.</figcaption></figure>
 </div></header>
@@ -103,83 +104,59 @@ footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
 <section class="band rule" id="example"><div class="wrap eg">
 <div>
 <h2>What we mean by a decision</h2>
-<p>One organization’s documented choice about how to respond to a crisis: what to do, for whom, where, and when relative to the warning. Each one is taken from a public document, such as an appeal, a situation report or an anticipatory action plan, and every row keeps the passage and a link to the source.</p>
-<p>For each decision we ask the same questions:</p>
-<ul>
-<li><b>What was chosen?</b> Malnutrition treatment, cash, food, funding, supply routes, access, or a pause.</li>
-<li><b>What prompted it?</b> A forecast or pre-agreed trigger, an assessment, a request, the shock itself, or nothing stated.</li>
-<li><b>What was known at the time?</b> Which warnings and data were public on that date, and which ones the document cites.</li>
-</ul>
-<p>Coding many decisions the same way shows whether choices follow the warnings, or follow something else.</p>
+<p>One organization’s choice about how to respond to a crisis: what to do, for whom, where, and when relative to the warning.</p>
+<p>Each one comes from a public document, such as an appeal or a situation report, and links to it. Coding all 137 the same way shows whether choices follow the warnings or something else.</p>
 </div>
 <div class="card" aria-label="Example decision from the catalog">
-<h3>One decision from the catalog</h3>
+<h3>One of the 137</h3>
 <dl>
-<dt>Who</dt><dd>UNICEF, under the Honduras anticipatory action framework</dd>
-<dt>When</dt><dd>5 March 2026, five and a half months before Honduras declared a drought emergency</dd>
-<dt>Chose to</dt><dd>Screen children and pregnant and breastfeeding women for malnutrition, provide therapeutic food, and train Ministry of Health staff</dd>
-<dt>For whom, where</dt><dd>About 9,390 people in five municipalities; US$400,000</dd>
-<dt>Prompted by</dt><dd>Seasonal forecasts reached a pre-agreed drought threshold</dd>
-<dt>Reason given</dt><dd>Weak health-system capacity to detect and manage malnutrition</dd>
+<dt>Who</dt><dd>UNICEF, Honduras</dd>
+<dt>When</dt><dd>5 March 2026, five and a half months before the national drought emergency</dd>
+<dt>Chose to</dt><dd>Screen children and pregnant or breastfeeding women for malnutrition and provide therapeutic food</dd>
+<dt>Where, how much</dt><dd>Five municipalities, about 9,390 people, US$400,000</dd>
+<dt>Prompted by</dt><dd>A seasonal forecast crossed a drought threshold agreed in advance</dd>
+<dt>Reason given</dt><dd>The health system had little capacity to detect and treat malnutrition</dd>
 </dl>
-<p class="src">Source: OCHA and UN Honduras, anticipatory action framework for drought, approved March 2026. One of 137 rows in the catalog.</p>
+<p class="src">Source: UN Honduras anticipatory action framework for drought, March 2026.</p>
 </div>
 </div></section>
 
 <section class="band rule" id="cases"><div class="wrap">
 <h2>Six crises, from months of warning to none</h2>
-<p class="intro">The cases were chosen to span how much warning organizations had. Each opens a map of where decisions were recorded, a timeline of decisions against the shock, and the full table with sources.</p>
+<p class="intro">Each opens a map of the decisions, a timeline against the shock, and the full table with sources.</p>
 <div class="axis" aria-hidden="true"><span>Months of warning</span><span></span><span>No warning</span></div>
 <ul class="cases">
-<li><a href="atlas.html#drycorridor"><span class="w long">Slow onset · months</span><b>Guatemala and Honduras, drought 2025 to 2026</b><p>A pre-agreed drought trigger fired twice, the second time months before El Niño was declared and Honduras declared an emergency.</p><span class="n">23 decisions</span></a></li>
-<li><a href="atlas.html#southsudan"><span class="w long">Forecast · months</span><b>South Sudan, floods 2024</b><p>Record Lake Victoria levels signalled floods months ahead, in a landlocked country where roads close in the rains.</p><span class="n">13 decisions</span></a></li>
-<li><a href="atlas.html#philippines"><span class="w short">Forecast · days</span><b>Philippines, Super Typhoon Fung-wong 2025</b><p>The first advisory came five days before landfall, and several anticipatory instruments triggered before it.</p><span class="n">25 decisions</span></a></li>
-<li><a href="atlas.html#nigeria"><span class="w short">Sudden · hours</span><b>Nigeria, Maiduguri flood 2024</b><p>A dam failed overnight in the lean season, flooding the hub of the northeast response inside a long conflict.</p><span class="n">27 decisions</span></a></li>
-<li><a href="atlas.html#haiti"><span class="w none">Conflict · none</span><b>Haiti, March to June 2024</b><p>An armed-group offensive closed the airport and port and cut the roads. The conflict itself is the shock.</p><span class="n">36 decisions</span></a></li>
-<li><a href="atlas.html#yemen"><span class="w none">Blockade · none</span><b>Yemen, port blockade 2017</b><p>Every port and airport closed on a single day, cutting off a country that imports most of its food.</p><span class="n">13 decisions</span></a></li>
+<li><a href="atlas.html#drycorridor"><span class="w long">Drought · months</span><b>Guatemala and Honduras, 2025 to 2026</b><p>An early-action plan released funds months before the emergency was declared.</p><span class="n">23 decisions</span></a></li>
+<li><a href="atlas.html#southsudan"><span class="w long">Floods · months</span><b>South Sudan, 2024</b><p>Floods forecast months ahead, in a country where roads close in the rains.</p><span class="n">13 decisions</span></a></li>
+<li><a href="atlas.html#philippines"><span class="w short">Typhoon · days</span><b>Philippines, Fung-wong 2025</b><p>Five days of warning; early cash was approved before landfall.</p><span class="n">25 decisions</span></a></li>
+<li><a href="atlas.html#nigeria"><span class="w short">Dam failure · hours</span><b>Nigeria, Maiduguri 2024</b><p>A dam failed overnight, flooding the hub of the aid response.</p><span class="n">27 decisions</span></a></li>
+<li><a href="atlas.html#haiti"><span class="w none">Conflict · none</span><b>Haiti, 2024</b><p>Armed groups closed the airport and port and cut the roads.</p><span class="n">36 decisions</span></a></li>
+<li><a href="atlas.html#yemen"><span class="w none">Blockade · none</span><b>Yemen, 2017</b><p>Every port and airport closed in a single day.</p><span class="n">13 decisions</span></a></li>
 </ul>
 </div></section>
 
 <section class="band rule"><div class="wrap">
-<h2>What the first 137 decisions show</h2>
-<p class="intro">A pilot from public documents. It describes a pattern and tests nothing.</p>
-<ul class="finds">
-<li><span class="big">0 of 12</span><h3>Warnings moved money, not nutrition</h3><p>Outside the Dry Corridor, 12 decisions followed a forecast or pre-agreed trigger. They went to cash, shelter, livelihoods, plans and funding. None was a nutrition decision. The Dry Corridor is the exception: there, nutrition was written into the plan before the trigger fired.</p></li>
-<li><span class="big">30 of 137</span><h3>Many decisions give no reason</h3><p>For 30 decisions the document does not say what prompted the choice. That includes 9 of the 26 nutrition decisions.</p></li>
-<li><span class="big">7 of 36</span><h3>Warnings are cited less than expected</h3><p>In Haiti, 7 of 36 decisions cite any of the warnings public at the time. In the Philippines, 6 of the 12 decisions taken before landfall cite a forecast or trigger.</p></li>
+<h2>Two more patterns</h2>
+<ul class="finds two">
+<li><span class="big">30 of 137</span><h3>Many decisions give no reason</h3><p>The document does not say what prompted the choice, including 9 of the 26 nutrition decisions.</p></li>
+<li><span class="big">7 of 36</span><h3>Warnings are rarely cited</h3><p>In Haiti, only 7 decisions cite any of the warnings that were public at the time.</p></li>
 </ul>
-<p class="small">Documents record what was done, not what people knew when they decided. Interviews with decision-makers fill that gap. <a href="atlas.html#mx-title">See what drove each choice across all six cases.</a></p>
+<p class="small">A pilot from public documents: it describes a pattern and tests nothing. <a href="atlas.html#mx-title">See what drove each choice in all six crises.</a></p>
 </div></section>
 
 <section class="band rule"><div class="wrap">
-<h2>How this fits Rethinking Early Warning</h2>
-<p class="intro">Most early warning starts from indicators and hopes that action follows. Rethinking Early Warning starts from the decision and works back to the information. The atlas is the first step.</p>
+<h2>Why this matters for early warning</h2>
+<p class="intro">Most early warning starts from data and hopes action follows. Rethinking Early Warning starts from the decision and works backward.</p>
 <ol class="steps">
-<li class="here"><h3>Map how decisions are made<span class="pin">This atlas</span></h3><p>Who decides, on what information, under which rules and budgets. The atlas does this from public documents across many organizations. Interviews with decision-makers, including local organizations that publish little, add what documents leave out.</p></li>
-<li><h3>Find the information already there</h3><p>FEWS NET, IPC analyses, seasonal forecasts and nutrition surveys. In these six cases, relevant warnings were often public before the decisions were made.</p></li>
-<li><h3>Build a trigger for that decision</h3><p>Not a new indicator: a rule an organization can act on, tied to an action it is ready to take. REW starts with malnutrition treatment, where the atlas shows warnings least often lead to early action, then cash transfers.</p></li>
+<li class="here"><h3>Map how decisions are made<span class="pin">This atlas</span></h3><p>From documents here; interviews with local organizations fill the gaps.</p></li>
+<li><h3>Find the information already there</h3><p>Forecasts and food security data, often public in time.</p></li>
+<li><h3>Set a trigger for that decision</h3><p>A threshold tied to an action the organization is ready to take, starting with malnutrition treatment.</p></li>
 </ol>
 </div></section>
 
-<section class="band rule"><div class="wrap not">
-<div>
-<h2>Who made these decisions</h2>
-<p>Mostly UN agencies, NGOs, the Red Cross and Red Crescent, governments and pooled funds; a few donors and coordination bodies, and in Yemen a party to the conflict. Choices made by affected households are not included. Small and local organizations publish little, so they are undercounted.</p>
-</div>
-<div>
-<h2>What this is not</h2>
-<ul>
-<li>Not operational, and not a forecast.</li>
-<li>Not an assessment of any organization’s performance.</li>
-<li>Not a map of need: it shows where documents record action.</li>
-<li>Not yet able to show readiness, meaning what was agreed or in place before a trigger.</li>
-</ul>
-</div>
-</div></section>
-
 <footer class="band rule"><div class="wrap">
-<p>Part of Rethinking Early Warning, Food for Humanity Initiative, Columbia University. Updated December 2026.</p>
-<p><a href="atlas.html">Open the full atlas</a> · <a href="atlas.html#about">Method and caveats</a> · <a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/catalog_pilot.csv">Decision catalog (CSV)</a> · <a href="https://github.com/mjpuma/response-choice-atlas">Code and data on GitHub</a> · <a href="https://mjpuma.github.io/">Michael J. Puma, Columbia University</a></p>
+<p>An exploratory pilot. Not operational, not an assessment of any organization, and not a map of need. Decisions are mostly by UN agencies, NGOs, the Red Cross and governments; local groups publish little and are undercounted. <a href="atlas.html#about">Method and caveats</a></p>
+<p>Rethinking Early Warning, Food for Humanity Initiative, Columbia University · <a href="atlas.html">Full atlas</a> · <a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/catalog_pilot.csv">Data (CSV)</a> · <a href="https://github.com/mjpuma/response-choice-atlas">GitHub</a> · <a href="https://mjpuma.github.io/">Michael J. Puma</a></p>
 </div></footer>
 
 <script src="vendor/d3.min.js"></script>
