@@ -75,16 +75,22 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 .about p{max-width:70ch}.links a{white-space:nowrap}
 @media(max-width:720px){.hd{grid-template-columns:minmax(0,1fr);gap:22px}.globe{width:min(100%,360px);justify-self:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.ch{padding-bottom:22px}.crumb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 20px}.crumb a{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--brown);text-decoration:none}.crumb a:hover span{text-decoration:underline}.crumb img{border-radius:50%;display:block}
+.tag{font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:2px 10px}
+.warn{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--teal)}.warn.none{color:var(--brown)}.warn.short{color:light-dark(#7a6a1a,#d6c46a)}
+.ch .sub{max-width:60ch;font-weight:400;color:var(--mute);margin-bottom:0}.ch .switch{margin-top:18px}.hint{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.narrow{max-width:820px}.find.clip:not(.open) li:nth-child(n+4){display:none}
+.more{margin:4px 0 18px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 15px Overpass,system-ui,sans-serif;cursor:pointer}.more[hidden]{display:none}
+.fold{border-top:1px solid var(--rule);padding:4px 0}.fold>summary{cursor:pointer;font-weight:700;padding:12px 0;list-style-position:outside;margin-left:18px}.fold>summary:hover{color:var(--mag)}.fold[open]>summary{margin-bottom:8px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
-<header class="band"><div class="wrap hd"><div>
-<p class="brand"><a href="./" style="display:flex;align-items:center;gap:10px"><img src="emblem.webp" alt="" width="34" height="34">Rethinking Early Warning</a></p>
-<span class="tag">Exploratory pilot · analysis in progress · not operational</span>
-<h1>Response Choice Atlas</h1>
-<p class="sub">How humanitarian organizations chose food security and nutrition responses in six crises, coded from public documents.</p>
-<p class="lede">137 decisions from six crises.</p>
-<div class="defn" id="what-decision"><p><b>What we mean by a decision.</b> One organization’s documented choice about how to respond to a crisis: what to do, for whom, where, and when relative to the warning. Most (84 of 137) choose a type of program, such as malnutrition treatment, cash or food; the rest decide funding, supply routes, access, plans or suspensions. For each, we record what information was available at the time and what the document says drove the choice.</p></div>
-<nav class="switch" aria-label="Case"><a href="./">Overview</a><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a><a href="#nigeria" id="t-nigeria">Nigeria, Maiduguri flood 2024</a><a href="#drycorridor" id="t-drycorridor">Guatemala and Honduras, drought 2026</a><a href="#yemen" id="t-yemen">Yemen, port blockade 2017</a><a href="#southsudan" id="t-southsudan">South Sudan, floods 2024</a><a href="#about" id="t-about">About and data</a></nav>
-</div><figure class="globe"><svg id="globe" role="group" aria-label="Globe of atlas cases and food trade chokepoints"></svg><figcaption>Drag to rotate. Select a round marker to open its case.<br><svg width="9" height="9" viewBox="-4.5 -4.5 9 9" aria-hidden="true" style="vertical-align:-1px"><path d="M0,-3.4L3.4,0L0,3.4L-3.4,0Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/></svg> Select a diamond to identify one of the 14 food trade chokepoints named by <a href="https://www.chathamhouse.org/2017/06/chokepoints-and-vulnerabilities-global-food-trade">Chatham House (2017)</a>.<span id="globe-selection" class="globe-selection" role="status" aria-atomic="true"></span></figcaption></figure></div></header>
+<header class="band ch"><div class="wrap">
+<p class="crumb"><a href="./"><img src="emblem.webp" alt="" width="28" height="28"><span>&larr; Response Choice Atlas</span></a><span class="tag">Exploratory pilot · not operational</span></p>
+<p class="warn" id="case-warn">Conflict · no warning</p>
+<h1 id="case-title">Haiti, March to June 2024</h1>
+<p class="sub" id="case-blurb">Armed groups closed the airport and port and cut the roads.</p>
+<nav class="switch" aria-label="Case"><a href="#drycorridor" id="t-drycorridor">Guatemala and Honduras</a><a href="#southsudan" id="t-southsudan">South Sudan</a><a href="#philippines" id="t-philippines">Philippines</a><a href="#nigeria" id="t-nigeria">Nigeria</a><a href="#haiti" id="t-haiti">Haiti</a><a href="#yemen" id="t-yemen">Yemen</a></nav>
+<p class="hint">Cases run from months of warning (left) to none (right). <a href="./#example">What counts as a decision</a> · <a href="#about">Method and data</a></p>
+</div></header>
 
 <section class="sheet" id="case-map" tabindex="-1" aria-label="Case map">
 <div class="mapbox" id="mapbox"><div id="gl" role="img" aria-label="Map of documented decisions"></div><svg id="map" aria-hidden="false"></svg><p class="basenote" id="basenote" hidden>Street map unavailable here; showing the outline map.</p><div class="tip" id="tip"></div><div class="pwcard" id="pwcard"></div></div>
@@ -96,11 +102,7 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 </aside>
 </section>
 
-<section class="band" style="padding-bottom:0"><div class="wrap">
-<h2>Roads, rail and ports</h2>
-<div class="transport" id="transport"></div>
-<p class="note">No decision in the catalog mentions rail. Roads, ports, rivers and aircraft appear; rail does not.</p>
-</div></section>
+
 
 <section class="band"><div class="wrap">
 <h2 id="tl-title">Decisions against the shock</h2>
@@ -113,13 +115,31 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 <span id="tl-ikey"><svg width="14" height="12" style="vertical-align:-1px"><path d="M7,0L13.5,12L0.5,12Z" fill="var(--teal)"/></svg> information as released</span></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap cols">
-<div><h2>What the pilot shows</h2><ul class="find" id="find"></ul></div>
-<div><h2>What it cannot show yet</h2><ul class="find" id="gaps"></ul></div>
+<section class="band" style="padding-top:0"><div class="wrap narrow">
+<h2>What this case shows</h2><ul class="find clip" id="find"></ul>
+<button type="button" class="more" id="find-more"></button>
+<details class="fold"><summary>What this case cannot show yet</summary><ul class="find" id="gaps"></ul></details>
+</div></section>
+
+
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Every decision in this case</h2>
+<details class="fold" id="tbl-d"><summary>Show all <span id="tbl-n"></span> decisions, with what was known and the source for each</summary>
+<p class="note">Haiti and Philippines passages were checked against their sources on 3 December 2026, and Nigeria, Dry Corridor, Yemen and South Sudan passages on 4 December. Nine were corrected to the source’s exact wording and four re-sourced; three could be checked only against search-engine excerpts, because the pages would not open. Each row’s status says which. Where several documents report the same decision, the table shows the organization’s own account first and lists the others; where they disagree, both versions are kept. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
+<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>When</th><th>Organization</th><th>Decision</th><th>Nutrition link</th><th>Where</th><th>Stated driver</th><th>What was known</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+</details>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<details class="fold"><summary>Roads, rail and ports in this case</summary>
+<div class="transport" id="transport"></div>
+<p class="note">No decision in the catalog mentions rail. Roads, ports, rivers and aircraft appear; rail does not.</p>
+</details>
 </div></section>
 
 <section class="band" style="padding-top:0" aria-labelledby="mx-title"><div class="wrap">
-<h2 id="mx-title">What drove each choice, all six cases</h2>
+<h2 id="mx-title">Across all six cases: what drove each choice</h2>
 <p class="lede">In the typhoon, conflict and flood cases, forecast and pre-agreed triggers led to cash, shelter, livelihood protection, plans and funding, never to nutrition. The Dry Corridor drought is the exception: four nutrition decisions there follow a pre-agreed trigger, with malnutrition screening and treatment written into the plans. Nine of the 26 nutrition decisions across all cases state no reason; the rest followed an assessment, a request, a supply problem, routine preparedness or the flood itself. Security shocks in Haiti went mostly into logistics and access (7 of 17) and into suspensions (4); the Maiduguri flood’s direct damage went into evacuation, hot meals, moving a treatment centre and suspending feeding sites.</p>
 <div class="key" style="grid-auto-flow:column;justify-content:start;gap:18px;margin:16px 0 10px;font-size:13px">
 <span><span class="dot h" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Haiti, March to June 2024</span>
@@ -130,12 +150,6 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 <span><span class="dot s" style="display:inline-block;vertical-align:-4px;cursor:default"></span> South Sudan, floods 2024</span></div>
 <div class="scroll"><div class="mx" id="mx" role="table" aria-label="Decisions by what drove them and what was chosen"></div></div>
 <p class="note">Each dot is one decision, placed by what its document says prompted it (columns) and the kind of response chosen (rows). Select a dot to see it in the table. Groups are coded by hand from the catalog; with 137 decisions from six cases this describes a pattern and tests nothing.</p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Every decision in this case</h2>
-<p class="note">Haiti and Philippines passages were checked against their sources on 3 December 2026, and Nigeria, Dry Corridor, Yemen and South Sudan passages on 4 December. Nine were corrected to the source’s exact wording and four re-sourced; three could be checked only against search-engine excerpts, because the pages would not open. Each row’s status says which. Where several documents report the same decision, the table shows the organization’s own account first and lists the others; where they disagree, both versions are kept. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
-<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>When</th><th>Organization</th><th>Decision</th><th>Nutrition link</th><th>Where</th><th>Stated driver</th><th>What was known</th><th>Source</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band about" id="about" style="padding-top:0"><div class="wrap cols">
@@ -158,7 +172,7 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 <section class="band" id="terms" style="padding-top:0"><div class="wrap">
 <h2>Terms and acronyms</h2>
 <p class="note">Underlined terms on this page show their meaning when you tap or hover over them.</p>
-<dl id="gloss" class="gloss"></dl>
+<details class="fold" id="gloss-d"><summary>Show all terms and acronyms</summary><dl id="gloss" class="gloss"></dl></details>
 </div></section>
 
 <footer class="band" style="padding-top:0"><div class="wrap note">
@@ -418,14 +432,23 @@ function srcCell(d){const ms=(D.mentions||[]).filter(m=>m.decision_id===d.entry_
  return main+`<details><summary>${ms.length} reports from ${new Set(ms.map(m=>m.publisher)).size} source${new Set(ms.map(m=>m.publisher)).size>1?'s':''}</summary><ul class="il">${ms.map(m=>`<li><span class="rel ${m.preferred?'cited':''}">${m.preferred?'shown':esc(m.reporter_type)}</span> ${esc(m.publisher)}${m.match==='possible'?' (possibly the same)':''}: <a href="${esc(m.source_url)}">${esc(m.source_title)}</a>. “${esc(m.passage)}”${m.reports?` <span class="note">(${esc(m.reports)})</span>`:''}</li>`).join('')}</ul></details>`+con+rel}
 function table(k){const r=rowsFor(k).slice().sort((a,b)=>parse(a.decision_date)[0]-parse(b.decision_date)[0]);
  document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr id="r-${esc(d.entry_id)}"><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td class="ic">${infoCell(d)}</td><td>${srcCell(d)}</td></tr>`).join('')}
+const META={haiti:['none','Conflict · no warning','Haiti, March to June 2024','An armed-group offensive from 29 February closed the airport and port and cut the roads. The conflict itself is the shock.'],
+philippines:['short','Typhoon · days of warning','Philippines, Super Typhoon Fung-wong, November 2025','The first advisory came five days before landfall, and several anticipatory action plans triggered before it.'],
+nigeria:['short','Dam failure · hours of warning','Nigeria, Maiduguri flood, September to December 2024','The Alau Dam failed overnight in the lean season, flooding the hub of the northeast response inside a long conflict.'],
+drycorridor:['long','Drought · months of warning','Guatemala and Honduras, drought, 2025 to 2026','A pre-agreed drought plan released funds twice, months before El Niño was declared and Honduras declared an emergency.'],
+yemen:['none','Blockade · no warning','Yemen, port blockade, November 2017','The coalition closed every port and airport on 6 November; the main ports reopened to aid cargo only from 23 November.'],
+southsudan:['long','Floods · months of warning','South Sudan, floods, July to December 2024','Record Lake Victoria levels signalled floods months ahead, in a landlocked country where roads close in the rains.']};
+function setHead(k){const m=META[k];const w=document.getElementById('case-warn');w.textContent=m[1];w.className='warn '+m[0];document.getElementById('case-title').textContent=m[2];document.getElementById('case-blurb').textContent=m[3];document.title=m[2]+' · Response Choice Atlas'}
 function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':h==='#nigeria'?'nigeria':h==='#drycorridor'?'drycorridor':h==='#yemen'?'yemen':h==='#southsudan'?'southsudan':(h==='#haiti'||!cur)?'haiti':cur;if(k!==cur){cur=k;picked=null;
  document.getElementById('pick').innerHTML='<p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p>'}
  for(const c of ['haiti','philippines','nigeria','drycorridor','yemen','southsudan'])document.getElementById('t-'+c).setAttribute('aria-current',c===k);
  kpis(k);loadCase(k).then(()=>{if(cur!==k)return;keyKey();draw()});
  document.getElementById('transport').innerHTML=TRANSPORT[k];document.getElementById('find').innerHTML=CASES[k].find.map(s=>`<li>${s}</li>`).join('');
  document.getElementById('gaps').innerHTML=CASES[k].gaps.map(s=>`<li>${esc(s)}</li>`).join('');
+ {const f=document.getElementById('find'),btn=document.getElementById('find-more'),n=CASES[k].find.length-3;f.classList.remove('open');btn.hidden=n<=0;btn.textContent=`Show ${n} more`;btn.onclick=()=>{const o=f.classList.toggle('open');btn.textContent=o?'Show fewer':`Show ${n} more`}}
+ document.getElementById('tbl-n').textContent=rowsFor(k).length;
  document.getElementById('tl-title').textContent=`${CASES[k].name}: decisions against the shock`;
- table(k);drawTL();glossify(document.body);gFocus(k,true)}
+ setHead(k);table(k);drawTL();glossify(document.body)}
 document.getElementById('key').addEventListener('change',e=>{if(Date.now()-gJust<400){e.target.checked=!e.target.checked;return}const l=e.target.dataset.l;if(l){show[l]=e.target.checked;l==='detail'?restyle():draw()}});
 function keyKey(){const k=cur;if(!D[CASES[k].code])return;document.getElementById('key').innerHTML=keyHTML(k);for(const l of document.querySelectorAll('#key label'))for(const n of [...l.childNodes])if(n.nodeType===3&&n.nodeValue.trim()){const sp=document.createElement('span');n.replaceWith(sp);sp.append(n)}}
 const caseLoads={};
@@ -441,7 +464,7 @@ function matrix(){const m=document.getElementById('mx');let h='<div class="h"></
    h+=`<div class="c" role="cell" style="${rs.length?`background:rgba(168,85,27,${Math.min(.05+.04*rs.length,.22)})`:''}">${rs.map(r=>`<button class="dot ${({Haiti:'h',Philippines:'p',Nigeria:'n','Dry Corridor':'g',Yemen:'y','South Sudan':'s'})[r.case]}" data-id="${esc(r.entry_id)}" data-case="${CASEKEY[r.case]}" title="${esc(r.org_name+', '+r.decision_date+': '+r.response_option)}" aria-label="${esc(r.org_name+': '+r.response_option)}"></button>`).join('')}</div>`}}
  m.innerHTML=h}
 document.getElementById('mx').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;
- const go=()=>{const tr=document.getElementById('r-'+b.dataset.id);if(!tr)return;tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('hl');setTimeout(()=>tr.classList.remove('hl'),2400)};
+ const go=()=>{const tr=document.getElementById('r-'+b.dataset.id);if(!tr)return;document.getElementById('tbl-d').open=true;tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('hl');setTimeout(()=>tr.classList.remove('hl'),2400)};
  if(cur!==b.dataset.case){location.hash='#'+b.dataset.case;setTimeout(go,80)}else go()});
 // Front-page globe: one highlighted country and marker per case; more cases only need an entry here.
 const GLOBE={HTI:'haiti',PHL:'philippines',NGA:'nigeria',GTM:'drycorridor',HND:'drycorridor',YEM:'yemen',SSD:'southsudan'},GPT={haiti:[-72.4,18.9],philippines:[121.8,12.6],nigeria:[13.16,11.85],drycorridor:[-88.2,14.6],yemen:[44.2,15.4],southsudan:[30.5,7.6]};
@@ -451,77 +474,7 @@ let gFocus=()=>{};
 const CHK=[['Panama Canal','maritime',-79.68,9.08],['Dover Strait','maritime',1.45,51.0],['Strait of Gibraltar','maritime',-5.6,35.95],['Turkish Straits','maritime',29.05,41.1],['Suez Canal','maritime',32.35,30.5],['Strait of Bab al-Mandab','maritime',43.33,12.58],['Strait of Hormuz','maritime',56.4,26.55],['Strait of Malacca','maritime',100.6,2.9],
  ['US Gulf Coast ports','coastal',-90.6,29.4],['Brazil’s southern ports','coastal',-48.5,-25.5],['Black Sea ports','coastal',31.5,46.3],
  ['US inland waterways and rail network','inland',-90.2,38.6],['Brazil’s inland road network','inland',-55.5,-13.0],['Black Sea rail network','inland',38.5,48.5]];
-fetch('world.json').then(r=>r.json()).then(W=>{
- const S=360,svg=d3.select('#globe').attr('viewBox',`0 0 ${S} ${S}`),proj=d3.geoOrthographic().scale(S/2-2).translate([S/2,S/2]).precision(.4),p=d3.geoPath(proj);
- const openCase=k=>{
-  const map=document.getElementById('case-map');
-  const go=()=>{
-   map.focus({preventScroll:true});
-   map.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  };
-  const hash='#'+k;
-  if(location.hash===hash){go();return}
-  window.addEventListener('hashchange',go,{once:true});
-  location.hash=hash;
- };
- const sea=svg.append('path').datum({type:'Sphere'}).attr('class','g-sea'),gr=svg.append('path').datum(d3.geoGraticule10()).attr('class','g-grat');
- const land=svg.append('g').selectAll('path').data(W.features).join('path').attr('class',d=>GLOBE[d.id]?'g-case':'g-land').on('click',(e,d)=>{if(GLOBE[d.id])openCase(GLOBE[d.id])});
- land.filter(d=>GLOBE[d.id]).append('title').text(d=>document.getElementById('t-'+GLOBE[d.id]).textContent);
- const rim=svg.append('path').datum({type:'Sphere'}).attr('class','g-rim');
- const caseLayer=svg.append('g');
- const ck=svg.append('g').attr('class','g-chk').selectAll('g').data(CHK).join('g')
-  .attr('role','button').attr('tabindex',0).attr('aria-pressed','false')
-  .attr('aria-label',d=>d[0]+', '+d[1]+' trade chokepoint');
- const selection=document.getElementById('globe-selection');
- const showChokepoint=d=>{
-  ck.attr('aria-pressed',p=>p===d?'true':'false');
-  const name=document.createElement('strong');name.textContent=d[0];
-  selection.replaceChildren(name,document.createTextNode(' · '+d[1][0].toUpperCase()+d[1].slice(1)+' food trade chokepoint'));
-  selection.scrollIntoView({block:'nearest',behavior:'instant'});
- };
- ck.on('keydown',(e,d)=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();showChokepoint(d)}
- });
- ck.append('title').text(d=>`${d[0]}: ${d[1]} chokepoint in global food trade (Chatham House, 2017)`);
- ck.append('circle').attr('r',16).attr('class','g-hit');
- ck.append('path').attr('d','M0,-5L5,0L0,5L-5,0Z');
- const mk=caseLayer.selectAll('a').data(Object.keys(GPT)).join('a').attr('href',k=>'#'+k).attr('aria-label',k=>document.getElementById('t-'+k).textContent);
- // Resolve overlapping touch targets by distance to the visible glyph, not SVG stacking order.
- const active=()=>[...mk.nodes(),...ck.nodes()].filter(n=>n.getAttribute('display')!=='none');
- svg.on('click',e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  let marker=e.target.closest('#globe a,#globe [role="button"]');
-  if(e.detail>0&&marker){
-   const [x,y]=d3.pointer(e,svg.node());
-   let nearest=Infinity;
-   for(const n of active()){
-    const isCase=n.localName==='a',d=n.__data__,[mx,my]=proj(isCase?GPT[d]:[d[2],d[3]]);
-    const dist=Math.hypot(x-mx,y-my);
-    if(dist<=(isCase?20:16)&&dist<nearest){nearest=dist;marker=n}
-   }
-  }
-  if(!marker)return;
-  e.preventDefault();
-  if(marker.localName==='a')openCase(marker.__data__);else showChokepoint(marker.__data__);
- },true);
- mk.append('title').text(k=>document.getElementById('t-'+k).textContent);
- mk.append('circle').attr('r',20).attr('class','g-hit');
- mk.append('circle').attr('r',6).attr('class','g-pt');
- const lab=mk.append('text').attr('class','g-lab').attr('dy','0.35em').text(k=>CASES[k].name);
- const redraw=()=>{sea.attr('d',p);gr.attr('d',p);land.attr('d',p).classed('on',d=>GLOBE[d.id]===cur);rim.attr('d',p);
-  const c=proj.invert([S/2,S/2]);
-  mk.attr('display',k=>d3.geoDistance(GPT[k],c)<1.4?null:'none').classed('on',k=>k===cur).attr('transform',k=>`translate(${proj(GPT[k])})`);
-  ck.attr('display',d=>d3.geoDistance([d[2],d[3]],c)<1.45?null:'none').attr('transform',d=>`translate(${proj([d[2],d[3]])})`);
-  mk.select('.g-pt').attr('r',k=>k===cur?8:6);
-  lab.attr('display',k=>k===cur?null:'none');
-  lab.each(function(k){const x=proj(GPT[k])[0],left=k==='drycorridor'||(k!=='haiti'&&x>S*0.62);d3.select(this).attr('x',left?-12:12).attr('text-anchor',left?'end':'start')})};
- // Start rotation on the globe surface, not on an interactive marker.
- svg.call(d3.drag().filter(e=>!e.ctrlKey&&!e.button&&!e.target.closest('a,[role=button]')).clickDistance(5).on('start',()=>svg.interrupt()).on('drag',e=>{const r=proj.rotate();proj.rotate([r[0]+e.dx*.5,Math.max(-70,Math.min(70,r[1]-e.dy*.5)),0]);redraw()}));
- gFocus=(k,anim)=>{if(!GPT[k])return;const r=proj.rotate();let lon=-GPT[k][0];while(lon-r[0]>180)lon-=360;while(lon-r[0]<-180)lon+=360;
-  const t=[lon,-GPT[k][1]*.6,0],i=d3.interpolate(r,t);
-  if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){proj.rotate(t);redraw();return}
-  svg.transition().duration(1100).ease(d3.easeCubicInOut).tween('turn',()=>s=>{proj.rotate(i(s));redraw()})};
- gFocus(cur||'haiti',false)}).catch(()=>{document.querySelector('.globe').hidden=true});
+
 initGL();fetch('data/common.json').then(r=>r.json()).then(j=>{D=j;setCase();matrix()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
 }</script>
 </body></html>
