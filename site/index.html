@@ -88,6 +88,14 @@ footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.cases a{transition:none}}
 .hook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;max-width:62ch;margin:18px 0 0;padding:14px 16px;border-left:4px solid var(--mag);background:var(--card);border-radius:0 8px 8px 0;font-size:16px;line-height:1.45}.hook .big{font-size:36px;font-weight:800;line-height:1;color:var(--mag);white-space:nowrap}.finds.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}
 @media(max-width:600px){.hook{grid-template-columns:minmax(0,1fr)}}
+.nodes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.nodes li{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.nodes li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:26px;width:8px;height:2px;background:var(--ink)}
+.nodes .nn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;margin-bottom:4px}
+.nodes h3{margin:0;font-size:17px;line-height:1.2}.nodes p{margin:0;font-size:14.5px;line-height:1.45;flex:1}
+.nodes .here{border-color:var(--mag);border-width:2.5px;background:light-dark(#fdf0f6,#2a1a24)}.nodes .here .nn{background:var(--mag);color:#fff}
+.nodes .pin{font-size:12px;font-weight:800;color:var(--mag);margin-top:6px}.nodes .also .pin{color:var(--mute)}
+@media(max-width:900px){.nodes{grid-template-columns:minmax(0,1fr)}.nodes li:not(:last-child)::after{right:auto;left:26px;top:auto;bottom:-9px;width:2px;height:8px}}
 </style></head><body>
 <header class="band"><div class="wrap hd"><div>
 <p class="brand"><img src="emblem.webp" alt="" width="34" height="34">Rethinking Early Warning</p>
@@ -144,14 +152,17 @@ footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
 <p class="small">A pilot from public documents: it describes a pattern and tests nothing. <a href="atlas.html#mx-title">See what drove each choice in all six crises.</a></p>
 </div></section>
 
-<section class="band rule"><div class="wrap">
-<h2>Why this matters for early warning</h2>
-<p class="intro">Most early warning starts from data and hopes action follows. Rethinking Early Warning starts from the decision and works backward.</p>
-<ol class="steps">
-<li class="here"><h3>Map how decisions are made<span class="pin">This atlas</span></h3><p>From documents here; interviews with local organizations fill the gaps.</p></li>
-<li><h3>Find the information already there</h3><p>Forecasts and food security data, often public in time.</p></li>
-<li><h3>Set a trigger for that decision</h3><p>A threshold tied to an action the organization is ready to take, starting with malnutrition treatment.</p></li>
+<section class="band rule" id="rew"><div class="wrap">
+<h2>Where this fits in Rethinking Early Warning</h2>
+<p class="intro">Rethinking Early Warning is a five-step cycle built around decisions, not indicators. The atlas is the starting point: it sorts 137 real decisions into 11 types of response and records what prompted each one. The later steps are built for those types.</p>
+<ol class="nodes">
+<li class="here"><span class="nn">1</span><h3>Map decisions</h3><p>Who decides what, on which information, and how much risk they accept.</p><span class="pin">This atlas, plus interviews</span></li>
+<li><span class="nn">2</span><h3>Design triggers</h3><p>For each type of decision, which signals and thresholds should prompt it.</p></li>
+<li><span class="nn">3</span><h3>Watch signals</h3><p>Track forecasts, prices, ports and conflict against those thresholds.</p></li>
+<li><span class="nn">4</span><h3>Decide, with people</h3><p>Analysts review the evidence and approve the action. Nothing is automatic.</p></li>
+<li class="also"><span class="nn">5</span><h3>Learn</h3><p>Compare new decisions with past ones and adjust the triggers.</p><span class="pin">The atlas is the baseline</span></li>
 </ol>
+<p class="small">The first decision type is malnutrition treatment, where the atlas shows warnings least often led to early action. Cash transfers come next.</p>
 </div></section>
 
 <footer class="band rule"><div class="wrap">
