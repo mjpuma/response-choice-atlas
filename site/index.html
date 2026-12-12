@@ -1,527 +1,216 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Response Choice Atlas</title>
-<meta name="description" content="What humanitarian responders chose, where, and why: a catalog and map of food security and nutrition decisions in six crises (Haiti, the Philippines, Nigeria, Guatemala and Honduras, Yemen, South Sudan), built from public documents.">
+<meta name="description" content="When a crisis warning arrives, what do humanitarian organizations actually decide to do, and why? 137 documented decisions from six crises, for Rethinking Early Warning at Columbia University.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Response Choice Atlas">
-<meta property="og:description" content="What humanitarian responders chose, where, and why. Food security and nutrition decisions in six crises, mapped from public documents. Exploratory pilot.">
+<meta property="og:description" content="When a warning arrives, what do humanitarian organizations decide to do, and why? 137 documented decisions from six crises. Exploratory pilot for Rethinking Early Warning.">
 <meta property="og:url" content="https://mjpuma.github.io/response-choice-atlas/">
 <meta property="og:image" content="https://mjpuma.github.io/response-choice-atlas/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Response Choice Atlas logo: a globe and compass over a landscape with a signpost, market stall, cattle and grain">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<script>
+// Old links such as /#haiti pointed at the case map, which now lives on atlas.html.
+(function(){var h=location.hash.slice(1),k=['haiti','philippines','nigeria','drycorridor','yemen','southsudan','about','terms','case-map'];if(k.indexOf(h)>-1)location.replace('atlas.html#'+h)})();
+</script>
 <style>
-/* VOICE: a survey sheet for program staff and donors; plain, exact, calm.
-   IDEA: a surveyor's map sheet, with the legend panel in the margin.
-   PICTURE: the country drawn large, decisions as magenta fills, need and context hatched in contour brown.
-   COLOUR and TYPE: sea #bfe3ee, land #fbfbf2, contour #a8551b, ink #13242e, route magenta #d6127e; Overpass.
-   LAYOUT: map plus margin legend first, then timeline, findings, the full decision table, caveats. */
-:root{--road:light-dark(#5c5247,#c2b4a0);color-scheme:light dark;--sea:light-dark(#bfe3ee,#123441);--land:light-dark(#fbfbf2,#1a2a31);--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9f0ee);--mute:light-dark(#566b74,#9fb3b8);--brown:light-dark(#a8551b,#d98c4f);--mag:#d6127e;--pw:light-dark(#1b67b3,#4f9be0);--teal:light-dark(#0b5d63,#5fb8b6);--rule:light-dark(#d9d6c6,#2c3f46)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123441);--land:light-dark(#fbfbf2,#1a2a31);--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e9f0ee);--mute:light-dark(#566b74,#9fb3b8);--brown:light-dark(#a8551b,#d98c4f);--mag:#d6127e;--teal:light-dark(#0b5d63,#5fb8b6);--rule:light-dark(#d9d6c6,#2c3f46);--card:light-dark(#ffffff,#14262e)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
-h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
-.sub{font-size:clamp(18px,2vw,22px);line-height:1.35;max-width:46ch;margin:0 0 14px;font-weight:600;text-wrap:balance}.lede{max-width:70ch;margin:0;color:var(--mute)}.defn{max-width:70ch;margin:16px 0 0;padding:10px 14px;border-left:3px solid var(--brown);background:var(--land);border-radius:0 6px 6px 0;font-size:15px;line-height:1.45}.defn p{margin:0}.defn p+p{margin-top:8px}.tag{display:inline-block;border:1.5px solid var(--brown);color:var(--brown);border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-bottom:14px}
-.switch{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
-.switch a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
-.switch a[aria-current=true]{background:var(--ink);color:var(--bg)}.switch a:focus-visible,button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
-.sheet{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
-.mkl{display:flex;flex-direction:column;gap:6px}.mkl>span{display:flex;align-items:center;gap:9px}.mkl svg{flex:none;width:22px}.mapbox{position:relative;background:var(--sea);min-height:560px}#map path,#map circle{vector-effect:non-scaling-stroke}.mapbox>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#gl{position:absolute;inset:0}.pwm{pointer-events:auto;cursor:pointer}
-.basenote{position:absolute;top:8px;left:8px;margin:0;font-size:12px;background:var(--land);color:var(--mute);padding:3px 8px;border-radius:4px;opacity:.92}
-.maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-scale{border-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--land) 85%,transparent);font:700 12px Overpass,system-ui,sans-serif}
-.legend{padding:20px;border-left:1.5px solid var(--ink);display:flex;flex-direction:column;gap:16px;background:var(--bg)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.kpis b{display:block;font-size:30px;line-height:1;font-weight:800}.kpis span{font-size:13px;color:var(--mute)}
-.key{display:grid;gap:7px;font-size:14px}.key label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:28px}
-.sw{width:22px;height:14px;border:1.5px solid var(--ink);flex:none}.key input{width:18px;height:18px;flex:none;accent-color:var(--mag)}
-#pick{font-size:14px;border-top:1px solid var(--rule);padding-top:12px}#pick h3{margin:0 0 6px;font-size:16px}#pick ul{margin:0;padding-left:18px}#pick li{margin-bottom:6px}
-.note{font-size:13px;color:var(--mute)}
-.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
-.transport{max-width:78ch}.transport p{margin:0 0 10px}.find li{margin-bottom:10px}.find b{color:var(--mag)}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}th{font-size:13px;color:var(--mute);font-weight:600}
-td.d{white-space:nowrap}.pill{display:inline-block;font-size:12px;padding:0 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.flag{color:var(--mag);font-weight:600}a{color:var(--teal)}
-details summary{cursor:pointer;font-size:13px;color:var(--teal);font-weight:600}.il{margin:6px 0 0;padding-left:16px;font-size:13px;line-height:1.4}.il li{margin:4px 0}.rel{font-size:11px;font-weight:700;padding:1px 5px;border-radius:3px;background:var(--rule);white-space:nowrap}.rel.cited{background:var(--teal);color:#fff}.rel.available{background:#f3d9c4}.rel.arrived{background:#eee}td.ic{min-width:180px}
-.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 28px;margin:14px 0 0}.gloss dt{font-weight:700}.gloss dd{margin:2px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
-abbr[data-g]{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1px;cursor:help}
-.gtip{position:fixed;box-sizing:border-box;z-index:50;display:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:9px 11px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.2)}.gtip b{margin-right:4px}
-.pwcard{position:absolute;z-index:5;display:none;background:var(--land);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.35;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.pwcard a.go{display:inline-block;margin-top:8px;background:var(--pw);color:#fff;font-weight:700;text-decoration:none;padding:6px 10px;border-radius:5px}.pwcard button{position:absolute;top:2px;right:4px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}.pwm{cursor:pointer}.pwm:hover .pwh{opacity:.35}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;max-width:260px;opacity:0;transition:opacity .12s}
-pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
-@media(max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}.legend{border-left:0;border-top:1.5px solid var(--ink)}.mapbox{min-height:440px}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.mapbox{min-height:360px}}
-.hd{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,33vw,400px);gap:clamp(20px,3vw,40px);align-items:center}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:34px;height:34px;border-radius:50%;display:block}
-.globe{margin:0;width:100%}#globe{display:block;width:100%;height:auto;aspect-ratio:1;cursor:grab;touch-action:none;overflow:visible}#globe:active{cursor:grabbing}#globe a{cursor:pointer}
-.globe figcaption{font-size:12px;line-height:1.35;color:var(--mute);text-align:center;margin-top:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.rule{border-top:1.5px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--brown);margin:0 0 10px}.brand img{width:34px;height:34px;border-radius:50%;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin-bottom:18px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;font-weight:800;margin:0 0 6px;text-wrap:balance}
+.kicker{font-size:clamp(15px,1.6vw,17px);font-weight:800;color:var(--mag);margin:0 0 18px;letter-spacing:.01em}
+.q{font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:600;margin:0 0 18px;max-width:28ch;text-wrap:balance}
+.lede{max-width:62ch;margin:0 0 14px}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.intro{max-width:64ch;color:var(--mute);margin:0 0 28px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,36vw,430px);gap:clamp(20px,4vw,56px);align-items:center}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+/* globe */
+.globe{margin:0}#globe{display:block;width:100%;height:auto;aspect-ratio:1;cursor:grab;touch-action:none;overflow:visible}#globe:active{cursor:grabbing}
+.globe figcaption{font-size:13px;line-height:1.4;color:var(--mute);text-align:center;margin-top:8px}
 .g-sea{fill:var(--sea)}.g-rim{fill:none;stroke:var(--ink);stroke-width:1.5}.g-grat{fill:none;stroke:var(--ink);stroke-opacity:.08;stroke-width:.6}
 .g-land{fill:var(--land);stroke:var(--mute);stroke-opacity:.6;stroke-width:.35}
-.g-case{fill:var(--mag);fill-opacity:.4;stroke:var(--mag);stroke-width:.7;cursor:pointer}.g-case.on,.g-case:hover{fill-opacity:.85}
-.globe figcaption svg{width:9px;height:9px;display:inline;cursor:default}.g-chk path{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}.g-chk [role=button]{cursor:pointer}.g-chk [role=button]:is(:hover,:focus-visible,[aria-pressed=true]) path{fill:var(--ink);stroke:var(--bg);stroke-width:2}.g-chk [role=button]:focus-visible{outline:none}.globe-selection{display:block;margin-top:8px;color:var(--ink);font-size:13px}.globe-selection:not(:empty){padding:7px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--land)}.g-hit{fill:transparent}.g-pt{fill:var(--mag);stroke:var(--bg);stroke-width:2}#globe a.on .g-pt{fill:var(--ink)}#globe a:hover .g-pt{stroke:var(--ink)}
-.g-lab{font-size:11px;font-weight:650;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
-#globe a:focus-visible{outline:none}#globe a:focus-visible .g-pt{stroke:var(--mag);stroke-width:3}
-.brand{font-weight:800;font-size:15px;color:var(--brown);margin:0 0 10px;letter-spacing:.01em}.brand a{color:inherit;text-decoration:none}
-.mx{display:grid;grid-template-columns:170px repeat(10,minmax(92px,1fr));min-width:1130px;font-size:14px}
-.mx .h{font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px 8px;align-self:end;line-height:1.25}
-.mx .rl{font-weight:600;padding:10px 10px 10px 0;border-top:1px solid var(--rule)}.mx .rl.n{color:var(--mag)}
-.mx .c{border-top:1px solid var(--rule);border-left:1px solid var(--rule);padding:9px;min-height:58px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
-.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--bg);padding:0;cursor:pointer}.dot.h{background:var(--brown)}.dot.p{background:var(--teal)}.dot.n{background:var(--ink)}.dot.g{background:light-dark(#6b4fa0,#b39ddb)}.dot.y{background:light-dark(#b5651d,#e0a060)}.dot.s{background:light-dark(#2e7d32,#81c784)}
-.dot:focus-visible{outline:3px solid var(--mag);outline-offset:1px}
-tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
-.about p{max-width:70ch}.links a{white-space:nowrap}
-@media(max-width:720px){.hd{grid-template-columns:minmax(0,1fr);gap:22px}.globe{width:min(100%,360px);justify-self:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+.g-case{fill:var(--mag);fill-opacity:.45;stroke:var(--mag);stroke-width:.7;cursor:pointer}.g-case:hover{fill-opacity:.85}
+.g-hit{fill:transparent}.g-pt{fill:var(--mag);stroke:var(--bg);stroke-width:2}
+#globe a{cursor:pointer}#globe a:hover .g-pt,#globe a:focus-visible .g-pt{stroke:var(--ink);stroke-width:2.5}#globe a:focus-visible{outline:none}
+.g-lab{font-size:11.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+/* example decision */
+.eg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:18px 20px}
+.card dl{margin:0;display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:9px 14px;font-size:15.5px;line-height:1.45}
+.card dt{color:var(--mute);font-weight:600}.card dd{margin:0}
+.card .src{margin:14px 0 0;font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px}
+.card h3{margin:0 0 12px;font-size:15px;color:var(--brown);font-weight:800}
+.eg ul{margin:0;padding-left:20px}.eg li{margin-bottom:8px}
+/* cases */
+.axis{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 10px}
+.axis span:nth-child(2){flex:1;height:2px;background:linear-gradient(90deg,var(--teal),var(--brown))}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.cases a{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 18px;border:1.5px solid var(--ink);border-radius:10px;text-decoration:none;background:var(--card);transition:transform .15s}
+.cases a:hover{transform:translateY(-2px);border-color:var(--mag)}
+.cases .w{font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.cases .w.long{color:var(--teal)}.cases .w.short{color:light-dark(#7a6a1a,#d6c46a)}.cases .w.none{color:var(--brown)}
+.cases b{font-size:19px;line-height:1.2}
+.cases p{margin:0;font-size:15px;line-height:1.45;color:var(--mute);flex:1}
+.cases .n{font-size:14px;font-weight:700;color:var(--ink)}.cases .n::after{content:" \2192";color:var(--mag)}
+/* findings */
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin:0;padding:0;list-style:none}
+.finds li{border-top:3px solid var(--mag);padding-top:14px}
+.finds .big{display:block;font-size:clamp(34px,4vw,46px);line-height:1;font-weight:800;margin-bottom:8px}
+.finds h3{margin:0 0 8px;font-size:19px;line-height:1.25}
+.finds p{margin:0;font-size:15.5px}
+.small{font-size:14px;color:var(--mute);max-width:72ch;margin:22px 0 0}
+/* REW steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s;margin:0;padding:0;list-style:none;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.steps li{padding:20px 22px;counter-increment:s;background:var(--card)}
+.steps li+li{border-left:1.5px solid var(--ink)}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:10px}
+.steps li.here{background:light-dark(#fdf0f6,#2a1a24)}
+.steps li.here::before{background:var(--mag);color:#fff}
+.steps h3{margin:0 0 6px;font-size:18px;line-height:1.25}.steps p{margin:0;font-size:15.5px}
+.steps .pin{display:inline-block;font-size:12px;font-weight:800;color:var(--mag);margin-left:8px;vertical-align:4px}
+.not{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.not ul{margin:0;padding-left:20px;font-size:15.5px}.not li{margin-bottom:6px}
+footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
+@media(max-width:900px){.hd,.eg,.not{grid-template-columns:minmax(0,1fr)}.globe{width:min(100%,380px);justify-self:center}.cases,.finds{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.steps li+li{border-left:0;border-top:1.5px solid var(--ink)}}
+@media(max-width:600px){.cases,.finds{grid-template-columns:minmax(0,1fr)}.card dl{grid-template-columns:minmax(0,1fr);gap:2px}.card dd{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.cases a{transition:none}}
+</style></head><body>
+
 <header class="band"><div class="wrap hd"><div>
 <p class="brand"><img src="emblem.webp" alt="" width="34" height="34">Rethinking Early Warning</p>
-<span class="tag">Exploratory pilot · analysis in progress · not operational</span>
+<span class="tag">Exploratory pilot · not operational</span>
 <h1>Response Choice Atlas</h1>
-<p class="sub">How humanitarian organizations chose food security and nutrition responses in six crises, coded from public documents.</p>
-<p class="lede">137 decisions from six crises.</p>
-<div class="defn" id="what-decision"><p><b>What we mean by a decision.</b> One organization’s documented choice about how to respond to a crisis: what to do, for whom, where, and when relative to the warning. Most (84 of 137) choose a type of program, such as malnutrition treatment, cash or food; the rest decide funding, supply routes, access, plans or suspensions. For each, we record what information was available at the time and what the document says drove the choice.</p></div>
-<nav class="switch" aria-label="Case"><a href="#haiti" id="t-haiti">Haiti, March to June 2024</a><a href="#philippines" id="t-philippines">Philippines, Fung-wong 2025</a><a href="#nigeria" id="t-nigeria">Nigeria, Maiduguri flood 2024</a><a href="#drycorridor" id="t-drycorridor">Guatemala and Honduras, drought 2026</a><a href="#yemen" id="t-yemen">Yemen, port blockade 2017</a><a href="#southsudan" id="t-southsudan">South Sudan, floods 2024</a><a href="#about" id="t-about">About and data</a></nav>
-</div><figure class="globe"><svg id="globe" role="group" aria-label="Globe of atlas cases and food trade chokepoints"></svg><figcaption>Drag to rotate. Select a round marker to open its case.<br><svg width="9" height="9" viewBox="-4.5 -4.5 9 9" aria-hidden="true" style="vertical-align:-1px"><path d="M0,-3.4L3.4,0L0,3.4L-3.4,0Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/></svg> Select a diamond to identify one of the 14 food trade chokepoints named by <a href="https://www.chathamhouse.org/2017/06/chokepoints-and-vulnerabilities-global-food-trade">Chatham House (2017)</a>.<span id="globe-selection" class="globe-selection" role="status" aria-atomic="true"></span></figcaption></figure></div></header>
-
-<section class="sheet" id="case-map" tabindex="-1" aria-label="Case map">
-<div class="mapbox" id="mapbox"><div id="gl" role="img" aria-label="Map of documented decisions"></div><svg id="map" aria-hidden="false"></svg><p class="basenote" id="basenote" hidden>Street map unavailable here; showing the outline map.</p><div class="tip" id="tip"></div><div class="pwcard" id="pwcard"></div></div>
-<aside class="legend">
-<div class="kpis" id="kpis"></div>
-<div class="key" id="key"></div>
-<div id="pick"><p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p></div>
-<p class="note">A map of where documents record action is not a map of need. Decisions reported only at national level cannot be placed and are listed in the table below.</p>
-</aside>
-</section>
-
-<section class="band" style="padding-bottom:0"><div class="wrap">
-<h2>Roads, rail and ports</h2>
-<div class="transport" id="transport"></div>
-<p class="note">No decision in the catalog mentions rail. Roads, ports, rivers and aircraft appear; rail does not.</p>
-</div></section>
-
-<section class="band"><div class="wrap">
-<h2 id="tl-title">Decisions against the shock</h2>
-<p class="note" id="tl-note"></p>
-<div class="fig" id="tlbox"><svg id="tl" role="img" aria-label="Timeline of decisions"></svg></div>
-<div class="key" style="grid-auto-flow:column;justify-content:start;gap:18px;margin-top:10px;font-size:13px">
-<span><span class="sw" style="display:inline-block;background:var(--mag);border-radius:50%;width:12px;height:12px;vertical-align:-1px"></span> nutrition treatment</span>
-<span><span class="sw" style="display:inline-block;background:var(--brown);border-radius:50%;width:12px;height:12px;vertical-align:-1px"></span> prevention or nutrition-sensitive</span>
-<span><span class="sw" style="display:inline-block;background:var(--mute);border-radius:50%;width:12px;height:12px;vertical-align:-1px"></span> other</span>
-<span id="tl-ikey"><svg width="14" height="12" style="vertical-align:-1px"><path d="M7,0L13.5,12L0.5,12Z" fill="var(--teal)"/></svg> information as released</span></div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap cols">
-<div><h2>What the pilot shows</h2><ul class="find" id="find"></ul></div>
-<div><h2>What it cannot show yet</h2><ul class="find" id="gaps"></ul></div>
-</div></section>
-
-<section class="band" style="padding-top:0" aria-labelledby="mx-title"><div class="wrap">
-<h2 id="mx-title">What drove each choice, all six cases</h2>
-<p class="lede">In the typhoon, conflict and flood cases, forecast and pre-agreed triggers led to cash, shelter, livelihood protection, plans and funding, never to nutrition. The Dry Corridor drought is the exception: four nutrition decisions there follow a pre-agreed trigger, with malnutrition screening and treatment written into the plans. Nine of the 26 nutrition decisions across all cases state no reason; the rest followed an assessment, a request, a supply problem, routine preparedness or the flood itself. Security shocks in Haiti went mostly into logistics and access (7 of 17) and into suspensions (4); the Maiduguri flood’s direct damage went into evacuation, hot meals, moving a treatment centre and suspending feeding sites.</p>
-<div class="key" style="grid-auto-flow:column;justify-content:start;gap:18px;margin:16px 0 10px;font-size:13px">
-<span><span class="dot h" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Haiti, March to June 2024</span>
-<span><span class="dot p" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Philippines, Fung-wong 2025</span>
-<span><span class="dot n" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Nigeria, Maiduguri flood 2024</span>
-<span><span class="dot g" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Guatemala and Honduras, drought 2026</span>
-<span><span class="dot y" style="display:inline-block;vertical-align:-4px;cursor:default"></span> Yemen, port blockade 2017</span>
-<span><span class="dot s" style="display:inline-block;vertical-align:-4px;cursor:default"></span> South Sudan, floods 2024</span></div>
-<div class="scroll"><div class="mx" id="mx" role="table" aria-label="Decisions by what drove them and what was chosen"></div></div>
-<p class="note">Each dot is one decision, placed by what its document says prompted it (columns) and the kind of response chosen (rows). Select a dot to see it in the table. Groups are coded by hand from the catalog; with 137 decisions from six cases this describes a pattern and tests nothing.</p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>Every decision in this case</h2>
-<p class="note">Haiti and Philippines passages were checked against their sources on 3 December 2026, and Nigeria, Dry Corridor, Yemen and South Sudan passages on 4 December. Nine were corrected to the source’s exact wording and four re-sourced; three could be checked only against search-engine excerpts, because the pages would not open. Each row’s status says which. Where several documents report the same decision, the table shows the organization’s own account first and lists the others; where they disagree, both versions are kept. Flags mark rationales that look reconstructed or that two documents tell differently.</p>
-<div class="scroll"><table class="stack" id="tbl"><thead><tr><th>When</th><th>Organization</th><th>Decision</th><th>Nutrition link</th><th>Where</th><th>Stated driver</th><th>What was known</th><th>Source</th></tr></thead><tbody></tbody></table></div>
-</div></section>
-
-<section class="band about" id="about" style="padding-top:0"><div class="wrap cols">
-<div><h2>About this atlas</h2>
-<p>The Response Choice Atlas records how humanitarian organizations choose food security and nutrition responses: which program they picked, under what conditions, and what the documents say drove the choice. It starts from decisions rather than indicators, as part of the Rethinking Early Warning work of the Food for Humanity Initiative at Columbia University. Most of the organizations are UN agencies, NGOs, the Red Cross and Red Crescent, governments and pooled funds; a few are donors, coordination bodies or, in Yemen, a party to the conflict. Choices made by affected households are not included.</p>
-<p>Each decision is coded from a public document: appeals, situation reports, early action protocols, activation reports, after-action reviews and cluster minutes. Response options follow the three levels of <a href="https://fic.tufts.edu/wp-content/uploads/Responseananalysischoice-Maxwell2013.pdf">Maxwell and colleagues’ roadmap for response analysis</a> (2013): what is being protected, the program, and its design. Every row keeps the passage it rests on and a link to the source.</p>
+<p class="kicker">Six crises · 137 documented decisions</p>
+<p class="q">When a warning arrives, what do humanitarian organizations actually decide to do, and why?</p>
+<p class="lede">Early warning systems are good at saying what is happening: a typhoon is coming, a drought is forecast, malnutrition is rising. They say much less about what a given organization should do next, or when. Rethinking Early Warning starts from that second question. This atlas collects the evidence: what organizations chose in six recent crises, what they knew at the time, and what their own documents say drove the choice.</p>
+<div class="cta"><a class="btn primary" href="#cases">Choose a crisis</a><a class="btn" href="#example">What counts as a decision</a></div>
 </div>
-<div><h2>Read with care</h2>
-<ul class="find">
-<li>One decision can be reported by several documents. Each is kept as a separate report of the same decision, the organization’s own account is shown first, and disagreements are recorded rather than averaged. A fixed rule flags possible duplicates for a check by hand (<a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/duplicate_review.csv">28 pairs reviewed, none merged</a>).</li><li>Event identifiers: Fung-wong is GLIDE <a href="https://reliefweb.int/disaster/tc-2025-000204-phl">TC-2025-000204-PHL</a> and EM-DAT 2025-0954-PHL. The 2024 Nigeria floods carry GLIDE FL-2024-000159-NGA, from the IFRC appeal. No GLIDE number was found for the 2026 Central America drought. The 2024 South Sudan floods carry GLIDE FL-2024-000145-SSD; the Yemen blockade has none, as it is not a natural hazard. The Haiti crisis has no GLIDE number, and EM-DAT does not cover armed conflict, so it has no shared event ID.</li><li>This is an exploratory pilot. Nothing here is operational, and nothing is an assessment of any organization’s performance.</li>
-<li>Documents record what was done, not what people knew when they decided. Interviews with decision-makers fill that gap.</li>
-<li>Documents rarely show readiness: what was agreed or in place before a trigger, such as beneficiary lists, delivery arrangements, stock and funds. The atlas cannot yet show whether organizations were ready to act.</li>
-<li>Small and local organizations publish little, and access negotiations in conflict are deliberately unpublished, so both are undercounted.</li>
-<li>A map of documented action is not a map of need.</li>
-<li>The conflict bars for Haiti, Borno, Yemen and South Sudan come from ACLED as downloaded in December 2026, not the version decision-makers saw: ACLED has added sources and revised events since. Only weekly counts are published here; ACLED’s terms do not allow sharing the event data.</li>
-</ul>
-<p class="links"><a href="#terms">Terms and acronyms</a> · <a href="https://github.com/mjpuma/response-choice-atlas">Code and data on GitHub</a> · <a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/catalog_pilot.csv">Decision catalog (CSV)</a> · <a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/coverage_log.csv">Coverage log (CSV)</a> · <a href="https://mjpuma.github.io/">Michael J. Puma, Columbia University</a></p>
-</div></div></section>
+<figure class="globe"><svg id="globe" role="group" aria-label="Globe showing the six crises. Each marker opens that crisis in the atlas."></svg><figcaption>Select a marker to open that crisis. Drag to turn the globe.</figcaption></figure>
+</div></header>
 
-<section class="band" id="terms" style="padding-top:0"><div class="wrap">
-<h2>Terms and acronyms</h2>
-<p class="note">Underlined terms on this page show their meaning when you tap or hover over them.</p>
-<dl id="gloss" class="gloss"></dl>
+<section class="band rule" id="example"><div class="wrap eg">
+<div>
+<h2>What we mean by a decision</h2>
+<p>One organization’s documented choice about how to respond to a crisis: what to do, for whom, where, and when relative to the warning. Each one is taken from a public document, such as an appeal, a situation report or an anticipatory action plan, and every row keeps the passage and a link to the source.</p>
+<p>For each decision we ask the same questions:</p>
+<ul>
+<li><b>What was chosen?</b> Malnutrition treatment, cash, food, funding, supply routes, access, or a pause.</li>
+<li><b>What prompted it?</b> A forecast or pre-agreed trigger, an assessment, a request, the shock itself, or nothing stated.</li>
+<li><b>What was known at the time?</b> Which warnings and data were public on that date, and which ones the document cites.</li>
+</ul>
+<p>Coding many decisions the same way shows whether choices follow the warnings, or follow something else.</p>
+</div>
+<div class="card" aria-label="Example decision from the catalog">
+<h3>One decision from the catalog</h3>
+<dl>
+<dt>Who</dt><dd>UNICEF, under the Honduras anticipatory action framework</dd>
+<dt>When</dt><dd>5 March 2026, five and a half months before Honduras declared a drought emergency</dd>
+<dt>Chose to</dt><dd>Screen children and pregnant and breastfeeding women for malnutrition, provide therapeutic food, and train Ministry of Health staff</dd>
+<dt>For whom, where</dt><dd>About 9,390 people in five municipalities; US$400,000</dd>
+<dt>Prompted by</dt><dd>Seasonal forecasts reached a pre-agreed drought threshold</dd>
+<dt>Reason given</dt><dd>Weak health-system capacity to detect and manage malnutrition</dd>
+</dl>
+<p class="src">Source: OCHA and UN Honduras, anticipatory action framework for drought, approved March 2026. One of 137 rows in the catalog.</p>
+</div>
 </div></section>
 
-<footer class="band" style="padding-top:0"><div class="wrap note">
-<p>Ports: IMF PortWatch ports database (port IDs, names and locations; AIS vessel data via the UN Global Platform), retrieved 4 December 2026; each port links to its PortWatch page. Railways: © OpenStreetMap contributors (ODbL), via the Overpass API, 5 December 2026, status as OSM records it. Chokepoints: Bailey and Wellesley, Chokepoints and Vulnerabilities in Global Food Trade, Chatham House, 2017, Figure 6; positions approximate. Basemap: OpenFreeMap, built from OpenMapTiles; map data © OpenStreetMap contributors (ODbL); place names as OpenStreetMap records them locally. Boundaries: geoBoundaries gbOpen (simplified). Haiti need layer: communes and departments named in the IPC March to June 2024 projection as Phase 4 concentration areas, a partial list (FAO, 25 March 2024); not the IPC map. Philippines context: regions under the regular CERF typhoon framework (Bicol, Eastern Visayas, Caraga) and regions with most Kalmaegi deaths (OCHA flash update 1). Nigeria context: Maiduguri and Jere, about 40% flooded (hatched), and Borno, Adamawa and Yobe, the states in the lean-season nutrition crisis (outline). Point and city locations are approximate. Dry Corridor context: municipalities named in the 2025 and 2026 pre-agreed anticipatory action plans (hatched): Jocotán and Camotán (2025) and San Luis Jilotepeque and San Pedro Pinula (2026) in Guatemala; Texiguat, Vado Ancho, Curarén, Alubarén and Reitoca in Honduras. Nigeria, Guatemala, Honduras, Yemen and South Sudan roads: © OpenStreetMap contributors (ODbL), via the HOT exports on HDX (hotosm_nga_roads, hotosm_gtm_roads, hotosm_hnd_roads, hotosm_yem_roads, hotosm_ssd_roads), main roads only. Companion model: <a href="https://github.com/mjpuma/TherapeuticProvisioning">TherapeuticProvisioning</a>, which uses five of these cases as settings. Roads: © OpenStreetMap contributors (ODbL), via HDX “Haiti - Roads and Road Codes” and HOT’s “Philippines Roads (OpenStreetMap Export)”. Conflict events: ACLED (Armed Conflict Location &amp; Event Data), www.acleddata.com, downloaded 3 and 4 December 2026; weekly counts only. Disaster impact figures: EM-DAT, UCLouvain / CRED, Brussels, accessed 3 December 2026, www.emdat.be. Updated 3 December 2026.</p>
+<section class="band rule" id="cases"><div class="wrap">
+<h2>Six crises, from months of warning to none</h2>
+<p class="intro">The cases were chosen to span how much warning organizations had. Each opens a map of where decisions were recorded, a timeline of decisions against the shock, and the full table with sources.</p>
+<div class="axis" aria-hidden="true"><span>Months of warning</span><span></span><span>No warning</span></div>
+<ul class="cases">
+<li><a href="atlas.html#drycorridor"><span class="w long">Slow onset · months</span><b>Guatemala and Honduras, drought 2025 to 2026</b><p>A pre-agreed drought trigger fired twice, the second time months before El Niño was declared and Honduras declared an emergency.</p><span class="n">23 decisions</span></a></li>
+<li><a href="atlas.html#southsudan"><span class="w long">Forecast · months</span><b>South Sudan, floods 2024</b><p>Record Lake Victoria levels signalled floods months ahead, in a landlocked country where roads close in the rains.</p><span class="n">13 decisions</span></a></li>
+<li><a href="atlas.html#philippines"><span class="w short">Forecast · days</span><b>Philippines, Super Typhoon Fung-wong 2025</b><p>The first advisory came five days before landfall, and several anticipatory instruments triggered before it.</p><span class="n">25 decisions</span></a></li>
+<li><a href="atlas.html#nigeria"><span class="w short">Sudden · hours</span><b>Nigeria, Maiduguri flood 2024</b><p>A dam failed overnight in the lean season, flooding the hub of the northeast response inside a long conflict.</p><span class="n">27 decisions</span></a></li>
+<li><a href="atlas.html#haiti"><span class="w none">Conflict · none</span><b>Haiti, March to June 2024</b><p>An armed-group offensive closed the airport and port and cut the roads. The conflict itself is the shock.</p><span class="n">36 decisions</span></a></li>
+<li><a href="atlas.html#yemen"><span class="w none">Blockade · none</span><b>Yemen, port blockade 2017</b><p>Every port and airport closed on a single day, cutting off a country that imports most of its food.</p><span class="n">13 decisions</span></a></li>
+</ul>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>What the first 137 decisions show</h2>
+<p class="intro">A pilot from public documents. It describes a pattern and tests nothing.</p>
+<ul class="finds">
+<li><span class="big">0 of 12</span><h3>Warnings moved money, not nutrition</h3><p>Outside the Dry Corridor, 12 decisions followed a forecast or pre-agreed trigger. They went to cash, shelter, livelihoods, plans and funding. None was a nutrition decision. The Dry Corridor is the exception: there, nutrition was written into the plan before the trigger fired.</p></li>
+<li><span class="big">30 of 137</span><h3>Many decisions give no reason</h3><p>For 30 decisions the document does not say what prompted the choice. That includes 9 of the 26 nutrition decisions.</p></li>
+<li><span class="big">7 of 36</span><h3>Warnings are cited less than expected</h3><p>In Haiti, 7 of 36 decisions cite any of the warnings public at the time. In the Philippines, 6 of the 12 decisions taken before landfall cite a forecast or trigger.</p></li>
+</ul>
+<p class="small">Documents record what was done, not what people knew when they decided. Interviews with decision-makers fill that gap. <a href="atlas.html#mx-title">See what drove each choice across all six cases.</a></p>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>How this fits Rethinking Early Warning</h2>
+<p class="intro">Most early warning starts from indicators and hopes that action follows. Rethinking Early Warning starts from the decision and works back to the information. The atlas is the first step.</p>
+<ol class="steps">
+<li class="here"><h3>Map how decisions are made<span class="pin">This atlas</span></h3><p>Who decides, on what information, under which rules and budgets. The atlas does this from public documents across many organizations. Interviews with decision-makers, including local organizations that publish little, add what documents leave out.</p></li>
+<li><h3>Find the information already there</h3><p>FEWS NET, IPC analyses, seasonal forecasts and nutrition surveys. In these six cases, relevant warnings were often public before the decisions were made.</p></li>
+<li><h3>Build a trigger for that decision</h3><p>Not a new indicator: a rule an organization can act on, tied to an action it is ready to take. REW starts with malnutrition treatment, where the atlas shows warnings least often lead to early action, then cash transfers.</p></li>
+</ol>
+</div></section>
+
+<section class="band rule"><div class="wrap not">
+<div>
+<h2>Who made these decisions</h2>
+<p>Mostly UN agencies, NGOs, the Red Cross and Red Crescent, governments and pooled funds; a few donors and coordination bodies, and in Yemen a party to the conflict. Choices made by affected households are not included. Small and local organizations publish little, so they are undercounted.</p>
+</div>
+<div>
+<h2>What this is not</h2>
+<ul>
+<li>Not operational, and not a forecast.</li>
+<li>Not an assessment of any organization’s performance.</li>
+<li>Not a map of need: it shows where documents record action.</li>
+<li>Not yet able to show readiness, meaning what was agreed or in place before a trigger.</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band rule"><div class="wrap">
+<p>Part of Rethinking Early Warning, Food for Humanity Initiative, Columbia University. Updated December 2026.</p>
+<p><a href="atlas.html">Open the full atlas</a> · <a href="atlas.html#about">Method and caveats</a> · <a href="https://github.com/mjpuma/response-choice-atlas/blob/main/data/catalog_pilot.csv">Decision catalog (CSV)</a> · <a href="https://github.com/mjpuma/response-choice-atlas">Code and data on GitHub</a> · <a href="https://mjpuma.github.io/">Michael J. Puma, Columbia University</a></p>
 </div></footer>
 
-<script src="vendor/d3.min.js"></script><script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/d3.min.js"></script>
 <script>{
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CASES={haiti:{code:'HTI',name:'Haiti',shock:'2024-02-29',shockLabel:'Offensive begins 29 Feb',dom:['2024-02-20','2024-07-05'],
-  find:['<b>What was known, and when.</b> IOM counted 15,000 people newly displaced in the first week (9 March). FEWS NET put Cité Soleil in Emergency on 18 March. On 22 March the IPC update put 4.97 million people in Crisis or worse, and the first IPC malnutrition analysis came out the same month. Seven of 36 decisions cite any of these, six of them the IPC, and all six in news releases. None cites FEWS NET or conflict data.','<b>The places the information flagged are missing from the decisions.</b> The IPC malnutrition analysis put Croix-des-Bouquets in Critical (Phase 4), and FEWS NET reported in March that no food aid was planned there. No decision we found names it. By June IOM counted 270,000 displaced people in the south, nearly half the total; every decision that mentions displaced people is in the Ouest or Artibonite departments.','<b>The conflict record has been revised since.</b> In March FEWS NET, citing ACLED, counted 76 violent events in January 2024; today’s ACLED file holds 141 political violence events for that month (definitions may differ). In May FEWS NET reported a drop of about 60% in violent events and deaths after March; today’s file shows a drop of about a third. Of the January to June 2024 events now on file, 84% were added or last edited after 2024.','<b>Every documented decision was a response, not an anticipation.</b> The window starts at the offensive, so this is partly by design, but no document links any decision to a warning. The one rule-based payout was a rainfall insurance trigger in May, in the south, away from the violence.','<b>Four organizations stopped or paused work because of the violence.</b> GOAL suspended all programmes in early March, then restarted within weeks with food vouchers in Carrefour. Mercy Corps halted work in Port-au-Prince but kept distributing farm inputs in Nippes and Grand’Anse. Violence stopped Concern’s nutrition sessions in Cité Soleil, and CRS closed its Port-au-Prince office. Pauses are rarely written up, so four is probably a floor.','<b>The therapeutic food pipeline was rerouted, not stopped.</b> UNICEF began sourcing RUTF inside Haiti, opened a hub in Cap-Haïtien served by an air bridge from Panama, and CERF’s April allocation named treatment of acute malnutrition. UNICEF said stock was ample but partners could not reach children; WFP warned its own food stocks could run out by the end of April.','<b>Hot meals, food kits, vouchers and cash ran side by side for displaced people, with little stated reasoning.</b> The exception: CORE, World Central Kitchen and Acceso built their one-month kit to the food security cluster’s guidance of 2,000 kilocalories a day for a family of five.','<b>Options weighed are rarely recorded.</b> The Logistics Sector minutes name Cap-Haïtien, road transport from the Dominican Republic and an air bridge; Action Against Hunger argued for secondary ports. Agency reports record what was done, not what was considered.','<b>Conflict sets the map.</b> Action concentrates in the capital and at Cap-Haïtien because the roads between them were cut; cargo went north by boat to Gonaïves and by air.'],
-  gaps:['Commune-level locations: 8 of 36 decisions are reported only nationally.','Local organizations: Haitian groups appear only through international partners (IDEJEN with CARE, community kitchens with World Central Kitchen); no GNDR member’s own record was found.','Haitian Red Cross: the DREF plan of action could not be read here, so its sectors and communes are not coded.','Most NGO evidence is press releases; no after-action review for this period was found.','A shared record of the crisis itself: EM-DAT, the main global disaster database, does not cover armed conflict, and the crisis has no GLIDE number. In the window EM-DAT records only a May landslide in Cap-Haïtien, the town that became the alternative entry hub.','Access negotiations, which organizations do not publish for staff safety.','Two classifications of the same months differ: FEWS NET maps only Cité Soleil in Emergency for February to May, while the IPC update names several Phase 4 areas. The map’s need layer follows the IPC.','Donor and agency activity records (IATI) list 451 activities in Haiti running in March to June 2024; seven were reported by NGOs, and none by the NGOs in the Haiti catalog.']},
- philippines:{code:'PHL',name:'Philippines',shock:'2025-11-09',shockLabel:'Landfall 9 Nov',dom:['2025-11-03','2025-12-21'],
-  find:['<b>What was known, and when.</b> PAGASA issued its first advisory on 4 November, five days before landfall; WFP’s trigger reading followed on 5 November and CERF’s on 6 November. Six of the 12 decisions taken before landfall cite a forecast, warning or trigger; the other six cite nothing. The nutrition baseline had been public for a year: Bicol, which took the first blow, had the third-highest child wasting rate in the country (8.4%). No decision cites it, before or after landfall. After landfall the first nutrition signal came two days later (cluster requests for RUTF, 11 November), stock-outs on 13 November, and SAM cases only on 17 December.','<b>Fung-wong hit a country already stretched.</b> EM-DAT records seven other disasters in the Philippines in the 60 days before it, including two earthquakes and Typhoon Kalmaegi a week earlier (372 deaths). Counts for Fung-wong itself differ threefold: 2.2 million people affected in the government’s 26 November report, 4.7 million in its 13 November figures, 7.7 million in EM-DAT. Which number a decision-maker saw changes the size of the problem.','<b>12 of 25 decisions came before landfall</b>, under at least five instruments: the CERF framework, WFP with DSWD through the 4Ps registry, the Red Cross protocol, Oxfam’s community plan with the Virac local government and PDRRN, and the Start Ready pool (used by Humanity &amp; Inclusion for Kalmaegi). Catholic dioceses in Albay and Camarines Norte opened parishes as evacuation centres the day of landfall, and UNICEF pre-positioned supplies on 7 November.','<b>No pre-landfall decision was a nutrition decision.</b> The nearest is preparedness months earlier: a June 2025 health department and UNICEF training on screening, supply stockpiles and municipal nutrition plans in Western Visayas. After landfall, UNICEF reported nutrition supply stock-outs and a region-wide RUTF stockout in Region VII, then procured 1,250 boxes for Catanduanes and Camarines Sur after 101 children with SAM were found.','<b>Cash dominated, and two documents say why.</b> UNICEF calls cash fast, effective and dignified. DSWD’s secretary said not all needs can be found in relief packs, and set grants by house damage (PHP 5,000 partial, PHP 10,000 total). Both ran through the government’s registry and damage lists.','<b>The documents disagree on the flagship activation.</b> WFP’s summary gives US$73 per family in three provinces; its country brief and after-action review give PHP 4,000 (US$68) and five provinces. The trigger is described as a forecast on 5 November by WFP and an observed threshold on 6 November by OCHA.','<b>CERF money went first to northern Luzon, outside its regular coverage,</b> where OCHA says limited preparedness constrained early action.'],
-  gaps:['The full WFP after-action review could not be fetched here; only its landing page was read.','Local organizations: PDRRN and Catholic dioceses appear, but no GNDR member published its own record.','Plan International, World Vision and Save the Children statements mix Tino and Uwan and name few places.','Municipality-level targeting for the cash transfers.','What was used, not just available: documents show what existed and what was cited. Use needs interviews or after-action reviews.','A regional nutrition baseline for every region: only the national rate and the three highest regions were readable here.']},
- nigeria:{code:'NGA',name:'Nigeria',shock:'2024-09-10',shockLabel:'Alau Dam fails, 10 Sep',dom:['2024-08-18','2024-12-20'],
-  find:['<b>What was known, and when.</b> The national flood outlook of 16 April put Borno among 31 high-risk states. MSF’s Maiduguri centre admitted twice as many severely malnourished children with complications in April 2024 as a year earlier, and the August SMART survey found almost a quarter of under-fives in Maiduguri and Jere acutely malnourished, the worst in nearly 15 years. On 5 September state officials inspected the full Alau Dam and said Maiduguri was safe; it failed four days later. Of 27 decisions, one document cites any of this: a WFP release mentions the March Cadre Harmonisé.','<b>Only two decisions came before the flood, and neither was for Maiduguri.</b> UNICEF says it keeps stocks pre-positioned in every country of the region, without saying what was in Maiduguri. The Nigerian Red Cross activated its early action protocol on 9 September, when GloFAS river forecasts reached its trigger for Adamawa (with Nasarawa if resources allowed). No forecast system covered a dam failure.','<b>The flood hit the supply chain itself.</b> Three warehouses holding nutrition commodities flooded. Thirteen supplementary feeding sites (70% of those in Maiduguri and Jere), 4 of 10 stabilization centres and 25 of 64 outpatient sites suspended services. The State Cold Store lost 1.1 million vaccines; by 19 September UNICEF reported 1.1 million doses delivered and immunization running in 11 camps. When the road to Dikwa went under water, RUTF went by UNHAS air on 27 September. FAO later used a locally made blend, Tom Brown.','<b>Food came first; cash came small or later.</b> WFP had hot meals running within 24 hours, then gave take-home rations as the state closed camps housed in schools; families leaving got rice, pasta and NGN 10,000 (US$6). WFP’s NGN 100,000 per household was still planned, and the Nigerian Red Cross distributed NGN 185 million on 13 November.','<b>Eight of 27 decisions are nutrition-specific, all after the flood:</b> moving patients out of a flooded centre, screening in camps, suspending and restarting feeding, specialized foods alongside hot meals, an airlift of RUTF and a local supplementary food. None cites the August survey that showed how exposed Maiduguri already was.'],
-  gaps:['Nigeria passages were checked against their sources on 4 December 2026. Two were corrected to the exact wording and the Red Cross early action protocol was re-sourced to a report that could be read (the final narrative report would not open); it now records the trigger date, 9 September, and 3,000 households. The dam assurance item was checked only against a search-engine excerpt, because the page would not open.','EM-DAT is not linked yet: the export used here covers Haiti and the Philippines. The 2024 Nigeria floods carry GLIDE FL-2024-000159-NGA (IFRC appeal).','Impact figures disagree: OCHA reported 37 deaths, later press reports more than 150. Registered displaced people fell from about 400,000 to 50,000 within four weeks as camps closed.','UNICEF’s own decisions on therapeutic food in Maiduguri were not found; its situation report describes government actions.','Local organizations appear only through partners (HALI and CATAI with ActionAid; an unnamed partner of Save the Children Canada); no GNDR member’s own record was found.','Displacement forecasts: Save the Children co-developed the Flee model with Brunel University; its use for northeast Nigeria is still to be documented and linked.','No FEWS NET layer for Nigeria yet. ACLED counts cover Borno only.']},
- drycorridor:{code:'CDC',name:'Dry Corridor',shock:'2026-08-19',shockLabel:'Honduras drought emergency, 19 Aug',dom:['2026-02-01','2026-12-05'],
-  find:["<b>What was known, and when.</b> The pre-agreed drought triggers fired twice: on 24 July 2025 for Guatemala’s Postrera season, and on 5 March 2026 for the Primera season in Guatemala, Honduras and El Salvador. That second trigger came three months before NOAA declared El Niño (11 June) and five and a half months before Honduras declared a drought emergency (19 August). Of the items on the timeline, six decision documents cite a trigger reading or El Niño outlook and two cite food security analysis. None cites malnutrition data, although Guatemala’s health ministry reported acute malnutrition cases up 21% on the year in February. In June the food security secretariat said cumulative cases were lower than in earlier years, so the two official signals pointed different ways.", "<b>16 of 23 decisions came before the emergency declaration</b>, under five instruments: the CERF framework (two rounds), the Guatemalan Red Cross early action protocol (4 June), a DG ECHO crisis modifier, the Guatemalan government’s own anticipatory plan, and an ACT Alliance rapid response grant. WFP also pre-positioned 284,323 rations for a government-led response before any trigger.", "<b>This is the one case where nutrition was written into early action.</b> Honduras’s framework, activated on 5 March, sets US$400,000 for screening, therapeutic food for severe and moderate acute malnutrition, and complementary food for young children and pregnant and lactating women. It gives a reason: weak capacity to monitor, detect and manage malnutrition. In Camotán, Guatemala, UNICEF and health ministry brigades funded by CERF’s anticipatory window screened 6,000 children and found 46 cases, 60% of which, the story says, would otherwise have been missed. By September UNICEF reported 5,100 screened in Guatemala and 13,734 in Honduras.", "<b>Anticipatory packages were small next to the drought.</b> The March release targeted about 145,000 people in three countries, in a few departments. By late August Honduras had 103 of 298 municipalities on red alert. In September Guatemala’s humanitarian team counted 209,965 children at risk of acute malnutrition in 70 municipalities, and the government planned food for 1.2 million families from September to December.", "<b>Local organizations decided for themselves.</b> OCDIH and CASM, two Honduran members of the ACT Alliance forum, funded cash and water for 743 families in Lempira, Copán and Santa Bárbara, because, their proposal says, these areas received no help from the government or other humanitarian actors. It is the first decision in the atlas taken from local organizations’ own document.", "<b>The documents disagree on timing.</b> OCHA, WFP and DG ECHO tie the US$10.5 million to early March forecasts; UNICEF’s situation report says it was released on the June rainfall forecast. WFP’s March 2026 brief repeats its 2025 Chiquimula figures for Guatemala."],
-  gaps:["Dry Corridor passages were checked against their sources on 4 December 2026. The Honduras nutrition row was re-sourced from the activation summary to the framework itself, which holds the US$400,000 and the reason given; the framework was approved in country on 5 March and by the Emergency Relief Coordinator on 13 March. Two Honduran passages (COPECO’s 26 August decision and the Red Cross assessment DREF) were checked only against search-engine excerpts, because the pages would not open. The ACT Alliance proposal gives 743 families in one place and 730 in another.", "El Salvador is part of the same framework and Nicaragua had a WFP activation outside CERF; neither is mapped or coded here.", "Honduras’s government decisions come from news reports; decree PCM-016-2026 itself was not read. Only the opening of the Honduran Red Cross DREF document could be read.", "FAO and PAHO actions in Honduras come from the framework’s plan, not from reports of delivery.", "Whether screening changed outcomes is not known: no caseload data for the targeted municipalities were found, and Guatemala’s two official malnutrition signals cover different periods.", "EM-DAT is not linked yet and no GLIDE number was found. There is no map layer for the Dry Corridor itself or for Honduras’s red-alert municipalities."]},
- yemen:{code:'YEM',name:'Yemen',shock:'2017-11-06',shockLabel:'All ports closed, 6 Nov',dom:['2017-10-25','2017-12-05'],
-  find:["<b>What was known, and when.</b> FEWS NET’s October outlook named the worst case in advance: if access to Al Hudaydah and Saleef were limited for long, famine was likely. After the closure the signals came fast: fuel up as much as 60% overnight (7 November), trucked water in Sanaa up 133% (11 November), 29 vessels with half a million tonnes held off (15 November), and a FEWS NET famine alert (20 November). Two decision documents use any of it: the IRC cites the FEWS NET alert, and Save the Children gives its own estimate (no source named) that half of the nearly 400,000 children needing treatment for severe acute malnutrition would likely go without it.", "<b>No decision came before the closure</b>, which followed a missile fired at Riyadh by two days. Six of the 13 decisions are public statements: for the agencies, pressure was the main lever. Three are the coalition’s own: the closure, the reopening of southern ports on 12 November, and the reopening of Al Hudaydah and Sanaa airport to aid only, from 23 November.", "<b>The pipeline, not the warehouse, was what broke.</b> Save the Children had five containers of nutrition supplies stuck in Aden; the IRC said it had three months of nutrition supplies left. WFP held its wheat vessel offshore for three weeks rather than divert it, since southern ports lacked the capacity. The first UN flight reached Aden after 14 days and Sanaa after 19; UNICEF flew vaccines in on the first day.", "<b>Four nutrition decisions, none recording a change in what was bought or how it moved.</b> They continue treatment or call for access. The blockade also hit fuel and water, which matters for any food that has to be cooked."],
-  gaps:["Yemen passages were checked against their sources on 4 December 2026. One was corrected: WFP’s nutrition scale-up (YEM-BL17-13) had cited a slide title, now the slide’s own sentence. Save the Children’s estimate of untreated children names no source; it had been attributed to the nutrition cluster.", "UNICEF’s nutrition supply decisions in November 2017 (therapeutic food stocks, airlifts) were not found in public documents; the UNICEF record here is vaccines.", "The coalition’s decisions and WFP’s vessel come from news reports quoting statements; WFP’s nutrition row rests on a slide deck for its Executive Board.", "No Yemeni organization’s own record was found. No EM-DAT record or GLIDE number (a blockade is not a natural hazard). Every ACLED event in the window was added or last edited after 2017, so the conflict bars are not what anyone saw at the time."]},
- southsudan:{code:'SSD',name:'South Sudan',shock:'2024-08-29',shockLabel:'OCHA first flood update, 29 Aug',dom:['2024-05-15','2024-12-10'],
-  find:["<b>What was known, and when.</b> In November 2023 WFP warned that 1.6 million children were at risk of malnutrition in 2024, mainly because of flooding. In June, REACH and WFP flagged a major flood: record Lake Victoria levels had forced Uganda to release dam water, and up to 3.3 million people could be affected. On 9 July FEWS NET linked the floods to a risk of famine. Two decision documents draw on it: Save the Children’s anticipatory plan cites FEWS NET, and the Red Cross’s DREF for imminent floods lists a WFP statement on the coming floods among its sources.", "<b>Six of 13 decisions came before OCHA’s first flood update</b> (29 August): dry-season prepositioning by WFP and UNICEF, resumed airdrops, Save the Children’s anticipatory plan, a US$76 million government allocation (WFP notes it was unclear when the money would be released) and an IFRC DREF for imminent floods.", "<b>Prepositioning fell short, and airdrops filled the gap.</b> WFP’s audit says 40% of the required stock had not reached prepositioning sites by June; WFP’s own brief puts prepositioning at 72% of target. WFP says it doubled airdrop deliveries in the 2024 lean season, adding US$30 million (its audit says US$30.5 million), and in October appealed for US$404 million to preposition by road before the 2025 rains.", "<b>The flood funding left out nutrition.</b> The US$10 million CERF allocation (with US$5 million from the country fund) paid for health, reproductive health, WASH and shelter. The two nutrition decisions are MSF keeping Old Fangak hospital open behind its dykes and WFP’s nutritious foods to prevent moderate acute malnutrition.", "<b>Cholera followed the water.</b> The health ministry declared cholera in Renk on 28 October; CERF-funded projects switched supplies to cholera kits."],
-  gaps:["South Sudan passages were checked against their sources on 4 December 2026. The IFRC operational strategy (PDF) would not open, so the DREF passage was checked only against a search-engine excerpt of it; the DREF document itself gives CHF 171,266 rather than 171,277. The IFRC appeal was re-sourced to the appeal page, which gives 300,000 people to assist, not the strategy’s 500,000.", "UNICEF’s and the nutrition cluster’s flood decisions for therapeutic food (which sites were stocked, which were flooded) were not found; UNICEF’s annual report says only that supplies were prepositioned.", "Whether the government’s US$76 million was released is not known.", "No South Sudanese organization’s own record was found. The conflict bars cover the four hardest-hit states only; 94% of those ACLED events were added or last edited after 2024. OpenStreetMap tags few South Sudan roads as trunk, so primary roads are drawn bold. The hatched layer shows the states OCHA named as hardest hit, not a flood extent."]}};
-// Transport routes per case: state of roads, rail and ports, each cited. Checked 5 December 2026.
-const TRANSPORT={"haiti": "<p><b>Roads.</b> Three national routes, RN1, RN2 and RN3, converge on Port-au-Prince; RN1 runs north to Cap-Haïtien. More than 700 km of road have been built or renovated since 2011, but gang control of Martissant has cut RN2, the route south and west out of the capital, for long periods (<a href=\"https://lca.logcluster.org/print-preview-current-section/159\">Logistics Cluster, Haiti Logistics Capacity Assessment</a>).</p><p><b>Rail.</b> None in service. The last line, the sugar railway of the Plaine du Cul-de-Sac run as part of HASCO, stopped in 1992, and its remaining track was taken up by 1995 (<a href=\"https://islandluminous.fiu.edu/part07-slide13.html\">Georges Michel, Island Luminous, Florida International University</a>).</p><p><b>Ports.</b> The international port of Port-au-Prince is the main seaport; the first phase of rebuilding its north quay was finished in June 2016. Cap-Haïtien is second and in June 2022 received three container ships a week (<a href=\"https://lca.logcluster.org/print-preview-current-section/159\">Logistics Cluster, Haiti Logistics Capacity Assessment</a>). With the capital's port and airport closed in March 2024, Cap-Haïtien became the alternative entry shown on the map.</p>", "philippines": "<p><b>Roads.</b> Highways and vehicle ferries form the 919 km Strong Republic Nautical Highway linking Luzon, the Visayas and Mindanao. Bridges are prone to collapse in typhoons and landslides (<a href=\"https://d10.dlca.logcluster.org/print-preview-current-section/2344\">Logistics Cluster, Philippines Road Network</a>).</p><p><b>Rail.</b> The Philippine National Railways runs only commuter services, in Metro Manila and the Bicol Region, on its South line. The North line is closed, the freight business is largely defunct and the Bicol service is under rehabilitation (<a href=\"https://d10.dlca.logcluster.org/node/1828\">Logistics Cluster, Philippines Railway Assessment</a>). The line at the far southwest of the map is in Sabah, Malaysia.</p><p><b>Ports.</b> Manila is the principal port and port of entry, and roll-on, roll-off ferries link Manila with the nearby island provinces (<a href=\"https://dlca.logcluster.org/print-preview-current-section/1250\">Logistics Cluster, Philippines Logistics Infrastructure</a>). The map shows the 25 Philippine ports in IMF PortWatch.</p>", "nigeria": "<p><b>Roads.</b> Nigeria has about 195,000 km of road, about 60,000 km paved (2019). Secondary roads can be almost impassable in the rainy season, insecurity is high outside cities, and trucks from Maiduguri to the Ngala border crossing have had to travel in escorted convoys. Kano to Maiduguri is 564 km, about eight hours by truck (<a href=\"https://d10.dlca.logcluster.org/print-preview-current-section/5086\">Logistics Cluster, Nigeria Road Network</a>). In 2020 the Kano road was described as the only safe one of the six main roads into Maiduguri (<a href=\"https://www.cfr.org/articles/borno-state-increasingly-isolated-boko-haram-threatens-roads\">Campbell, Council on Foreign Relations, January 2020</a>).</p><p><b>Rail.</b> The narrow-gauge eastern line from Kuru through Bauchi and Gombe to Maiduguri, about 640 km, is listed as rehabilitated, but the same assessment says rail is not a viable option for freight (<a href=\"https://dlca.logcluster.org/node/5270\">Logistics Cluster, Nigeria Logistics Capacity Assessment</a>). In January 2024 the line's coaches were reported derelict, with railway staff citing worn stock, too few locomotives, track repairs and insecurity (<a href=\"https://www.pressreader.com/nigeria/daily-trust-sunday/20240114/281625310153169\">Daily Trust, 14 January 2024</a>).</p><p><b>Ports.</b> The map area has no seaport. The decisions on this map moved supplies by road and, to Dikwa, by air.</p>", "drycorridor": "<p><b>Roads.</b> In Guatemala the CA-1 runs west from Guatemala City to Mexico and the CA-9 crosses the country from the Pacific to the Atlantic (<a href=\"https://dlca.logcluster.org/print-preview-current-section/3347\">Logistics Cluster, Guatemala Logistics Infrastructure</a>). In Honduras the CA-5 crosses the country from north to south, and the 391 km Logistics Corridor links the Pacific ports of Amapala and Henecán with Puerto Cortés (<a href=\"https://lca.logcluster.org/print-preview-current-section/1508\">Logistics Cluster, Honduras Logistics Infrastructure</a>).</p><p><b>Rail.</b> Guatemala's railway ran its last freight train on 4 September 2007, when the operator, Ferrovías Guatemala, suspended service during a dispute with the government (<a href=\"https://rrdc.com//uploads/article-10-2007-requiem-for-gua-rail-lt.pdf\">Latin Tracks, October 2007</a>); the network is recorded as not in operation (<a href=\"https://dlca.logcluster.org/print-preview-current-section/3347\">Logistics Cluster, Guatemala Logistics Infrastructure</a>). In Honduras almost all the national railway is out of service, with three short sections totalling 62 km still running (<a href=\"https://www.railwaygazette.com/knowledge-hub/ferrocarril-nacional-de-honduras/51811.article\">Railway Gazette, Ferrocarril Nacional de Honduras</a>). The rail drawn in Mexico and El Salvador is across the borders.</p><p><b>Ports.</b> Santo Tomás de Castilla on the Caribbean is Guatemala's busiest port and Puerto Quetzal its largest on the Pacific (<a href=\"https://dlca.logcluster.org/print-preview-current-section/3347\">Logistics Cluster, Guatemala Logistics Infrastructure</a>). Puerto Cortés is the main Honduran port and one of the most important on the Atlantic side of Central America; San Lorenzo serves the south (<a href=\"https://lca.logcluster.org/print-preview-current-section/1508\">Logistics Cluster, Honduras Logistics Infrastructure</a>).</p>", "yemen": "<p><b>Rail.</b> There is no railway in Yemen (<a href=\"https://lca.logcluster.org/yemen-24-railway-assessment\">Logistics Cluster, Yemen Railway Assessment</a>). The only line the country has had, a 46 km British line from Aden to Lahej and Al Kudad, closed to the public on 1 August 1929 and was taken up in 1930 (<a href=\"https://wiki.fibis.org/w/Aden_Railway\">FIBIS, Aden Railway, citing Railway Magazine, February 1976</a>).</p><p><b>Ports.</b> Al Hudaydah handles around 70 percent of Yemen's imports (<a href=\"https://www.wfp.org/news/news-release/four-usaid-funded-mobile-crane-arrive-yemens-largest-red-sea-port\">WFP, on new mobile cranes for Hodeidah, 2018</a>). Airstrikes in August 2015 destroyed five of its cranes, leaving ships to use their own or rented cranes (<a href=\"https://cdn.logcluster.org/public/logistics_cluster_hodeidah_port_snapshot_january_2016.pdf\">Logistics Cluster, Hodeidah port snapshot, 5 January 2016</a>). Saleef, Aden and Mukalla are among the other ports on the map. Food arriving by sea moves inland by road. The Strait of Bab al-Mandab, at the mouth of the Red Sea, is one of the 14 chokepoints in global food trade (<a href=\"https://www.chathamhouse.org/sites/default/files/publications/research/2017-06-27-chokepoints-vulnerabilities-global-food-trade-bailey-wellesley.pdf\">Bailey and Wellesley, Chatham House, 2017</a>).</p>", "southsudan": "<p><b>Roads.</b> The roads from Juba to Nimule, Terekeka and Bor are the only sealed corridors, and about 60 percent of the road network becomes inaccessible in the rainy season (<a href=\"https://dlca.logcluster.org/print-preview-entire-book/298\">Logistics Cluster, South Sudan Logistics Capacity Assessment</a>).</p><p><b>Rail.</b> The one line runs about 445 km from Babanusa in Sudan to Wau. It was rehabilitated in 2010, but service is suspended because of border closures (<a href=\"https://dlca.logcluster.org/node/4272\">Logistics Cluster, South Sudan Railway Assessment</a>). OpenStreetMap still tags it as in service.</p><p><b>River.</b> South Sudan is landlocked. The White Nile gives 1,400 km of navigable waterway, open all year, though its barges and pushers break down often (<a href=\"https://dlca.logcluster.org/print-preview-entire-book/298\">Logistics Cluster, South Sudan Logistics Capacity Assessment</a>).</p>"};
-const GLOSS={"ACT Alliance":"A global alliance of churches and church-related organizations working in humanitarian aid and development; its national forums include local members.","Banasupro":"Suplidora Nacional de Productos Básicos, Honduras's state supplier of basic foods at controlled prices.","canícula":"The mid-summer dry spell in Central America, between the two rainy periods. A long canícula can ruin the Primera harvest.","CASM":"Comisión de Acción Social Menonita, a Honduran NGO and member of the ACT Alliance Honduras Forum.","CONRED":"Coordinadora Nacional para la Reducción de Desastres, Guatemala's national disaster management system.","COPECO":"Secretaría de Gestión de Riesgos y Contingencias Nacionales, Honduras's disaster management agency, which declares drought alerts by municipality.","Dry Corridor":"A belt of tropical dry forest along the Pacific side of Central America, from Guatemala to Nicaragua, with recurring drought and many smallholder farmers.","El Niño":"The warm phase of the El Niño–Southern Oscillation, which usually brings below-normal rainfall to Central America's Dry Corridor.","GAM":"Global acute malnutrition: the share of children who are acutely malnourished, moderate and severe together.","INSIVUMEH":"Instituto Nacional de Sismología, Vulcanología, Meteorología e Hidrología, Guatemala's weather and climate service.","IRI":"International Research Institute for Climate and Society at Columbia University, which issues ENSO forecasts.","MAGA":"Ministerio de Agricultura, Ganadería y Alimentación, Guatemala's agriculture ministry, which runs food assistance.","MIDES":"Ministerio de Desarrollo Social, Guatemala's social development ministry, which pays the Bono Nutrición.","MSPAS":"Ministerio de Salud Pública y Asistencia Social, Guatemala's health ministry, which reports acute malnutrition cases weekly.","OCDIH":"Organismo Cristiano de Desarrollo Integral de Honduras, a Honduran NGO and member of the ACT Alliance Honduras Forum.","Postrera":"The second planting season in Central America (roughly August or September to November).","Primera":"The first planting season in Central America (roughly May to August), most exposed to a long canícula.","SEAS5":"ECMWF's seasonal forecast system, used for the Dry Corridor drought triggers.","SESAN":"Secretaría de Seguridad Alimentaria y Nutricional, which coordinates Guatemala's food security and nutrition policy.","AA":"Anticipatory action: help delivered after a forecast or warning and before a shock hits, released by agreed triggers.","AAR":"After-action review: an organization's own look back at what it did in a response.","ACLED":"Armed Conflict Location & Event Data: a project that records political violence and protest events from news and local sources, worldwide.","CERF":"Central Emergency Response Fund, the UN's pooled emergency fund managed by OCHA. Its anticipatory windows release money when a forecast trigger is met.","CODE-NGO":"Caucus of Development NGO Networks, a Philippine coalition of NGO networks.","CHF":"Swiss francs, the currency of IFRC budgets.","CMAM":"Community-based management of acute malnutrition: treating malnourished children at home and in local clinics, not only in hospital.","DREF":"IFRC's Disaster Response Emergency Fund, which pays for small and early Red Cross and Red Crescent operations.","DSWD":"Department of Social Welfare and Development, the Philippine government's lead agency for relief.","EAP":"Early action protocol: a Red Cross plan, agreed in advance, saying what is done when a forecast trigger is reached.","DTM":"Displacement Tracking Matrix, IOM's system for counting and profiling displaced people.","BAY":"Borno, Adamawa and Yobe, the three northeast Nigerian states hit hardest by the conflict with armed groups.","Cadre Harmonisé":"The food security analysis used in West Africa and the Sahel, comparable to the IPC.","ECHO":"The European Commission's humanitarian aid department (European Civil Protection and Humanitarian Aid Operations).","ECMWF":"European Centre for Medium-Range Weather Forecasts.","EM-DAT":"The Emergency Events Database run by CRED at UCLouvain: country-level deaths, people affected and losses for disasters from natural and technological hazards since 1900. It does not cover armed conflict.","FAO":"Food and Agriculture Organization of the United Nations.","FEWS NET":"Famine Early Warning Systems Network, funded by the US government, which publishes food security outlooks and maps.","FFP":"Family food pack: the standard Philippine government relief ration.","GLIDE":"GLobal IDEntifier number: a shared ID for a disaster event (for example TC-2025-000204-PHL), used to link records about the same event across agencies and databases.","GloFAS":"Global Flood Awareness System, the Copernicus river flood forecasting service.","GNDR":"Global Network of Civil Society Organisations for Disaster Reduction, a network of local and national groups.","IDP":"Internally displaced person: someone forced from home who stays inside the country.","IFRC":"International Federation of Red Cross and Red Crescent Societies.","INGO":"International non-governmental organization.","ICRC":"International Committee of the Red Cross.","IOM":"International Organization for Migration.","IPC":"Integrated Food Security Phase Classification, the shared scale for food crises. Phase 3 is Crisis, Phase 4 Emergency, Phase 5 Catastrophe or Famine.","MAM":"Moderate acute malnutrition, usually treated with supplementary foods such as RUSF.","MMC":"Maiduguri Metropolitan Council, the local government area covering central Maiduguri.","MT":"Metric tonnes.","MUAC":"Mid-upper arm circumference: a tape measure around a child's arm, the quick screen for acute malnutrition.","NEMA":"National Emergency Management Agency of Nigeria; each state has a State Emergency Management Agency (SEMA).","NFI":"Non-food items: blankets, kitchen sets, hygiene kits and similar.","NHF":"Nigeria Humanitarian Fund, a pooled fund managed by OCHA.","NIHSA":"Nigeria Hydrological Services Agency, which publishes the Annual Flood Outlook.","NiMet":"Nigerian Meteorological Agency.","NRC":"Norwegian Refugee Council.","OTP":"Outpatient therapeutic programme: treatment of severe acute malnutrition without complications, at a health post.","NGO":"Non-governmental organization.","OCHA":"UN Office for the Coordination of Humanitarian Affairs.","PAGASA":"Philippine Atmospheric, Geophysical and Astronomical Services Administration, the national weather service.","PAHO":"Pan American Health Organization, WHO's regional office for the Americas.","PDRRN":"People's Disaster Risk Reduction Network, a Philippine NGO and GNDR member.","PHP":"Philippine pesos.","Region VII":"Central Visayas, the Philippine region that includes Cebu and Bohol.","RUSF":"Ready-to-use supplementary food: a nutrient-dense paste for children with moderate acute malnutrition (MAM).","RUTF":"Ready-to-use therapeutic food: an energy-dense paste, often peanut-based, used to treat severe acute malnutrition (SAM) at home.","SMART":"Standardized Monitoring and Assessment of Relief and Transitions, a survey method for measuring acute malnutrition.","SQ-LNS":"Small-quantity lipid-based nutrient supplement, given to young children to prevent malnutrition.","SAM":"Severe acute malnutrition, the life-threatening form, treated with RUTF.","Tom Brown":"A locally made blend of roasted cereals and legumes used for supplementary feeding in Nigeria.","TSFP":"Targeted supplementary feeding programme, which treats moderate acute malnutrition.","UNFPA":"United Nations Population Fund.","UNHAS":"UN Humanitarian Air Service, run by WFP.","UNICEF":"United Nations Children's Fund, lead agency for the nutrition cluster.","USD":"US dollars.","WFP":"World Food Programme, the UN's food assistance agency."};
-const GRX=new RegExp('\\b('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join('|').replace(/ /g,'\\s')+')(s?)\\b','g');
-function glossify(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('abbr,a,script,style,svg,h1,button,#gloss,textarea')?NodeFilter.FILTER_REJECT:(GRX.lastIndex=0,GRX.test(n.nodeValue))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
- const ns=[];while(w.nextNode())ns.push(w.currentNode);
- for(const n of ns){const f=document.createDocumentFragment();let i=0,m;GRX.lastIndex=0;const t=n.nodeValue;
-  while((m=GRX.exec(t))){f.append(t.slice(i,m.index));const a=document.createElement('abbr');const k=m[1].replace(/\s/g,' ');a.textContent=m[0];a.title=GLOSS[k];a.dataset.g=k;f.append(a);i=m.index+m[0].length}
-  f.append(t.slice(i));n.replaceWith(f)}}
-const gtip=document.createElement('div');gtip.className='gtip';gtip.setAttribute('role','tooltip');document.body.append(gtip);
-let gJust=0;document.addEventListener('click',e=>{const a=e.target.closest('abbr[data-g]');if(!a){if(Date.now()-gJust>400)gtip.style.display='none';return}gJust=Date.now();
- e.preventDefault();e.stopPropagation();gtip.innerHTML=`<b>${esc(a.dataset.g)}</b> ${esc(GLOSS[a.dataset.g])}`;gtip.style.display='block';
- const r=a.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=Math.min(300,vw-24);gtip.style.width=w+'px';
- gtip.style.left=Math.max(12,Math.min(r.left,vw-w-12))+'px';const h=gtip.offsetHeight;gtip.style.top=(r.bottom+6+h>innerHeight-8?Math.max(8,r.top-h-6):r.bottom+6)+'px'},true);
-addEventListener('scroll',()=>{if(Date.now()-gJust>400)gtip.style.display='none'},{passive:true});
-document.getElementById('gloss').innerHTML=Object.entries(GLOSS).sort((a,b)=>a[0].localeCompare(b[0],'en',{sensitivity:'base'})).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-let D=null,cur=null,picked=null;
-const show={act:true,need:true,pts:true,cities:true,roads:true,ports:true,detail:false,rail:true,choke:true}
-// Chokepoints named by Chatham House (Bailey and Wellesley 2017, Figure 6 and Table 1) that fall inside a case map.
-// Its rail chokepoints (US, Black Sea) fall in no case; the Panama Canal lies outside the Dry Corridor map.
-const CHOKE={yemen:[{n:'Strait of Bab al-Mandab',lon:43.33,lat:12.58,k:'choke'}]};;
-const PWURL=id=>`https://portwatch.imf.org/pages/${id}`;
-// [name, lon, lat, tier]: tier 1 always shown, tier 2 once zoomed in. Locations approximate.
-const CITIES={haiti:[['Port-au-Prince',-72.338,18.540,1],['Cap-Haïtien',-72.198,19.759,1],['Gonaïves',-72.689,19.447,1],['Les Cayes',-73.750,18.193,1],
- ['Jérémie',-74.114,18.650,2],['Jacmel',-72.535,18.234,2],['Hinche',-72.004,19.143,2],['Port-de-Paix',-72.830,19.940,2],['Saint-Marc',-72.700,19.117,2],['Miragoâne',-73.090,18.446,2]],
- nigeria:[['NIGER',11.2,13.6,1],['CHAD',14.8,12.9,1],['CAMEROON',14.4,10.0,1],['Maiduguri',13.157,11.846,1],['Damaturu',11.961,11.747,1],['Yola',12.459,9.203,1],['Gombe',11.167,10.289,1],['Bauchi',9.844,10.315,1],
-  ['Dikwa',13.917,12.036,2],['Monguno',13.611,12.671,2],['Bama',13.686,11.522,2],['Konduga',13.419,11.652,2],['Biu',12.193,10.611,2],['Mubi',13.264,10.268,2],['Potiskum',11.081,11.711,2],['Gwoza',13.692,11.085,2],['Jalingo',11.367,8.893,2]],
- yemen:[['SAUDI ARABIA',45.5,17.9,1],['OMAN',52.6,17.6,1],['ERITREA',39.3,14.9,1],['DJIBOUTI',42.6,11.6,1],['SOMALIA',47.5,10.4,1],['Sanaa',44.21,15.35,1],['Al Hudaydah',42.95,14.80,1],['Aden',45.03,12.79,1],['Taizz',44.02,13.58,1],['Mukalla',49.12,14.54,1],
-  ['Saleef',42.68,15.31,2],['Marib',45.32,15.46,2],['Saada',43.76,16.94,2],['Hajjah',43.60,15.69,2],['Ibb',44.18,13.97,2]],
- southsudan:[['SUDAN',29.5,12.4,1],['ETHIOPIA',35.6,8.2,1],['KENYA',35.3,4.0,1],['UGANDA',32.5,3.4,1],['DR CONGO',28.6,4.1,1],['CENTRAL AFRICAN REP.',24.6,6.6,1],['Juba',31.58,4.85,1],['Malakal',31.66,9.53,1],['Bentiu',29.78,9.23,1],['Bor',31.56,6.21,1],['Wau',28.00,7.70,1],['Aweil',27.40,8.77,1],
-  ['Renk',32.78,11.75,2],['Old Fangak',30.07,9.06,2],['Akobo',33.05,7.78,2],['Nasir',33.07,8.61,2],['Rumbek',29.69,6.80,2],['Kuajok',27.99,8.31,2]],
- drycorridor:[['MEXICO',-90.6,18.15,1],['BELIZE',-88.75,17.25,1],['EL SALVADOR',-88.95,13.75,1],['NICARAGUA',-85.6,13.2,1],['Guatemala City',-90.513,14.642,1],['Tegucigalpa',-87.206,14.072,1],['San Pedro Sula',-88.025,15.505,1],['Chiquimula',-89.544,14.800,1],['Jalapa',-89.989,14.633,1],['Choluteca',-87.191,13.303,1],
-  ['Quetzaltenango',-91.518,14.845,2],['Cobán',-90.370,15.470,2],['Huehuetenango',-91.471,15.319,2],['Jocotán',-89.389,14.819,2],['Danlí',-86.574,14.031,2],['Santa Rosa de Copán',-88.779,14.767,2],['Gracias',-88.582,14.590,2],['Yuscarán',-86.851,13.944,2]],
- philippines:[['Manila',120.984,14.599,1],['Cebu City',123.885,10.316,1],['Davao City',125.609,7.066,1],['Tuguegarao',121.727,17.613,1],
- ['Baler',121.562,15.759,2],['Ilagan',121.889,17.148,2],['Legazpi',123.734,13.139,2],['Virac',124.234,13.581,2],['Tacloban',125.004,11.244,2],['Iloilo City',122.562,10.720,2],['Cagayan de Oro',124.647,8.482,2],['Zamboanga',122.079,6.921,2]]};
-const tip=document.getElementById('tip'),pwcard=document.getElementById('pwcard');
-document.getElementById('mapbox').addEventListener('click',e=>{const m=e.target.closest('.pwm');if(e.target.closest('#pwcard')&&!e.target.closest('button'))return;if(!m){pwcard.style.display='none';return}
- e.stopPropagation();const box=document.getElementById('mapbox').getBoundingClientRect(),r=m.getBoundingClientRect();
- pwcard.innerHTML=`<button aria-label="Close">×</button><b>${esc(m.dataset.pwn)}</b><br><span style="color:var(--mute)">Daily port calls and trade estimates from AIS ship tracking, since 2019</span><br><a class="go" href="${PWURL(m.dataset.pw)}" target="_blank" rel="noopener">Open in IMF PortWatch ↗</a>`;
- pwcard.style.display='block';const w=pwcard.offsetWidth,h=pwcard.offsetHeight;let x=r.left-box.left+r.width/2-w/2,y=r.top-box.top-h-8;
- if(y<6)y=r.bottom-box.top+8;pwcard.style.left=Math.max(6,Math.min(x,box.width-w-6))+'px';pwcard.style.top=y+'px'});
-function rowsFor(k){return D.rows.filter(r=>r.case===CASES[k].name)}
-function kpis(k){const r=rowsFor(k),n=x=>r.filter(x).length;
- const v=[[r.length,'documented decisions'],[n(x=>x.phase==='before'),'before the shock'],[n(x=>/treatment|prevention/.test(x.nutrition_link)),'nutrition-specific'],[n(x=>x.reconstruction_flag==='yes'),'flagged rationales']];
- document.getElementById('kpis').innerHTML=v.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join('')}
-function markPath(kind){if(kind==='choke')return `<circle r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M-4.5,-5.5Q-.8,0 -4.5,5.5M4.5,-5.5Q.8,0 4.5,5.5" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`;if(kind==='port')return `<circle class="pwh" r="14" fill="var(--pw)" opacity="0"/><circle r="8.5" fill="var(--pw)" stroke="#fff" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="0" cy="-4.6" r="1.3"/><path d="M0,-3.3V4.6M-2.6,-1.4H2.6M-4.4,1.4Q0,7.2 4.4,1.4"/></g>`;const c=kind==='conflict';return c?`<path d="M-6,-6L6,6M6,-6L-6,6" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-6,-6L6,6M6,-6L-6,6" stroke="var(--mag)" stroke-width="3.4" stroke-linecap="round"/>`:`<path d="M0,-7.5L7.5,0L0,7.5L-7.5,0Z" fill="var(--ink)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`}
-function markSVG(kind){return `<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true">${markPath(kind)}</svg>`}
-// rail kept per status only where it adds up to at least 20 km on the map, so scraps of track (or a short spur
-// across a border) do not suggest a working network
-function railShown(G){if(!G.rail)return [];if(!G.railKm){G.railKm={};for(const f of G.rail.features)G.railKm[f.properties.s]=(G.railKm[f.properties.s]||0)+d3.geoLength(f)*6371}
- return G.rail.features.filter(f=>G.railKm[f.properties.s]>=20)}
-function railKey(k){const G=D[CASES[k].code],RL=railShown(G);if(!G.rail)return '';const has=s=>RL.some(f=>f.properties.s===s);
- const name={haiti:'Haiti',philippines:'this map',nigeria:'this map',drycorridor:'Guatemala and Honduras',yemen:'Yemen',southsudan:'this map'}[k];
- if(!RL.length)return `<p class="note" style="margin:0">Railways: none in service or out of use recorded in OpenStreetMap for ${name}.</p>`;
- const sw=(st)=>`<svg width="22" height="10" aria-hidden="true">${st==='active'?'<line x1="0" y1="5" x2="22" y2="5" stroke="var(--ink)" stroke-width="3.6"/><line x1="0" y1="5" x2="22" y2="5" stroke="var(--land)" stroke-width="1.6" stroke-dasharray="4 4"/>':st==='disused'?'<line x1="0" y1="5" x2="22" y2="5" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="5 3.5"/>':'<line x1="0" y1="5" x2="22" y2="5" stroke="var(--teal)" stroke-width="2.6" stroke-dasharray="2.6 4"/>'}</svg>`;
- const parts=[has('active')&&`<span>${sw('active')}In service</span>`,has('disused')&&`<span>${sw('disused')}Out of use, track in place</span>`,has('construction')&&`<span>${sw('construction')}Under construction</span>`].filter(Boolean).join('');
- const nb={southsudan:' Most track shown is in Sudan. OpenStreetMap tags the line to Wau as in service; the Logistics Cluster records it as not operational.',drycorridor:' Some lines shown are in Mexico and El Salvador.'}[k]||'';
- return `<label><input type="checkbox" data-l="rail" ${show.rail?'checked':''}><span class="mkl"><span><b style="font-weight:600">Railways as recorded in OpenStreetMap</b></span>${parts}</span></label><p class="note" style="margin:-2px 0 0 27px">OpenStreetMap status tags can lag years behind what runs.${nb}</p>`}
-function keyHTML(k){const need=k==='haiti'?'Named IPC Phase 4 concentration areas (partial)':k==='nigeria'?'Flooded Maiduguri and Jere (hatched); Borno, Adamawa and Yobe nutrition crisis (outline)':k==='drycorridor'?'Municipalities in the pre-agreed anticipatory action plans, 2025 and 2026 (hatched)':k==='southsudan'?'Hardest-hit states named by OCHA: Jonglei, Unity, Northern Bahr el Ghazal, Warrap (hatched)':'Regular CERF coverage (outline) and main Kalmaegi regions (dots)';
- return `<label><input type="checkbox" data-l="act" ${show.act?'checked':''}><span class="sw" style="background:var(--mag);opacity:.75"></span>Documented decisions (darker = more)</label>
- ${k==='yemen'?'':`<label><input type="checkbox" data-l="need" ${show.need?'checked':''}>`}${k==='yemen'?'':k==='haiti'?'<span class="sw" style="background:repeating-linear-gradient(45deg,var(--brown) 0 2px,transparent 2px 5px)"></span>':k==='nigeria'?'<span class="sw" style="border:2px solid var(--teal);background:repeating-linear-gradient(45deg,var(--brown) 0 2px,transparent 2px 5px)"></span>':(k==='drycorridor'||k==='southsudan')?'<span class="sw" style="background:repeating-linear-gradient(45deg,var(--brown) 0 2px,transparent 2px 5px)"></span>':'<span class="sw" style="border:2px solid var(--teal);background:radial-gradient(var(--brown) 1.2px,transparent 1.6px) 0 0/6px 6px"></span>'}${k==='yemen'?'':esc(need)+'</label>'}
- ${k==='drycorridor'?'':`<label><input type="checkbox" data-l="pts" ${show.pts?'checked':''}>`}${k==='drycorridor'?'':k==='haiti'?`<span class="mkl"><span>${markSVG('conflict')}Blocked or closed: Martissant road, port, airport</span><span>${markSVG('entry')}Alternative entry: Cap-Haïtien</span></span>`:k==='nigeria'?`<span class="mkl"><span>${markSVG('conflict')}Alau Dam failure</span><span>${markSVG('entry')}Dikwa: therapeutic food airlifted</span></span>`:k==='yemen'?`<span class="mkl"><span>${markSVG('conflict')}Closed from 6 November: Al Hudaydah and Saleef ports, Sanaa airport</span><span>${markSVG('entry')}Reopened 12 November: Aden</span></span>`:k==='southsudan'?`<span class="mkl"><span>${markSVG('entry')}Renk: entry point from Sudan; cholera declared 28 October</span></span>`:`<span class="mkl"><span>${markSVG('landfall')}Landfall point</span></span>`}${k==='drycorridor'?'':'</label>'}
- ${(D[CASES[k].code].ports||[]).length?`<label><input type="checkbox" data-l="ports" ${show.ports?'checked':''}><span class="mkl"><span>${markSVG('port')}<span>Ports in IMF PortWatch: tap a blue anchor for daily port calls since 2019${k==='yemen'?' (not the 2017 blockade)':''}${(D[CASES[k].code].ports||[]).length>12?'; zoom in to turn the dots into anchors':''}</span></span></span></label>`:''}
- ${(D[CASES[k].code].roads||[]).length?`<label><input type="checkbox" data-l="roads" ${show.roads?'checked':''}><span class="sw" style="border:0;height:4px;background:var(--road);border-radius:2px"></span>${k==='haiti'?'National routes (bold) and departmental roads':k==='nigeria'?'Federal trunk roads (bold) and state primary roads':k==='drycorridor'?'Trunk and primary roads (bold), secondary roads':k==='yemen'?'Trunk roads (bold) and primary roads':k==='southsudan'?'Trunk and primary roads (bold), secondary roads':'Trunk roads and expressways (bold), primary roads'}</label>`:''}
- ${railKey(k)}
- ${(CHOKE[k]||[]).length?`<label><input type="checkbox" data-l="choke" ${show.choke?'checked':''}><span class="mkl"><span>${markSVG('choke')}<span>Maritime chokepoint for food trade named by <a href="https://www.chathamhouse.org/2017/06/chokepoints-and-vulnerabilities-global-food-trade">Chatham House (2017)</a>: ${esc(CHOKE[k].map(c=>c.n).join(', '))}</span></span></span></label>`:''}
- <label><input type="checkbox" data-l="cities" ${show.cities?'checked':''}><span class="sw" style="border:0;width:22px;font-size:12px;font-weight:700;line-height:14px;text-align:center">Aa</span>${glMode==='ofm'?'Route numbers (place names come from the street map)':'Main cities (more appear as you zoom in)'}</label>
- ${glMode==='ofm'?`<label><input type="checkbox" data-l="detail" ${show.detail?'checked':''}><span class="sw" style="background:linear-gradient(135deg,#cfe6c4 0 50%,#e8e2d6 50%)"></span>More map detail (land cover, buildings)</label>`:''}`}
-// Basemap: MapLibre GL with OpenFreeMap vector tiles (OpenStreetMap data, no key). Place names are shown as OSM records them
-// locally (French for Haiti, Spanish for the Dry Corridor, Arabic with English below for Yemen). If the tiles cannot load,
-// the map falls back to the plain outline map drawn from the atlas's own boundaries. Decision, need, road and border layers
-// are MapLibre layers under the basemap's place names; markers, port anchors and road shields are an SVG overlay.
-// A later step can add per-case Protomaps (PMTiles) files as a fallback between the two.
-const OFM='https://tiles.openfreemap.org/styles/';
-let gl=null,glMode='none',tileOK=false,glCase=null,userMoved=false,lastStyle='';
-const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
-const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
-const isDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-const styleURL=()=>OFM+(show.detail?'liberty':isDark()?'dark':'positron');
-const plainStyle=()=>({version:8,sources:{},layers:[{id:'sea',type:'background',paint:{'background-color':css('--sea')}}]});
-const LBL=['case',['all',['has','name:nonlatin'],['has','name_en'],['!=',['get','name'],['get','name_en']]],
- ['format',['get','name'],{},'\n',{},['get','name_en'],{'font-scale':.82}],['coalesce',['get','name'],['get','name:latin'],['get','name_en']]];
-function localize(){if(glMode!=='ofm')return;for(const l of gl.getStyle().layers){if(l.type!=='symbol')continue;const tf=JSON.stringify(gl.getLayoutProperty(l.id,'text-field')||'');
- if(/name/.test(tf)&&!/housenumber|"ref"/.test(tf))gl.setLayoutProperty(l.id,'text-field',LBL)}}
-function patterns(){const mk=(id,fn)=>{if(gl.hasImage(id))gl.removeImage(id);const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.strokeStyle=x.fillStyle=css('--brown');fn(x);gl.addImage(id,x.getImageData(0,0,16,16),{pixelRatio:2})};
- mk('rca-hatch',x=>{x.lineWidth=3;x.beginPath();for(const o of [-16,0,16]){x.moveTo(o,16);x.lineTo(o+16,0)}x.stroke()});
- mk('rca-dots',x=>{x.beginPath();x.arc(7,7,2.6,0,7);x.fill()})}
-function baseFail(){if(glMode!=='ofm'||tileOK)return;glMode='plain';lastStyle='plain';gl.setStyle(plainStyle());document.getElementById('basenote').hidden=false}
-function initGL(){if(!window.maplibregl)return;
- try{maplibregl.setRTLTextPlugin('vendor/mapbox-gl-rtl-text.js',true)}catch(e){}
- glMode='ofm';lastStyle=styleURL();
- try{gl=new maplibregl.Map({container:'gl',style:lastStyle,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,maxPitch:0,renderWorldCopies:false,fadeDuration:0})}catch(e){glMode='none';document.getElementById('pick').innerHTML='<p class="note">This browser cannot draw the map (WebGL is off). The timeline and table below still work.</p>';return}
- gl.touchZoomRotate.disableRotation();gl.keyboard.disableRotation();
- gl.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
- gl.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
- setTimeout(baseFail,9000);
- gl.on('data',e=>{if(e.dataType==='source'&&e.tile&&!String(e.sourceId).startsWith('rca-'))tileOK=true});
- gl.on('error',e=>{if(!tileOK&&glMode==='ofm'&&!String(e.sourceId||'').startsWith('rca-'))setTimeout(baseFail,1500)});
- gl.on('style.load',()=>{localize();patterns();glCase=null;if(D&&cur)keyKey();draw()});
- gl.on('move',overlay);gl.on('movestart',e=>{pwcard.style.display='none';if(e.originalEvent)userMoved=true});
- gl.on('mousemove','rca-act',e=>{const f=actF[e.features[0].properties._i];if(!f)return;const r=box().getBoundingClientRect();gl.getCanvas().style.cursor='pointer';
-  tip.textContent=`${f.properties.n}: ${f.properties.ids.length} decision${f.properties.ids.length>1?'s':''}`;tip.style.left=Math.min(e.point.x+12,r.width-270)+'px';tip.style.top=(e.point.y+12)+'px';tip.style.opacity=1});
- gl.on('mouseleave','rca-act',()=>{tip.style.opacity=0;gl.getCanvas().style.cursor=''});
- gl.on('click','rca-act',e=>{const f=actF[e.features[0].properties._i];if(!f)return;picked=f;pick(f);gl.setFilter('rca-picked',['==',['get','_i'],e.features[0].properties._i])});
- matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle)}
-window.__atlas=()=>({glMode,gl});
-function restyle(){if(glMode!=='ofm'){if(gl&&glMode==='plain'){gl.setStyle(plainStyle())}return}const u=styleURL();if(u!==lastStyle){lastStyle=u;gl.setStyle(u)}}
-const box=()=>document.getElementById('mapbox');
-let actF=[],G=null;
-function bounds(G){const b=d3.geoBounds({type:'FeatureCollection',features:G.fit||G.adm1});return [[b[0][0],b[0][1]],[b[1][0],b[1][1]]]}
-const fc=(fs,extra)=>({type:'FeatureCollection',features:fs.map((f,i)=>({type:'Feature',geometry:f.geometry,properties:extra?extra(f,i):{}}))});
-function draw(){if(!D||!gl||!D[CASES[cur].code])return;const k=cur;G=D[CASES[k].code];
- if(!gl.isStyleLoaded()){gl.once('idle',draw);return}
- for(const l of [...gl.getStyle().layers])if(l.id.startsWith('rca-'))gl.removeLayer(l.id);
- for(const s of Object.keys(gl.getStyle().sources))if(s.startsWith('rca-'))gl.removeSource(s);
- const plain=glMode!=='ofm',before=plain?undefined:gl.getStyle().layers.find(l=>l.type==='symbol')?.id;
- const add=(id,data,layer)=>{gl.addSource(id,{type:'geojson',data,tolerance:.2});gl.addLayer({id,source:id,...layer},before)};
- if(glCase!==k){glCase=k;userMoved=false;const bb=bounds(G),cam=gl.cameraForBounds(bb,{padding:18});
-  const z0=cam?cam.zoom:4,dx=(bb[1][0]-bb[0][0])*.6+1,dy=(bb[1][1]-bb[0][1])*.6+1;
-  gl.setMaxBounds(null);gl.setMinZoom(Math.max(0,z0-1));gl.setMaxZoom(plain?z0+3.6:17);gl.jumpTo(cam||{center:[0,0],zoom:2});gl.fitZoom=z0;
-  gl.setMaxBounds([[bb[0][0]-dx,bb[0][1]-dy],[bb[1][0]+dx,bb[1][1]+dy]])}
- // on the street map, shading fades as you zoom in so streets and names read through it
- const fade=v=>plain?v:['interpolate',['linear'],['zoom'],gl.fitZoom+1,v,gl.fitZoom+5,typeof v==='number'?v*.4:['*',.4,v]];
- const all=[...(G.adm3||[]),...(G.adm2||[]),...G.adm1].filter(f=>f.properties.ids.length);
- const mx=d3.max(all,f=>f.properties.ids.length)||1,op=d3.scaleLinear([1,mx],[.3,.85]);
- if(plain){add('rca-ctx',fc(G.ctx||[]),{type:'fill',paint:{'fill-color':css('--land'),'fill-outline-color':css('--mute')}});
-  add('rca-land',fc(G.adm1),{type:'fill',paint:{'fill-color':css('--land')}})}
- add('rca-sub',fc(k==='haiti'?G.adm3:G.adm2),{type:'line',paint:{'line-color':css(plain?'--rule':'--mute'),'line-width':.6,'line-opacity':plain?1:.45}});
- const needF=k==='haiti'?[...G.adm3.filter(f=>f.properties.ipc),...G.adm1.filter(f=>f.properties.ipc)]:k==='nigeria'?G.adm2.filter(f=>f.properties.flood):k==='drycorridor'?G.adm2.filter(f=>f.properties.aa):k==='yemen'?[]:k==='southsudan'?G.adm1.filter(f=>f.properties.hit):G.adm1.filter(f=>f.properties.kal);
- actF=show.act?[...G.adm1,...(G.adm2||[]),...(G.adm3||[])].filter(f=>f.properties.ids.length):[];
- const aop=plain?1:.85,pi=actF.indexOf(picked);
- add('rca-act',fc(actF,(f,i)=>({_i:i,op:op(f.properties.ids.length)*(f.properties.lvl==='ADM1'?.6:1)*aop})),{type:'fill',paint:{'fill-color':'#d6127e','fill-opacity':fade(['get','op'])}});
- gl.addLayer({id:'rca-actline',source:'rca-act',type:'line',paint:{'line-color':'#fff','line-width':.8,'line-opacity':plain?1:.8}},before);
- if(show.need&&needF.length)add('rca-need',fc(needF),{type:'fill',paint:{'fill-pattern':k==='philippines'?'rca-dots':'rca-hatch','fill-opacity':fade(.6)}});
- if(show.roads&&G.roads){const R=G.roads.filter(f=>f.geometry),dep=R.filter(f=>f.properties.class==='departmental'),nat=R.filter(f=>f.properties.class!=='departmental');
-  const ln={'line-cap':'round','line-join':'round'};
-  add('rca-dep',fc(dep),{type:'line',layout:ln,paint:{'line-color':css('--road'),'line-width':1,'line-opacity':.5}});
-  add('rca-nat',fc(nat),{type:'line',layout:ln,paint:{'line-color':css('--land'),'line-width':3.8,'line-opacity':.85}});
-  gl.addLayer({id:'rca-natc',source:'rca-nat',type:'line',layout:ln,paint:{'line-color':css('--road'),'line-width':k==='haiti'?2.1:1.8}},before)}
- const RL=railShown(G);
- if(show.rail&&RL.length){const rs=s=>({type:'FeatureCollection',features:RL.filter(f=>f.properties.s===s)}),ink=css('--ink'),land=css('--land');
-  // a pale casing under every line keeps rail readable over roads, hatching and the street map
-  add('rca-railcase',{type:'FeatureCollection',features:RL},{type:'line',layout:{'line-join':'round'},paint:{'line-color':land,'line-width':6.5,'line-opacity':.9}});
-  add('rca-rail',rs('active'),{type:'line',layout:{'line-join':'round'},paint:{'line-color':ink,'line-width':3.6}});
-  gl.addLayer({id:'rca-railt',source:'rca-rail',type:'line',paint:{'line-color':land,'line-width':1.6,'line-dasharray':[2.5,2.5]}},before);
-  add('rca-raild',rs('disused'),{type:'line',paint:{'line-color':ink,'line-width':2.4,'line-dasharray':[2.2,1.6]}});
-  add('rca-railc',rs('construction'),{type:'line',paint:{'line-color':css('--teal'),'line-width':2.6,'line-dasharray':[1,1.6]}})}
- add('rca-borders',fc(G.borders||[]),{type:'line',layout:{'line-join':'round'},paint:{'line-color':css('--brown'),'line-width':1.1}});
- if(show.need&&(k==='nigeria'||k==='philippines'))add('rca-teal',fc(k==='nigeria'?(G.bay_line||[]):(G.cerf_line||[])),{type:'line',layout:{'line-join':'round'},paint:{'line-color':css('--teal'),'line-width':2}});
- gl.addLayer({id:'rca-picked',source:'rca-act',type:'line',filter:['==',['get','_i'],pi],paint:{'line-color':css('--ink'),'line-width':2.5}},before);
- overlay()}
-function refit(){if(!gl||!G)return;gl.resize();if(!userMoved){const cam=gl.cameraForBounds(bounds(G),{padding:18});if(cam){gl.fitZoom=cam.zoom;gl.setMinZoom(Math.max(0,cam.zoom-1));gl.jumpTo(cam)}}overlay()}
-const over=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
-function overlay(){if(!gl||!G)return;const k=cur,W=box().clientWidth,H=box().clientHeight,map=document.getElementById('map');map.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const xy=d=>{const p=gl.project([d.lon,d.lat]);return [p.x,p.y]};
- const P=[...(show.pts?G.points:[]),...(show.choke?(CHOKE[k]||[]):[])],fixed=P.map(xy);
- // where many ports crowd the whole-country view (the Philippines), draw them as small dots until the reader zooms in
- const crowd=show.ports&&(G.ports||[]).length>12&&gl.getZoom()<(gl.fitZoom||0)+1.2;
- const A=(show.ports&&!crowd?(G.ports||[]):[]).map(d=>{const [x,y]=xy(d);return {d,x0:x,y0:y,x,y}});
- const dots=crowd?G.ports.map(d=>{const [x,y]=xy(d);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="var(--pw)" stroke="#fff" stroke-width="1.2"><title>${esc(d.n)}: zoom in to open in IMF PortWatch</title></circle>`}).join(''):'';
- // nudge port anchors off the case markers and off each other, so every port stays visible and tappable
- const R=19;for(let it=0;it<40;it++){let moved=false;
-  for(const a of A){for(const [fx,fy] of fixed){let dx=a.x-fx,dy=a.y-fy,dd=Math.hypot(dx,dy);if(dd<R){if(dd<.5){dx=-.6;dy=-.8;dd=1}const s=(R-dd)/dd;a.x+=dx*s;a.y+=dy*s;moved=true}}}
-  for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){const a=A[i],b=A[j];let dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy);if(dd<R){if(dd<.5){dx=.8;dy=-.6;dd=1}const s=(R-dd)/dd/2;a.x-=dx*s;a.y-=dy*s;b.x+=dx*s;b.y+=dy*s;moved=true}}
-  if(!moved)break}
- const pts=P.map((d,i)=>`<g transform="translate(${fixed[i][0].toFixed(1)},${fixed[i][1].toFixed(1)})">${markPath(d.k)}<title>${esc(d.n)}${d.k==='choke'?': maritime chokepoint for food trade (Chatham House, 2017)':''}</title>${d.k==='choke'&&W>=500?`<text x="${fixed[i][0]>d.n.length*7+20?-13:13}" y="4" text-anchor="${fixed[i][0]>d.n.length*7+20?'end':'start'}" font-size="12" font-weight="700" fill="var(--ink)" stroke="var(--land)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(d.n)}</text>`:''}</g>`);
- const prt=A.map(a=>{const off=Math.hypot(a.x-a.x0,a.y-a.y0)>3;return (off?`<path d="M${a.x0.toFixed(1)},${a.y0.toFixed(1)}L${a.x.toFixed(1)},${a.y.toFixed(1)}" stroke="var(--pw)" stroke-width="1.3" fill="none"/><circle cx="${a.x0.toFixed(1)}" cy="${a.y0.toFixed(1)}" r="2.2" fill="var(--pw)"/>`:'')+
-  `<g class="pwm" data-pw="${a.d.id}" data-pwn="${esc(a.d.n)}" transform="translate(${a.x.toFixed(1)},${a.y.toFixed(1)})">${markPath('port')}<title>${esc(a.d.n)}: open in IMF PortWatch</title></g>`});
- // labels: the street map carries its own place names; the outline fallback uses the hand-placed list
- const tier2=gl.getZoom()>=(gl.fitZoom||0)+.85,placed=[[0,H-40,160,40],[W-40,0,40,80],[W-30,H-30,30,30]],marks=[...P,...(A.map(a=>a.d))].map(d=>{const [x,y]=xy(d);return [x-10,y-10,20,20]});
- const cities=show.cities&&glMode!=='ofm'?CITIES[k]:[],shields=show.roads?(G.roads||[]).filter(f=>f.properties.shield):[];
- const items=[...cities.filter(c=>c[3]===1).map(c=>({c})),...shields.map(f=>({f})),...cities.filter(c=>c[3]===2&&tier2).map(c=>({c}))];
- const fits=b=>!(b[0]<2||b[0]+b[2]>W-2||b[1]<2||b[1]+b[3]>H-2)&&!placed.some(q=>over(q,b))&&!marks.some(m=>over(m,b));
- let out='';
- for(const it of items){
-  if(it.f){const [x,y]=xy({lon:it.f.properties.shield[0],lat:it.f.properties.shield[1]}),b=[x-16,y-10,32,20];
-   if(!fits(b))continue;placed.push(b);
-   out+=`<rect x="${(x-16).toFixed(1)}" y="${(y-10).toFixed(1)}" width="32" height="20" rx="5" fill="var(--road)" stroke="var(--land)" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${esc(it.f.properties.ref)}</text>`;continue}
-  const [n,lon,lat,tier]=it.c,[x,y]=xy({lon,lat});if(x<4||y<4||x>W-4||y>H-4)continue;
-  const fs=tier===1?13:12,w=n.length*fs*.58+6,h=fs+4;
-  const opts=[[x+6,y-h/2,'start'],[x-6-w,y-h/2,'end'],[x-w/2,y-h-5,'middle'],[x-w/2,y+5,'middle'],[x+16,y-h-8,'start'],[x-16-w,y-h-8,'end'],[x+16,y+8,'start'],[x-16-w,y+8,'end'],[x-w/2,y-h-20,'middle'],[x-w/2,y+20,'middle']];
-  let ok=null;for(const o of opts){const b=[o[0],o[1],w,h];if(fits(b)){ok=o;placed.push(b);break}}
-  out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tier===1?3.2:2.5}" fill="var(--ink)" stroke="var(--land)" stroke-width="1.2"/>`;
-  if(ok){const tx=ok[2]==='start'?ok[0]+2:ok[2]==='end'?ok[0]+w-2:ok[0]+w/2;
-   out+=`<text x="${tx.toFixed(1)}" y="${(ok[1]+h-4).toFixed(1)}" text-anchor="${ok[2]}" font-size="${fs}" font-weight="${tier===1?700:500}" fill="var(--ink)" stroke="var(--land)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${esc(n)}</text>`}}
- map.innerHTML=dots+out+pts.join('')+prt.join('')}
-function pick(f){const ids=new Set(f.properties.ids),r=D.rows.filter(x=>ids.has(x.entry_id));
- document.getElementById('pick').innerHTML=`<h3>${esc(f.properties.n)}</h3><ul>${r.map(x=>`<li><b>${esc(x.org_name)}</b>, ${esc(x.decision_date)}: ${esc(x.response_option)}${x.reconstruction_flag==='yes'?' <span class="flag">flagged</span>':''}</li>`).join('')}</ul>`;glossify(document.getElementById('pick'))}
-function parse(s){if(s.includes('/')){const [a,b]=s.split('/');return [parse(a)[0],parse(b)[1]]}
- if(s.length===7){const d=new Date(s+'-01T12:00');const e=new Date(d.getFullYear(),d.getMonth()+1,0,12);return [d,e]}
- const d=new Date(s+'T12:00');return [d,d]}
-const tlbox=document.getElementById('tlbox'),tl=d3.select('#tl');
-document.getElementById('tl').addEventListener('click',e=>{const p=e.target.closest('[data-i]');if(!p||!D)return;const it=D.info.find(i=>i.id===p.dataset.i);if(!it)return;gJust=Date.now();
- gtip.innerHTML=`<b>${esc(it.issued)}</b> ${esc(it.issuer)}: ${esc(it.product)}. ${esc(it.reading)}. <a href="${esc(it.url)}" style="color:inherit">Source</a>`;gtip.style.display='block';
- const r=p.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=Math.min(300,vw-24);gtip.style.width=w+'px';gtip.style.left=Math.max(12,Math.min(r.left-20,vw-w-12))+'px';const h=gtip.offsetHeight;gtip.style.top=(r.bottom+6+h>innerHeight-8?Math.max(8,r.top-h-6):r.bottom+6)+'px'});
-const ILANE={hazard:'Forecasts, warnings, triggers',impact:'Impact reports','prior-shock':'Impact reports','nutrition-baseline':'Nutrition information','nutrition-supply':'Nutrition information','nutrition-needs':'Nutrition information',displacement:'Displacement','food-security':'Food security analysis'};
-const ILANES={philippines:['Forecasts, warnings, triggers','Impact reports','Nutrition information'],haiti:['Conflict events (ACLED)','Displacement','Food security analysis','Nutrition information'],nigeria:['Conflict events (ACLED)','Forecasts, warnings, triggers','Impact reports','Food security analysis','Nutrition information'],drycorridor:['Forecasts, warnings, triggers','Impact reports','Food security analysis','Nutrition information'],yemen:['Conflict events (ACLED)','Impact reports','Food security analysis','Nutrition information'],southsudan:['Conflict events (ACLED)','Forecasts, warnings, triggers','Impact reports','Food security analysis','Nutrition information']};
-function infoFor(k){return D&&D.info?D.info.filter(i=>i.id.slice(0,3)===CASES[k].code):[]}
-function drawTL(){if(!D)return;const k=cur,C=CASES[k],r=rowsFor(k);const inf=infoFor(k),ilanes=inf.length?ILANES[k]:[];const orgs=[...ilanes,...new Set(r.map(x=>x.org_name))];
- const W=tlbox.clientWidth,narrow=W<520,L=narrow?110:230,lane=26,H=orgs.length*lane+48+(ilanes.length?24:0);tlbox.style.minHeight=H+'px';tl.attr('viewBox',`0 0 ${W} ${H}`);
- const x=d3.scaleTime([new Date(C.dom[0]+'T00:00'),new Date(C.dom[1]+'T00:00')],[L,W-12]),y=o=>20+orgs.indexOf(o)*lane+lane/2+(ilanes.length&&!ilanes.includes(o)?24:0);
- const col=n=>/treatment/.test(n)?'var(--mag)':/prevention|sensitive/.test(n)?'var(--brown)':'var(--mute)';
- const sx=x(new Date(C.shock+'T12:00'));
- const ticks=x.ticks(narrow?3:7).map(t=>`<g transform="translate(${x(t)},0)"><line y1="14" y2="${H-26}" stroke="var(--rule)"/><text y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(d3.timeFormat(k==='haiti'||k==='drycorridor'||k==='southsudan'?'%b %Y':'%d %b')(t))}</text></g>`).join('');
- const lanes=(ilanes.length?`<text x="6" y="14" font-size="11" font-weight="700" fill="var(--teal)" letter-spacing=".04em">WHAT WAS KNOWN</text><line x1="6" x2="${W-12}" y1="${y(ilanes[ilanes.length-1])+lane/2+6}" y2="${y(ilanes[ilanes.length-1])+lane/2+6}" stroke="var(--ink)" stroke-width="1"/><text x="6" y="${y(ilanes[ilanes.length-1])+lane/2+19}" font-size="11" font-weight="700" fill="var(--mag)" letter-spacing=".04em">WHAT WAS DECIDED</text>`:'')+orgs.map(o=>`<text x="${L-10}" y="${y(o)+4}" text-anchor="end" font-size="${narrow?11:12.5}" fill="${ilanes.includes(o)?'var(--teal)':'var(--ink)'}" font-style="${ilanes.includes(o)?'italic':'normal'}"><title>${esc(o)}</title>${esc(o.length>(narrow?12:30)?o.slice(0,narrow?11:29)+'…':o)}</text><line x1="${L}" x2="${W-12}" y1="${y(o)}" y2="${y(o)}" stroke="var(--rule)" stroke-dasharray="2 4"/>`).join('');
- const sh=new Date(C.shock+'T12:00'),d0=x.domain()[0],d1=x.domain()[1];
- const marks=r.map(d=>{let [a,b]=parse(d.decision_date);const early=b<d0;if(d.phase==='before'&&b>sh)b=sh;if(d.phase==='after'&&a<sh)a=sh;if(a<d0)a=d0;if(b>d1)b=d1;
-  const c=col(d.nutrition_link),xa=x(a),xb=x(b),yy=y(d.org_name);
-  const t=`<title>${esc(d.org_name+', '+d.decision_date+': '+d.response_option)}</title>`;
-  if(early)return `<g><text x="${x(d0)+2}" y="${yy+4}" font-size="11" fill="${c}">◂</text><circle cx="${x(d0)+16}" cy="${yy}" r="5" fill="var(--bg)" stroke="${c}" stroke-width="2">${t}</circle><text x="${x(d0)+25}" y="${yy+4}" font-size="11" fill="var(--mute)">${esc(d3.timeFormat('%b %Y')(parse(d.decision_date)[0]))}</text></g>`;
-  return (xb-xa>4?`<rect x="${xa}" y="${yy-5}" width="${xb-xa}" height="10" rx="5" fill="${c}" opacity=".45">${t}</rect>`:'')+`<circle cx="${(xa+xb)/2}" cy="${yy}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="1.5">${t}</circle>`}).join('');
- const icol=t=>'var(--teal)',early={};
- const imarks=inf.map(it=>{const iso=it.issued.length===16?it.issued.replace(' ','T'):it.issued.length===7?it.issued+'-15T12:00':it.issued+'T12:00';const t0=new Date(iso),yy=y(ILANE[it.topic]),c=icol(it.topic);
-  const tt=`<title>${esc(it.issued+' · '+it.issuer+': '+it.product+'. '+it.reading)}</title>`;
-  if(t0<d0){const o=(early[yy]=(early[yy]||0)+1)-1,ex=x(d0)+o*(narrow?16:76);return `<g>${o===0?`<text x="${ex+2}" y="${yy+4}" font-size="11" fill="${c}">◂</text>`:''}<path data-i="${esc(it.id)}" d="M${ex+16},${yy-6}L${ex+22},${yy+5}L${ex+10},${yy+5}Z" fill="var(--bg)" stroke="${c}" stroke-width="1.8" style="cursor:pointer">${tt}</path>${narrow?'':`<text x="${ex+26}" y="${yy+4}" font-size="11" fill="var(--mute)">${esc(d3.timeFormat('%b %Y')(t0))}</text>`}</g>`}
-  if(t0>d1){const ex=x(d1);return `<g><path data-i="${esc(it.id)}" d="M${ex-16},${yy-6}L${ex-10},${yy+5}L${ex-22},${yy+5}Z" fill="var(--bg)" stroke="${c}" stroke-width="1.8" style="cursor:pointer">${tt}</path>${narrow?'':`<text x="${ex-28}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--mute)">${esc(d3.timeFormat('%b %Y')(t0))}</text>`}<text x="${ex-8}" y="${yy+4}" font-size="11" fill="${c}">▸</text></g>`}
-  const xx=x(t0);return `<path data-i="${esc(it.id)}" d="M${xx},${yy-7}L${xx+6.5},${yy+5}L${xx-6.5},${yy+5}Z" fill="${c}" stroke="var(--bg)" stroke-width="1.2" style="cursor:pointer">${tt}</path>`}).join('');
- let bars='';const AC=k==='haiti'?D.acled_hti:k==='nigeria'?D.acled_nga:k==='yemen'?D.acled_yem:k==='southsudan'?D.acled_ssd:null;if(AC&&ilanes.length){const yb=y(ilanes[0])+lane/2-2,mx=d3.max(AC,a=>a.n);bars=AC.map(a=>{const s0=new Date(a.w+'T00:00'),s1=new Date(s0.getTime()+7*864e5);if(s1<=d0||s0>=d1)return '';const xa=x(s0<d0?d0:s0),xb=x(s1>d1?d1:s1),h=(lane-4)*a.n/mx;return `<rect x="${xa+.5}" y="${yb-h}" width="${Math.max(1,xb-xa-1)}" height="${h}" fill="var(--teal)" opacity=".55"><title>Week of ${esc(a.w)}: ${a.n} political violence events${k==='nigeria'?' in Borno':k==='yemen'?' in Yemen':k==='southsudan'?' in Jonglei, Unity, Northern Bahr el Ghazal and Warrap':''}, ${a.f} deaths (ACLED, today’s file)</title></rect>`}).join('')}
- tl.html(ticks+lanes+bars+imarks+`<line x1="${sx}" x2="${sx}" y1="8" y2="${H-26}" stroke="var(--ink)" stroke-width="2"/><text x="${sx+6}" y="12" font-size="12" font-weight="600" fill="var(--ink)">${esc(C.shockLabel)}</text>`+marks);
- document.getElementById('tl-note').textContent=k==='yemen'?'The line marks the closure of all ports on 6 November 2017, two days after a missile was fired at Riyadh. Teal bars are weekly political violence events across Yemen from ACLED, as downloaded in December 2026. Each dot is a decision date or, where only that is known, the date of the report; bars span a reported period. Triangles above the line are information as it was issued: impact reports, food security analysis and nutrition information. Earlier items sit at the left edge with their month. Hover or tap for details.':k==='southsudan'?'A flood season has no single start date: the line marks OCHA’s first flood flash update, 29 August 2024. Teal bars are weekly political violence events in Jonglei, Unity, Northern Bahr el Ghazal and Warrap, the four states the map shades as hardest hit, from ACLED as downloaded in December 2026. Each dot is a decision date or, where only that is known, the date of the report; bars span a reported period. Triangles above the line are information as it was issued: flood outlooks, impact reports, food security analysis and nutrition information. Earlier items sit at the left edge with their month. Hover or tap for details.':k==='drycorridor'?'A drought has no single start date: the line marks Honduras’s drought emergency of 19 August 2026. Each dot is a decision date or, where only that is known, the date of the report; bars span a reported period. Triangles above the line are information as it was issued: trigger readings and El Niño outlooks, food security analysis, alert declarations and nutrition information. The July 2025 round in Guatemala sits at the left edge with its month. Hover or tap for details.':k==='nigeria'?'Teal bars are weekly political violence events in Borno from ACLED, as downloaded in December 2026. Each dot is a decision date or, where only that is known, the date of the report; bars span a reported period. Triangles above the line are information as it was issued: the flood outlook and the official assurance about the dam, impact reports, food security analysis and nutrition information. Earlier items sit at the left edge with their month. Hover or tap for details.':k==='haiti'?'Teal bars are weekly conflict events from today’s ACLED file. Triangles are information as it was released: displacement counts, food security analysis and nutrition information. Below the line, bars span the month or period a document reports and dots mark its middle; most Haiti documents give months, not decision dates.':'Each dot is a decision date or, where only that is known, the date of the report. Triangles above the line are information as it was issued: forecasts, warnings and trigger readings; impact reports; and nutrition information. Hover or tap for details.'}
-const RORDER=['cited','cited generically','available, not cited','same day, order unknown','timing unclear','arrived after'];
-function infoCell(d){if(!D.links)return '<span class="note">Not yet coded</span>';const ls=D.links.filter(l=>l.e===d.entry_id);if(!ls.length)return '<span class="note">No linked information</span>';
- const by=id=>D.info.find(i=>i.id===id),n=rr=>ls.filter(l=>l.r===rr).length;
- const head=RORDER.filter(rr=>n(rr)).map(rr=>`${n(rr)} ${rr}`).join(' · ');
- return `<details><summary>${esc(head)}</summary><ul class="il">${RORDER.flatMap(rr=>ls.filter(l=>l.r===rr).map(l=>{const i=by(l.i);return `<li><span class="rel ${rr.split(/[ ,]/)[0]}">${esc(rr)}</span> ${esc(i.issued.slice(0,10))} · <a href="${esc(i.url)}">${esc(i.issuer)}</a>: ${esc(i.reading)}</li>`})).join('')}</ul></details>`}
-function srcCell(d){const ms=(D.mentions||[]).filter(m=>m.decision_id===d.entry_id);const main=`<a href="${esc(d.source_url)}">${esc(d.source_title)}</a>`;
- const rel=d.related_to?`<br><span class="note">Related: ${esc(d.related_to.split('; ').map(x=>{const o=D.rows.find(r=>r.entry_id===x);return o?o.org_name+', '+o.response_option:x}).join('; '))}</span>`:'';
- const con=d.conflict_note?`<br><span class="flag">Reports differ:</span> <span class="note">${esc(d.conflict_note)}</span>`:'';
- if(ms.length<2)return main+con+rel;
- return main+`<details><summary>${ms.length} reports from ${new Set(ms.map(m=>m.publisher)).size} source${new Set(ms.map(m=>m.publisher)).size>1?'s':''}</summary><ul class="il">${ms.map(m=>`<li><span class="rel ${m.preferred?'cited':''}">${m.preferred?'shown':esc(m.reporter_type)}</span> ${esc(m.publisher)}${m.match==='possible'?' (possibly the same)':''}: <a href="${esc(m.source_url)}">${esc(m.source_title)}</a>. “${esc(m.passage)}”${m.reports?` <span class="note">(${esc(m.reports)})</span>`:''}</li>`).join('')}</ul></details>`+con+rel}
-function table(k){const r=rowsFor(k).slice().sort((a,b)=>parse(a.decision_date)[0]-parse(b.decision_date)[0]);
- document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr id="r-${esc(d.entry_id)}"><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td class="ic">${infoCell(d)}</td><td>${srcCell(d)}</td></tr>`).join('')}
-function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':h==='#nigeria'?'nigeria':h==='#drycorridor'?'drycorridor':h==='#yemen'?'yemen':h==='#southsudan'?'southsudan':(h==='#haiti'||!cur)?'haiti':cur;if(k!==cur){cur=k;picked=null;
- document.getElementById('pick').innerHTML='<p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p>'}
- for(const c of ['haiti','philippines','nigeria','drycorridor','yemen','southsudan'])document.getElementById('t-'+c).setAttribute('aria-current',c===k);
- kpis(k);loadCase(k).then(()=>{if(cur!==k)return;keyKey();draw()});
- document.getElementById('transport').innerHTML=TRANSPORT[k];document.getElementById('find').innerHTML=CASES[k].find.map(s=>`<li>${s}</li>`).join('');
- document.getElementById('gaps').innerHTML=CASES[k].gaps.map(s=>`<li>${esc(s)}</li>`).join('');
- document.getElementById('tl-title').textContent=`${CASES[k].name}: decisions against the shock`;
- table(k);drawTL();glossify(document.body);gFocus(k,true)}
-document.getElementById('key').addEventListener('change',e=>{if(Date.now()-gJust<400){e.target.checked=!e.target.checked;return}const l=e.target.dataset.l;if(l){show[l]=e.target.checked;l==='detail'?restyle():draw()}});
-function keyKey(){const k=cur;if(!D[CASES[k].code])return;document.getElementById('key').innerHTML=keyHTML(k);for(const l of document.querySelectorAll('#key label'))for(const n of [...l.childNodes])if(n.nodeType===3&&n.nodeValue.trim()){const sp=document.createElement('span');n.replaceWith(sp);sp.append(n)}}
-const caseLoads={};
-function loadCase(k){const c=CASES[k].code;if(D[c])return Promise.resolve();return caseLoads[c]??=Promise.all([fetch(`data/${c}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}),fetch(`data/rail/${c}.json`).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,rl])=>{j.rail=rl;D[c]=j}).catch(()=>{delete caseLoads[c];document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'})}
-window.addEventListener('hashchange',setCase);
-const roM=new ResizeObserver(()=>refit()),roT=new ResizeObserver(()=>drawTL());roM.observe(document.getElementById('mapbox'));roT.observe(tlbox);
-const DRV=['Forecast or pre-agreed trigger','Preparedness before any forecast','Assessment','Security shock','Hazard impact','Stock or pipeline','Request from partner or government','Cluster or sector guidance','Organizational policy','None stated'];
-const CH=['Cash or voucher','Food in kind','Nutrition','Livelihood protection','Shelter and evacuation','WASH and relief items','Logistics and access','Funding allocation','Suspended or paused','Policy and preparedness','Mixed or unspecified'];
-const CASEKEY={Haiti:'haiti',Philippines:'philippines',Nigeria:'nigeria','Dry Corridor':'drycorridor',Yemen:'yemen','South Sudan':'southsudan'};
-function matrix(){const m=document.getElementById('mx');let h='<div class="h"></div>'+DRV.map(x=>`<div class="h" role="columnheader">${esc(x)}</div>`).join('');
- for(const c of CH){h+=`<div class="rl${c==='Nutrition'?' n':''}" role="rowheader">${esc(c)}</div>`;
-  for(const dv of DRV){const rs=D.rows.filter(r=>r.choice_group===c&&r.driver_group===dv);
-   h+=`<div class="c" role="cell" style="${rs.length?`background:rgba(168,85,27,${Math.min(.05+.04*rs.length,.22)})`:''}">${rs.map(r=>`<button class="dot ${({Haiti:'h',Philippines:'p',Nigeria:'n','Dry Corridor':'g',Yemen:'y','South Sudan':'s'})[r.case]}" data-id="${esc(r.entry_id)}" data-case="${CASEKEY[r.case]}" title="${esc(r.org_name+', '+r.decision_date+': '+r.response_option)}" aria-label="${esc(r.org_name+': '+r.response_option)}"></button>`).join('')}</div>`}}
- m.innerHTML=h}
-document.getElementById('mx').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;
- const go=()=>{const tr=document.getElementById('r-'+b.dataset.id);if(!tr)return;tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('hl');setTimeout(()=>tr.classList.remove('hl'),2400)};
- if(cur!==b.dataset.case){location.hash='#'+b.dataset.case;setTimeout(go,80)}else go()});
-// Front-page globe: one highlighted country and marker per case; more cases only need an entry here.
-const GLOBE={HTI:'haiti',PHL:'philippines',NGA:'nigeria',GTM:'drycorridor',HND:'drycorridor',YEM:'yemen',SSD:'southsudan'},GPT={haiti:[-72.4,18.9],philippines:[121.8,12.6],nigeria:[13.16,11.85],drycorridor:[-88.2,14.6],yemen:[44.2,15.4],southsudan:[30.5,7.6]};
-let gFocus=()=>{};
-// The 14 chokepoints in global food trade named by Chatham House (Bailey and Wellesley 2017, Figure 6). Marks are placed
-// by us, approximately: a strait or canal at its narrows, a port group or network near its centre.
-const CHK=[['Panama Canal','maritime',-79.68,9.08],['Dover Strait','maritime',1.45,51.0],['Strait of Gibraltar','maritime',-5.6,35.95],['Turkish Straits','maritime',29.05,41.1],['Suez Canal','maritime',32.35,30.5],['Strait of Bab al-Mandab','maritime',43.33,12.58],['Strait of Hormuz','maritime',56.4,26.55],['Strait of Malacca','maritime',100.6,2.9],
- ['US Gulf Coast ports','coastal',-90.6,29.4],['Brazil’s southern ports','coastal',-48.5,-25.5],['Black Sea ports','coastal',31.5,46.3],
- ['US inland waterways and rail network','inland',-90.2,38.6],['Brazil’s inland road network','inland',-55.5,-13.0],['Black Sea rail network','inland',38.5,48.5]];
+const NAME={haiti:'Haiti',philippines:'Philippines',nigeria:'Nigeria',drycorridor:'Guatemala and Honduras',yemen:'Yemen',southsudan:'South Sudan'};
+const GLOBE={HTI:'haiti',PHL:'philippines',NGA:'nigeria',GTM:'drycorridor',HND:'drycorridor',YEM:'yemen',SSD:'southsudan'};
+const GPT={haiti:[-72.4,18.9],philippines:[121.8,12.6],nigeria:[13.16,11.85],drycorridor:[-88.2,14.6],yemen:[44.2,15.4],southsudan:[30.5,7.6]};
+// Label offsets chosen so neighbouring cases (Haiti and Central America; Nigeria, South Sudan and Yemen) do not collide.
+const LAB={haiti:[0,-15,'middle'],drycorridor:[-4,17,'start'],nigeria:[0,-15,'middle'],southsudan:[0,18,'middle'],yemen:[11,-6,'start'],philippines:[11,0,'start']};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 fetch('world.json').then(r=>r.json()).then(W=>{
  const S=360,svg=d3.select('#globe').attr('viewBox',`0 0 ${S} ${S}`),proj=d3.geoOrthographic().scale(S/2-2).translate([S/2,S/2]).precision(.4),p=d3.geoPath(proj);
- const openCase=k=>{
-  const map=document.getElementById('case-map');
-  const go=()=>{
-   map.focus({preventScroll:true});
-   map.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  };
-  const hash='#'+k;
-  if(location.hash===hash){go();return}
-  window.addEventListener('hashchange',go,{once:true});
-  location.hash=hash;
- };
  const sea=svg.append('path').datum({type:'Sphere'}).attr('class','g-sea'),gr=svg.append('path').datum(d3.geoGraticule10()).attr('class','g-grat');
- const land=svg.append('g').selectAll('path').data(W.features).join('path').attr('class',d=>GLOBE[d.id]?'g-case':'g-land').on('click',(e,d)=>{if(GLOBE[d.id])openCase(GLOBE[d.id])});
- land.filter(d=>GLOBE[d.id]).append('title').text(d=>document.getElementById('t-'+GLOBE[d.id]).textContent);
+ const land=svg.append('g').selectAll('path').data(W.features).join('path').attr('class',d=>GLOBE[d.id]?'g-case':'g-land').on('click',(e,d)=>{if(GLOBE[d.id])location.href='atlas.html#'+GLOBE[d.id]});
+ land.filter(d=>GLOBE[d.id]).append('title').text(d=>NAME[GLOBE[d.id]]);
  const rim=svg.append('path').datum({type:'Sphere'}).attr('class','g-rim');
- const caseLayer=svg.append('g');
- const ck=svg.append('g').attr('class','g-chk').selectAll('g').data(CHK).join('g')
-  .attr('role','button').attr('tabindex',0).attr('aria-pressed','false')
-  .attr('aria-label',d=>d[0]+', '+d[1]+' trade chokepoint');
- const selection=document.getElementById('globe-selection');
- const showChokepoint=d=>{
-  ck.attr('aria-pressed',p=>p===d?'true':'false');
-  const name=document.createElement('strong');name.textContent=d[0];
-  selection.replaceChildren(name,document.createTextNode(' · '+d[1][0].toUpperCase()+d[1].slice(1)+' food trade chokepoint'));
-  selection.scrollIntoView({block:'nearest',behavior:'instant'});
- };
- ck.on('keydown',(e,d)=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();showChokepoint(d)}
- });
- ck.append('title').text(d=>`${d[0]}: ${d[1]} chokepoint in global food trade (Chatham House, 2017)`);
- ck.append('circle').attr('r',16).attr('class','g-hit');
- ck.append('path').attr('d','M0,-5L5,0L0,5L-5,0Z');
- const mk=caseLayer.selectAll('a').data(Object.keys(GPT)).join('a').attr('href',k=>'#'+k).attr('aria-label',k=>document.getElementById('t-'+k).textContent);
- // Resolve overlapping touch targets by distance to the visible glyph, not SVG stacking order.
- const active=()=>[...mk.nodes(),...ck.nodes()].filter(n=>n.getAttribute('display')!=='none');
- svg.on('click',e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  let marker=e.target.closest('#globe a,#globe [role="button"]');
-  if(e.detail>0&&marker){
-   const [x,y]=d3.pointer(e,svg.node());
-   let nearest=Infinity;
-   for(const n of active()){
-    const isCase=n.localName==='a',d=n.__data__,[mx,my]=proj(isCase?GPT[d]:[d[2],d[3]]);
-    const dist=Math.hypot(x-mx,y-my);
-    if(dist<=(isCase?20:16)&&dist<nearest){nearest=dist;marker=n}
-   }
-  }
-  if(!marker)return;
-  e.preventDefault();
-  if(marker.localName==='a')openCase(marker.__data__);else showChokepoint(marker.__data__);
- },true);
- mk.append('title').text(k=>document.getElementById('t-'+k).textContent);
- mk.append('circle').attr('r',20).attr('class','g-hit');
- mk.append('circle').attr('r',6).attr('class','g-pt');
- const lab=mk.append('text').attr('class','g-lab').attr('dy','0.35em').text(k=>CASES[k].name);
- const redraw=()=>{sea.attr('d',p);gr.attr('d',p);land.attr('d',p).classed('on',d=>GLOBE[d.id]===cur);rim.attr('d',p);
+ const mk=svg.append('g').selectAll('a').data(Object.keys(GPT)).join('a').attr('href',k=>'atlas.html#'+k).attr('aria-label',k=>'Open '+NAME[k]);
+ mk.append('title').text(k=>NAME[k]);
+ mk.append('circle').attr('r',18).attr('class','g-hit');
+ mk.append('circle').attr('r',7).attr('class','g-pt');
+ const lab=mk.append('text').attr('class','g-lab').attr('dy','0.35em').text(k=>k==='drycorridor'?'Guatemala, Honduras':NAME[k]);
+ const redraw=()=>{sea.attr('d',p);gr.attr('d',p);land.attr('d',p);rim.attr('d',p);
   const c=proj.invert([S/2,S/2]);
-  mk.attr('display',k=>d3.geoDistance(GPT[k],c)<1.4?null:'none').classed('on',k=>k===cur).attr('transform',k=>`translate(${proj(GPT[k])})`);
-  ck.attr('display',d=>d3.geoDistance([d[2],d[3]],c)<1.45?null:'none').attr('transform',d=>`translate(${proj([d[2],d[3]])})`);
-  mk.select('.g-pt').attr('r',k=>k===cur?8:6);
-  lab.attr('display',k=>k===cur?null:'none');
-  lab.each(function(k){const x=proj(GPT[k])[0],left=k==='drycorridor'||(k!=='haiti'&&x>S*0.62);d3.select(this).attr('x',left?-12:12).attr('text-anchor',left?'end':'start')})};
- // Start rotation on the globe surface, not on an interactive marker.
- svg.call(d3.drag().filter(e=>!e.ctrlKey&&!e.button&&!e.target.closest('a,[role=button]')).clickDistance(5).on('start',()=>svg.interrupt()).on('drag',e=>{const r=proj.rotate();proj.rotate([r[0]+e.dx*.5,Math.max(-70,Math.min(70,r[1]-e.dy*.5)),0]);redraw()}));
- gFocus=(k,anim)=>{if(!GPT[k])return;const r=proj.rotate();let lon=-GPT[k][0];while(lon-r[0]>180)lon-=360;while(lon-r[0]<-180)lon+=360;
-  const t=[lon,-GPT[k][1]*.6,0],i=d3.interpolate(r,t);
-  if(!anim||matchMedia('(prefers-reduced-motion: reduce)').matches){proj.rotate(t);redraw();return}
-  svg.transition().duration(1100).ease(d3.easeCubicInOut).tween('turn',()=>s=>{proj.rotate(i(s));redraw()})};
- gFocus(cur||'haiti',false)}).catch(()=>{document.querySelector('.globe').hidden=true});
-initGL();fetch('data/common.json').then(r=>r.json()).then(j=>{D=j;setCase();matrix()}).catch(()=>{document.getElementById('pick').innerHTML='<p class="note">The map data did not load. Reload the page to try again.</p>'});
+  mk.attr('display',k=>d3.geoDistance(GPT[k],c)<1.3?null:'none').attr('transform',k=>`translate(${proj(GPT[k])})`);
+  lab.each(function(k){const x=proj(GPT[k])[0],o=LAB[k],left=o[2]==='end'||(o[2]==='start'&&x>S*0.66);d3.select(this).attr('x',o[2]==='middle'?0:(left?-o[0]:o[0])).attr('y',o[1]).attr('text-anchor',o[2]==='middle'?'middle':(left?'end':'start'))})};
+ let spin=!reduce,lastT=null;
+ svg.call(d3.drag().filter(e=>!e.ctrlKey&&!e.button&&!e.target.closest('a')).clickDistance(5).on('start',()=>{spin=false}).on('drag',e=>{const r=proj.rotate();proj.rotate([r[0]+e.dx*.5,Math.max(-70,Math.min(70,r[1]-e.dy*.5)),0]);redraw()}));
+ svg.on('pointerenter',()=>{spin=false});
+ // Start centred between Central America and Africa so four of the six markers show at once.
+ proj.rotate([15,-12,0]);redraw();
+ if(spin){const t=d3.timer(el=>{if(!spin){t.stop();return}const dt=lastT==null?0:el-lastT;lastT=el;const r=proj.rotate();proj.rotate([r[0]+dt*0.006,r[1],0]);redraw()})}
+}).catch(()=>{document.querySelector('.globe').hidden=true});
 }</script>
 </body></html>
