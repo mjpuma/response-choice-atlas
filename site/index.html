@@ -99,6 +99,7 @@ footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
 .plain{max-width:64ch;margin:0;padding-left:20px}.plain li{margin-bottom:8px}
 .narrow{max-width:760px}.src-line{font-size:13px;color:var(--mute);margin:10px 0 0}
 .terms{margin:0}.terms dt{font-weight:800;font-size:17px;margin-top:16px}.terms dt:first-child{margin-top:0}.terms dd{margin:4px 0 0}
+.more{margin-top:14px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 15px Overpass,system-ui,sans-serif;cursor:pointer}.more:hover{border-color:var(--mag)}
 </style></head><body>
 <header class="band"><div class="wrap hd"><div>
 <p class="brand"><img src="emblem.webp" alt="" width="34" height="34">Rethinking Early Warning</p>
@@ -125,22 +126,23 @@ footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
 <dt>Crisis warning</dt>
 <dd>Any published sign that a crisis is coming or getting worse. It can be a weather or flood forecast, a food security alert from the Famine Early Warning Systems Network (FEWS NET) or the Integrated Food Security Phase Classification (IPC), or a threshold in an early-action plan being crossed. An early-action plan agrees in advance what to do, and releases money, when a forecast reaches a set level. Some shocks, such as a dam failure or a blockade, are not forecast at all.</dd>
 <dt>Humanitarian organization</dt>
-<dd>A group that gives emergency help to people in a crisis, or pays for and coordinates that help: UN agencies such as the World Food Programme and UNICEF, international and national nongovernmental organizations (NGOs), and the Red Cross and Red Crescent, along with the government agencies and pooled funds that work alongside them.</dd>
+<dd>A group that gives emergency help to people in a crisis, or pays for and coordinates that help: UN agencies such as the World Food Programme and UNICEF, international and national nongovernmental organizations (NGOs), and the Red Cross and Red Crescent, along with the government agencies and pooled funds that work alongside them. Most decisions in this pilot (93 of 137) come from UN agencies and international NGOs, because they publish their decisions; local organizations rarely do.</dd>
 <dt>Decision</dt>
 <dd>One organization’s documented choice about how to respond: what to do, for whom, where, and when relative to the warning. Each comes from a public document, such as an appeal or a situation report, and links to it.</dd>
 </dl>
 </div>
-<div class="card" aria-label="Example decision from the catalog">
-<h3>One of the 137</h3>
+<div class="card" aria-label="Example decision from the catalog" aria-live="polite">
+<h3 id="eg-h">One of the 137: the planned nutrition case behind the main finding</h3>
 <dl>
-<dt>Who</dt><dd>UNICEF, Honduras</dd>
-<dt>When</dt><dd>5 March 2026, five and a half months before the national drought emergency</dd>
-<dt>Chose to</dt><dd>Screen children and pregnant or breastfeeding women for malnutrition and provide therapeutic food</dd>
-<dt>Where, how much</dt><dd>Five municipalities, about 9,390 people, US$400,000</dd>
-<dt>Prompted by</dt><dd>A seasonal forecast crossed a drought threshold agreed in advance</dd>
-<dt>Reason given</dt><dd>The health system had little capacity to detect and treat malnutrition</dd>
+<dt>Who</dt><dd id="eg-who">UNICEF, Honduras</dd>
+<dt>When</dt><dd id="eg-when">5 March 2026, five and a half months before the national drought emergency</dd>
+<dt>Chose to</dt><dd id="eg-what">Screen children and pregnant or breastfeeding women for malnutrition and provide therapeutic food</dd>
+<dt>Where, how much</dt><dd id="eg-where">Five municipalities, about 9,390 people, US$400,000</dd>
+<dt>Prompted by</dt><dd id="eg-why">A seasonal forecast crossed a drought threshold agreed in advance</dd>
+<dt id="eg-rt">Reason given</dt><dd id="eg-r">The health system had little capacity to detect and treat malnutrition</dd>
 </dl>
-<p class="src">Source: UN Honduras anticipatory action framework for drought, March 2026.</p>
+<p class="src" id="eg-src">Source: UN Honduras anticipatory action framework for drought, March 2026.</p>
+<button type="button" class="more" id="eg-next">Show a random decision</button>
 </div>
 </div></section>
 
@@ -168,7 +170,7 @@ footer{font-size:14px;color:var(--mute)}footer a{white-space:nowrap}
 <li><span class="nn">4</span><h3>Decide, with people</h3><p>Analysts review the evidence and approve the action. Nothing is automatic.</p></li>
 <li class="also"><span class="nn">5</span><h3>Learn</h3><p>Compare new decisions with past ones and adjust the triggers.</p><span class="pin">The atlas is the baseline</span></li>
 </ol>
-<p class="small">Most decisions here come from UN agencies and international NGOs (93 of 137), because they publish. Local organizations, the focus of REW, publish little; interviews in step 1 will add their decisions in the same format. REW starts with malnutrition treatment, then cash transfers.</p>
+<p class="small">Local organizations are the focus of REW but publish little, so interviews in step 1 will add their decisions in the same format. REW starts with malnutrition treatment, then cash transfers.</p>
 </div></section>
 
 <footer class="band rule"><div class="wrap">
@@ -206,5 +208,29 @@ fetch('world.json').then(r=>r.json()).then(W=>{
  proj.rotate([15,-12,0]);redraw();
  if(spin){const t=d3.timer(el=>{if(!spin){t.stop();return}const dt=lastT==null?0:el-lastT;lastT=el;const r=proj.rotate();proj.rotate([r[0]+dt*0.006,r[1],0]);redraw()})}
 }).catch(()=>{document.querySelector('.globe').hidden=true});
+}</script>
+<script>{
+// "Show a random decision": draws from the full catalog so the example is not hand-picked.
+const CASE={'Dry Corridor':'Guatemala and Honduras'};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmtDate=d=>{const p=(d||'').split('-');if(p.length<2)return d||'Date not stated';return (p[2]?(+p[2])+' ':'')+MON[+p[1]-1]+' '+p[0]};
+const PH={before:'before the shock',during:'during the shock',after:'after the shock'};
+const place=g=>{const p=(g||'').split('|');return p.length>2?p.slice(2).join(', '):p[p.length-1]||''};
+const cap=t=>t?t[0].toUpperCase()+t.slice(1):t;
+let rows=null,last=-1;
+const set=(id,t)=>{document.getElementById(id).textContent=t};
+document.getElementById('eg-next').addEventListener('click',async()=>{
+ if(!rows){try{rows=(await (await fetch('data/common.json')).json()).rows}catch(e){return}}
+ let i;do{i=Math.floor(Math.random()*rows.length)}while(i===last&&rows.length>1);last=i;const r=rows[i];
+ set('eg-h','One of the 137, picked at random');
+ set('eg-who',r.org_name+', '+(CASE[r.case]||r.case));
+ set('eg-when',fmtDate(r.decision_date)+(PH[r.phase]?', '+PH[r.phase]:''));
+ set('eg-what',cap(r.response_option));
+ set('eg-where',[place(r.geo),r.scale&&r.scale!=='not stated'?r.scale:''].filter(Boolean).join('; '));
+ set('eg-why',r.driver_group==='None stated'?'Not stated in the document':r.driver_group+(r.trigger_detail?': '+r.trigger_detail:''));
+ document.getElementById('eg-rt').hidden=document.getElementById('eg-r').hidden=true;
+ const src=document.getElementById('eg-src');src.textContent='Source: ';const a=document.createElement('a');a.href=r.source_url;a.textContent=r.source_title;a.target='_blank';a.rel='noopener';src.append(a);
+ document.getElementById('eg-next').textContent='Show another';
+});
 }</script>
 </body></html>
