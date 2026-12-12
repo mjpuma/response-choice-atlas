@@ -85,11 +85,11 @@ tr.hl td{background:rgba(214,18,126,.09);transition:background .6s}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header class="band ch"><div class="wrap">
 <p class="crumb"><a href="./"><img src="emblem.webp" alt="" width="28" height="28"><span>&larr; Response Choice Atlas</span></a><span class="tag">Exploratory pilot · not operational</span></p>
-<p class="warn" id="case-warn">Conflict · no warning</p>
+<p class="warn" id="case-warn">Conflict · not forecast</p>
 <h1 id="case-title">Haiti, March to June 2024</h1>
 <p class="sub" id="case-blurb">Armed groups closed the airport and port and cut the roads.</p>
 <nav class="switch" aria-label="Case"><a href="#drycorridor" id="t-drycorridor">Guatemala and Honduras</a><a href="#southsudan" id="t-southsudan">South Sudan</a><a href="#philippines" id="t-philippines">Philippines</a><a href="#nigeria" id="t-nigeria">Nigeria</a><a href="#haiti" id="t-haiti">Haiti</a><a href="#yemen" id="t-yemen">Yemen</a></nav>
-<p class="hint">Cases run from months of warning (left) to none (right). <a href="./#example">What counts as a decision</a> · <a href="#about">Method and data</a></p>
+<p class="hint">Cases run from long forecasts (left) to sudden shocks (right). <a href="./#example">What counts as a decision</a> · <a href="#about">Method and data</a></p>
 </div></header>
 
 <section class="sheet" id="case-map" tabindex="-1" aria-label="Case map">
@@ -432,12 +432,12 @@ function srcCell(d){const ms=(D.mentions||[]).filter(m=>m.decision_id===d.entry_
  return main+`<details><summary>${ms.length} reports from ${new Set(ms.map(m=>m.publisher)).size} source${new Set(ms.map(m=>m.publisher)).size>1?'s':''}</summary><ul class="il">${ms.map(m=>`<li><span class="rel ${m.preferred?'cited':''}">${m.preferred?'shown':esc(m.reporter_type)}</span> ${esc(m.publisher)}${m.match==='possible'?' (possibly the same)':''}: <a href="${esc(m.source_url)}">${esc(m.source_title)}</a>. “${esc(m.passage)}”${m.reports?` <span class="note">(${esc(m.reports)})</span>`:''}</li>`).join('')}</ul></details>`+con+rel}
 function table(k){const r=rowsFor(k).slice().sort((a,b)=>parse(a.decision_date)[0]-parse(b.decision_date)[0]);
  document.querySelector('#tbl tbody').innerHTML=r.map(d=>`<tr id="r-${esc(d.entry_id)}"><td class="d">${esc(d.decision_date)}<br><span class="pill">${esc(d.phase)}</span></td><td>${esc(d.org_name)}</td><td>${esc(d.response_option)}<br><span class="note">${esc(d.scale)}</span></td><td>${esc(d.nutrition_link||'none')}</td><td>${esc(d.geo.split('|').slice(2).join(', '))}<br><span class="note">${esc(d.geo_precision)}</span></td><td>${esc(d.trigger_detail||d.trigger_type)}${d.reconstruction_flag==='yes'?`<br><span class="flag">Flag:</span> <span class="note">${esc(d.flag_note)}</span>`:''}</td><td class="ic">${infoCell(d)}</td><td>${srcCell(d)}</td></tr>`).join('')}
-const META={haiti:['none','Conflict · no warning','Haiti, March to June 2024','An armed-group offensive from 29 February closed the airport and port and cut the roads. The conflict itself is the shock.'],
-philippines:['short','Typhoon · days of warning','Philippines, Super Typhoon Fung-wong, November 2025','The first advisory came five days before landfall, and several anticipatory action plans triggered before it.'],
-nigeria:['short','Dam failure · hours of warning','Nigeria, Maiduguri flood, September to December 2024','The Alau Dam failed overnight in the lean season, flooding the hub of the northeast response inside a long conflict.'],
-drycorridor:['long','Drought · months of warning','Guatemala and Honduras, drought, 2025 to 2026','A pre-agreed drought plan released funds twice, months before El Niño was declared and Honduras declared an emergency.'],
-yemen:['none','Blockade · no warning','Yemen, port blockade, November 2017','The coalition closed every port and airport on 6 November; the main ports reopened to aid cargo only from 23 November.'],
-southsudan:['long','Floods · months of warning','South Sudan, floods, July to December 2024','Record Lake Victoria levels signalled floods months ahead, in a landlocked country where roads close in the rains.']};
+const META={haiti:['none','Conflict · not forecast','Haiti, March to June 2024','An armed-group offensive from 29 February closed the airport and port and cut the roads. The conflict itself is the shock.'],
+philippines:['short','Typhoon · forecast days ahead','Philippines, Super Typhoon Fung-wong, November 2025','The first advisory came five days before landfall, and several anticipatory action plans triggered before it.'],
+nigeria:['short','Dam failure · hours','Nigeria, Maiduguri flood, September to December 2024','The Alau Dam failed overnight in the lean season, flooding the hub of the northeast response inside a long conflict.'],
+drycorridor:['long','Drought · forecast months ahead','Guatemala and Honduras, drought, 2025 to 2026','A pre-agreed drought plan released funds twice, months before El Niño was declared and Honduras declared an emergency.'],
+yemen:['none','Blockade · not forecast','Yemen, port blockade, November 2017','The coalition closed every port and airport on 6 November; the main ports reopened to aid cargo only from 23 November.'],
+southsudan:['long','Floods · forecast months ahead','South Sudan, floods, July to December 2024','Record Lake Victoria levels signalled floods months ahead, in a landlocked country where roads close in the rains.']};
 function setHead(k){const m=META[k];const w=document.getElementById('case-warn');w.textContent=m[1];w.className='warn '+m[0];document.getElementById('case-title').textContent=m[2];document.getElementById('case-blurb').textContent=m[3];document.title=m[2]+' · Response Choice Atlas'}
 function setCase(){const h=location.hash,k=h==='#philippines'?'philippines':h==='#nigeria'?'nigeria':h==='#drycorridor'?'drycorridor':h==='#yemen'?'yemen':h==='#southsudan'?'southsudan':(h==='#haiti'||!cur)?'haiti':cur;if(k!==cur){cur=k;picked=null;
  document.getElementById('pick').innerHTML='<p class="note">Select an area on the map to list its decisions. Scroll or pinch to zoom.</p>'}
